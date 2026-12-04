@@ -1,0 +1,29 @@
+{
+  "updated": "2026-12-04T23:23:44.182Z",
+  "window": "last 30 minutes",
+  "activeUsers": 2,
+  "countries": [
+    {
+      "country": "Türkiye",
+      "activeUsers": 2
+    }
+  ],
+  "events": [
+    {
+      "event": "first_visit",
+      "count": 2
+    },
+    {
+      "event": "page_view",
+      "count": 2
+    },
+    {
+      "event": "session_start",
+      "count": 2
+    },
+    {
+      "event": "user_engagement",
+      "count": 2
+    }
+  ]
+}
