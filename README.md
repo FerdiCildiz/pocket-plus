@@ -29,13 +29,19 @@
 
 ## Looking for DJI Mimo on Mac or Windows?
 
-DJI Mimo, DJI's companion app for Osmo Pocket cameras, is designed for iPhone, iPad and Android. It doesn't offer a native desktop version for Mac or Windows.
+DJI Mimo is DJI's mobile companion app for Osmo Pocket cameras, designed for iPhone, iPad and Android. If you're looking for DJI Mimo for Mac or Windows, Pocket+ is an independent desktop alternative built for content creators.
 
-Pocket+ is an independent desktop app built for creators who want to use their Osmo Pocket with a computer. Available for **macOS and Windows**, it brings live camera preview, gimbal and zoom control, face tracking, and recording directly to your computer over USB.
+With Pocket+, you can connect your DJI Osmo Pocket to your computer over USB-C, monitor the live camera feed, control the gimbal and zoom, use face tracking, and record directly to your computer. It works as DJI Osmo Pocket software for Mac and Windows, supports the Osmo Pocket 2, 3, 4 and 4P, and can turn the Pocket into a webcam for video calls and streaming.
 
-Keep DJI Mimo on your phone for firmware updates and mobile editing. Use Pocket+ to turn your Osmo Pocket into a powerful desktop camera setup.
+Available for **macOS and Windows**.
+
+Keep DJI Mimo on your phone for firmware updates and mobile editing. Use Pocket+ when you want a dedicated desktop camera control and monitoring experience; it does not replace every DJI Mimo function.
+
+[Download Pocket+](https://pocketplus.app/) &nbsp;·&nbsp; [Explore Pocket+ features](https://pocketplus.app/features/)
 
 Learn more: [Is there a DJI Mimo app for Mac?](https://pocketplus.app/blog/dji-mimo-mac/)
+
+Pocket+ is an independent third-party application and is not affiliated with, endorsed by, or sponsored by DJI.
 
 ## Features
 
