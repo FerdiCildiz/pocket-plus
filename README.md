@@ -37,8 +37,6 @@ Keep DJI Mimo on your phone for firmware updates and mobile editing. Use Pocket+
 
 Learn more: [Is there a DJI Mimo app for Mac?](https://pocketplus.app/blog/dji-mimo-mac/)
 
-Pocket+ isn't affiliated with or endorsed by DJI.
-
 ## Features
 
 | | Free | Pro |
