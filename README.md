@@ -90,21 +90,7 @@ Enjoy Pocket+ for free, or take your creator setup further with Pro. Unlock 4K r
 
 ### Shortcuts
 
-| | |
-|---|---|
-| Record / stop | ⌘R |
-| Photo | ⇧⌘S |
-| Save the current view as a scene (Pro) | ⌘S |
-| Landscape / vertical video (Pro) | ⇧⌘V |
-| Open the output folder | ⌘O |
-| Face tracking | ⌘T |
-| Auto framing (Pro) | ⌘⇧T |
-| Zoom in / out / reset | ⌘+ / ⌘− / ⌘0 |
-| Fine zoom (0.1×) | ⌘⌥+ / ⌘⌥− |
-| Move the gimbal in steps (hold ⇧ for 1°) | ⌥ + arrow keys |
-| Wide-angle lens correction on / off (Pro) | ⌥L |
-| Go to a saved scene (Pro) | ⌥1 … ⌥9 |
-| Close a panel / cancel countdown | Esc |
+<img src="docs/table-shortcuts.svg" width="800" alt="Keyboard shortcuts: Record / stop ⌘R; Photo ⇧⌘S; Save the current view as a scene (Pro) ⌘S; Landscape / vertical video (Pro) ⇧⌘V; Open the output folder ⌘O; Face tracking ⌘T; Auto framing (Pro) ⌘⇧T; Zoom in / out / reset ⌘+ / ⌘− / ⌘0; Fine zoom (0.1×) ⌘⌥+ / ⌘⌥−; Move the gimbal in steps (hold ⇧ for 1°) ⌥ + arrow keys; Wide-angle lens correction on / off (Pro) ⌥L; Go to a saved scene (Pro) ⌥1 … ⌥9; Close a panel / cancel countdown Esc">
 
 ## FAQ
 
