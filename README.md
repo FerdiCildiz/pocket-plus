@@ -43,53 +43,23 @@ Enjoy Pocket+ for free, or take your creator setup further with Pro. Unlock 4K r
 
 ### Recording and photos
 
-| Feature | Free | Pro |
-|---|:---:|:---:|
-| Live preview and photos | ✅ | ✅ |
-| Recording up to 1080p | ✅ | ✅ |
-| H.264 and HEVC | ✅ | ✅ |
-| Record countdown, pause, restart and delete a take | ✅ | ✅ |
-| Recording up to 4K |  | ✅ |
-| Vertical video (9:16) |  | ✅ |
+<img src="docs/table-1.svg" width="800" alt="Recording and photos: Live preview and photos (Free and Pro); Recording up to 1080p (Free and Pro); H.264 and HEVC (Free and Pro); Record countdown, pause, restart and delete a take (Free and Pro); Recording up to 4K (Pro only); Vertical video (9:16) (Pro only)">
 
 ### Gimbal and framing
 
-| Feature | Free | Pro |
-|---|:---:|:---:|
-| Gimbal joystick, center and front/back | ✅ | ✅ |
-| Zoom buttons, shortcuts and fine zoom | ✅ | ✅ |
-| Face tracking | ✅ | ✅ |
-| Grid and horizon guides | ✅ | ✅ |
-| Aim and zoom by dragging and scrolling the preview |  | ✅ |
-| Auto framing |  | ✅ |
-| Scenes with ⌥1 to ⌥9 shortcuts |  | ✅ |
-| Return to last position |  | ✅ |
-| Vertical (9:16) guide |  | ✅ |
+<img src="docs/table-2.svg" width="800" alt="Gimbal and framing: Gimbal joystick, center and front/back (Free and Pro); Zoom buttons, shortcuts and fine zoom (Free and Pro); Face tracking (Free and Pro); Grid and horizon guides (Free and Pro); Aim and zoom by dragging and scrolling the preview (Pro only); Auto framing (Pro only); Scenes with ⌥1 to ⌥9 shortcuts (Pro only); Return to last position (Pro only); Vertical (9:16) guide (Pro only)">
 
 ### Image and color
 
-| Feature | Free | Pro |
-|---|:---:|:---:|
-| Histogram | ✅ | ✅ |
-| Image adjustments |  | ✅ |
-| Color looks: built-in, .cube and PNG LUTs |  | ✅ |
-| Wide-angle lens correction |  | ✅ |
+<img src="docs/table-3.svg" width="800" alt="Image and color: Histogram (Free and Pro); Image adjustments (Pro only); Color looks: built-in, .cube and PNG LUTs (Pro only); Wide-angle lens correction (Pro only)">
 
 ### Audio and status
 
-| Feature | Free | Pro |
-|---|:---:|:---:|
-| DJI Mic auto-switch and audio meter | ✅ | ✅ |
-| Battery and disk space info | ✅ | ✅ |
+<img src="docs/table-4.svg" width="800" alt="Audio and status: DJI Mic auto-switch and audio meter (Free and Pro); Battery and disk space info (Free and Pro)">
 
 ### Apps and workflow
 
-| Feature | Free | Pro |
-|---|:---:|:---:|
-| Use the Pocket as a webcam in Zoom, Meet, Teams and OBS | ✅ | ✅ |
-| 8 languages | ✅ | ✅ |
-| Virtual camera with your LUT, adjustments and lens correction |  | ✅ |
-| Menu bar controls |  | ✅ |
+<img src="docs/table-5.svg" width="800" alt="Apps and workflow: Use the Pocket as a webcam in Zoom, Meet, Teams and OBS (Free and Pro); 8 languages (Free and Pro); Virtual camera with your LUT, adjustments and lens correction (Pro only); Menu bar controls (Pro only)">
 
 **[Get Pro](https://pocketplus.app/#pricing)** — a one-time Lifetime license or a yearly plan. Enter your license code in **Settings › Pro** to unlock it. One license activates Pro on one Mac, and **Settings › Pro › Remove from this Mac** frees it for another.
 
