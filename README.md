@@ -5,8 +5,7 @@
 <h1 align="center">Pocket+</h1>
 
 <p align="center">
-  A macOS app (free to use, with an optional Pro upgrade) that turns your <b>DJI Osmo Pocket 2, 3, 4 or 4P</b> into a controllable desk camera:<br>
-  record, take photos, steer the gimbal, zoom and track faces — all from your Mac.
+  A macOS app (free to use, with an optional Pro upgrade) that turns your <b>DJI Osmo Pocket 2, 3, 4 or 4P</b> into a controllable desk camera: record, take photos, steer the gimbal, zoom and track faces — all from your Mac.
 </p>
 
 <p align="center">
