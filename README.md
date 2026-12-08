@@ -10,11 +10,12 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/FerdiCildiz/pocket-plus/releases/latest"><img src="docs/btn-mac.svg" width="300" alt="Download for Mac"></a><br>
-  <a href="https://apps.microsoft.com/detail/9pf95668ftwf"><img src="docs/btn-windows.svg" width="300" alt="Download for Windows"></a><br>
-  <a href="https://pocketplus.app/"><img src="docs/btn-website.svg" width="300" alt="Website"></a><br>
-  <a href="https://pocketplus.app/#pricing"><img src="docs/btn-pro.svg" width="300" alt="Get Pro"></a><br>
-  <a href="https://pocketplus.app/links"><img src="docs/btn-links.svg" width="300" alt="Pocket+ All Links"></a>
+  <a href="https://github.com/FerdiCildiz/pocket-plus/releases/latest"><img src="docs/btn-mac.svg" width="260" alt="Download for Mac"></a>&nbsp;
+  <a href="https://apps.microsoft.com/detail/9pf95668ftwf"><img src="docs/btn-windows.svg" width="260" alt="Download for Windows"></a>
+</p>
+
+<p align="center">
+  <a href="https://pocketplus.app/">Website</a> &nbsp;·&nbsp; <a href="https://pocketplus.app/#pricing">Get Pro</a> &nbsp;·&nbsp; <a href="https://pocketplus.app/links">Pocket+ All Links</a>
 </p>
 
 <p align="center">
