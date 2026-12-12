@@ -1,0 +1,56 @@
+{
+  "announcements": [
+    {
+      "id": "pro-intro-2026-12",
+      "enabled": true,
+      "from": "2026-12-11",
+      "until": "2026-12-17",
+      "audience": "free",
+      "showOnce": false,
+      "linkURL": "https://pocketplus.app/?offer=app",
+      "texts": {
+        "en": {
+          "title": "Get 10% off Pro",
+          "body": "Enter your email and we'll send you a personal 10% code for Pocket+ Lifetime Pro. Valid for 7 days.",
+          "ctaLabel": "GET 10% DISCOUNT CODE"
+        },
+        "tr": {
+          "title": "Pro'da %10 indirim",
+          "body": "E-postanı gir, Pocket+ Lifetime Pro için sana özel %10 indirim kodunu gönderelim. 7 gün geçerli.",
+          "ctaLabel": "%10 İNDİRİM KODUNU AL"
+        },
+        "de": {
+          "title": "10 % Rabatt auf Pro",
+          "body": "Gib deine E-Mail-Adresse ein und wir senden dir deinen persönlichen 10-%-Code für Pocket+ Lifetime Pro. 7 Tage gültig.",
+          "ctaLabel": "10-%-RABATTCODE HOLEN"
+        },
+        "es": {
+          "title": "10 % de descuento en Pro",
+          "body": "Introduce tu correo y te enviaremos un código personal del 10 % para Pocket+ Lifetime Pro. Válido durante 7 días.",
+          "ctaLabel": "OBTENER CÓDIGO DE 10 % DE DESCUENTO"
+        },
+        "fr": {
+          "title": "10 % de réduction sur Pro",
+          "body": "Saisissez votre e-mail et nous vous envoyons un code personnel de 10 % pour Pocket+ Lifetime Pro. Valable 7 jours.",
+          "ctaLabel": "OBTENIR LE CODE DE RÉDUCTION DE 10 %"
+        },
+        "ja": {
+          "title": "Proが10%オフ",
+          "body": "メールアドレスを入力すると、Pocket+ Lifetime Pro用のあなた専用10%割引コードをお送りします。有効期間は7日間です。",
+          "ctaLabel": "10%割引コードを受け取る"
+        },
+        "zh-Hans": {
+          "title": "Pro 享九折",
+          "body": "输入邮箱，我们会发送适用于 Pocket+ Lifetime Pro 的专属 10% 折扣码。7 天内有效。",
+          "ctaLabel": "领取 10% 折扣码"
+        },
+        "pt-BR": {
+          "title": "10% de desconto no Pro",
+          "body": "Informe seu e-mail e enviaremos um código pessoal de 10% para o Pocket+ Lifetime Pro. Válido por 7 dias.",
+          "ctaLabel": "RECEBER CÓDIGO DE 10% DE DESCONTO"
+        }
+      },
+      "imageURL": "https://pocketplus.app/assets/img/app-offer-banner.jpg"
+    }
+  ]
+}

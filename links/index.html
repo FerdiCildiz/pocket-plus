@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pocket+ | Links</title>
+<meta name="description" content="Download Pocket+ and follow along on YouTube, Instagram and X.">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://pocketplus.app/links/">
+<link rel="icon" href="/assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Stack+Sans+Headline:wght@300;400;500&family=Stack+Sans+Text:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #04000b;
+    --purple: #1f074d;
+    --purple-deep: #11042c;
+    --yellow: #f9d235;
+    --cyan: #00d9ff;
+    --red: #f34648;
+    --grey: #d7d7d7;
+    --text: #ffffff;
+    --muted: rgba(215, 215, 215, .68);
+    --line: rgba(255, 255, 255, .12);
+  }
+  @media (prefers-color-scheme: light) {
+    :root:not([data-theme="light"]) { /* the page stays dark on purpose: it matches the video */ }
+  }
+  :root[data-theme="dark"] { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; min-height: 100%; background: var(--bg); color: var(--text); }
+  body {
+    font-family: "Stack Sans Text", system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-weight: 400;
+    background:
+      radial-gradient(900px 620px at 50% -10%, rgba(31, 7, 77, .95), transparent 70%),
+      radial-gradient(520px 380px at 85% 100%, rgba(0, 217, 255, .10), transparent 70%),
+      radial-gradient(480px 360px at 10% 60%, rgba(249, 210, 53, .08), transparent 70%),
+      var(--bg);
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap {
+    min-height: 100vh;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 56px 16px 40px;
+  }
+  .card { width: 100%; max-width: 440px; text-align: center; }
+  .logo {
+    display: block; width: 200px; height: 200px; margin: 8px auto 20px;
+    border-radius: 50%; /* full circle */
+    box-shadow: 0 18px 50px rgba(249, 210, 53, .18);
+  }
+  h1 {
+    font-family: "Stack Sans Headline", system-ui, sans-serif;
+    font-weight: 500; font-size: 34px; letter-spacing: -.02em; margin: 0 0 8px;
+  }
+  h1 span { color: #ffffff; }
+  .tag { margin: 0 auto 30px; color: var(--muted); font-size: 16px; line-height: 1.45; max-width: 340px; }
+  .links { display: flex; flex-direction: column; gap: 12px; }
+  .btn {
+    position: relative; display: flex; align-items: center; gap: 14px;
+    width: 100%; padding: 16px 18px; border-radius: 16px;
+    background: rgba(255, 255, 255, .05);
+    border: 1px solid var(--line);
+    color: var(--text); text-decoration: none;
+    font-size: 17px; font-weight: 400;
+    transition: background .5s ease, border-color .5s ease, transform .5s ease;
+    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  }
+  .btn:hover, .btn:focus-visible { background: rgba(255, 255, 255, .10); border-color: rgba(255, 255, 255, .24); transform: translateY(-2px); outline: none; }
+  .btn .ico {
+    width: 38px; height: 38px; flex: 0 0 38px; border-radius: 11px;
+    display: grid; place-items: center; background: rgba(255, 255, 255, .08);
+  }
+  .btn .ico svg { width: 19px; height: 19px; fill: currentColor; }
+  .btn .label { flex: 1; text-align: left; }
+  .btn .label small { display: block; color: var(--muted); font-size: 13px; margin-top: 2px; }
+  .btn .arrow { color: var(--muted); font-size: 18px; transition: transform .5s ease; }
+  .btn:hover .arrow { transform: translateX(3px); }
+  .btn.primary {
+    background: var(--yellow); color: #04000b; border-color: transparent;
+    font-family: "Stack Sans Headline", system-ui, sans-serif; font-weight: 500;
+    box-shadow: 0 14px 40px rgba(249, 210, 53, .22);
+  }
+  .btn.primary .ico { background: rgba(4, 0, 11, .10); }
+  .btn.primary .label small { color: rgba(4, 0, 11, .62); }
+  .btn.primary .arrow { color: rgba(4, 0, 11, .6); }
+  .btn.primary:hover { background: #ffe25c; border-color: transparent; }
+  .btn.win {
+    background: #0078d4; color: #fff; border-color: transparent;
+    font-family: "Stack Sans Headline", system-ui, sans-serif; font-weight: 500;
+    box-shadow: 0 14px 40px rgba(0, 120, 212, .25);
+  }
+  .btn.win .ico { background: rgba(255, 255, 255, .16); color: #fff; }
+  .btn.win .label small { color: rgba(255, 255, 255, .75); }
+  .btn.win .arrow { color: rgba(255, 255, 255, .75); }
+  .btn.win:hover { background: #1a8ae6; border-color: transparent; }
+  .btn.yt .ico { color: var(--red); }
+  .btn.ig .ico { color: #ff5c9a; }
+  .btn.x .ico { color: var(--text); }
+  .btn.tt .ico { color: var(--text); }
+  .sep { height: 1px; background: var(--line); margin: 14px 0 4px; }
+  .foot { margin-top: 34px; color: var(--muted); font-size: 13px; }
+  .foot a { color: var(--cyan); text-decoration: none; }
+  .foot a:hover { text-decoration: underline; }
+  @media (prefers-reduced-motion: reduce) { .btn, .btn .arrow { transition: none; } }
+</style>
+<script>
+  (() => {
+    let off = false;
+    try { off = localStorage.getItem('notrack') === '1'; } catch (e) {}
+    if (!off) {
+      const s = document.createElement('script');
+      s.type = 'module';
+      s.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+      s.dataset.cfBeacon = '{"token": "16f12da5593d494e828fd44a928bdd1a"}';
+      document.head.appendChild(s);
+    }
+  })();
+</script>
+<script>
+  /* Referral: ?ref=name is stored as pp_attr (same format as the main site), so a later visit to the main site and the Polar buy links keep the source. */
+  (() => {
+    try {
+      const q = new URLSearchParams(location.search);
+      const ref = (q.get('ref') || '').toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 60);
+      if (ref && !localStorage.getItem('pp_attr')) {
+        localStorage.setItem('pp_attr', JSON.stringify({ s: ref, m: 'ref', c: '/links', t: Date.now() }));
+      }
+    } catch (e) {}
+  })();
+</script>
+</head>
+<body>
+<main class="wrap">
+  <div class="card">
+    <img class="logo" src="/links/logo-links.png" alt="Pocket+ logo" width="224" height="224">
+    <h1>Pocket<span>+</span></h1>
+    <p class="tag">Control your DJI Osmo Pocket from your Mac and record straight to your disk.</p>
+
+    <nav class="links" aria-label="Pocket+ links">
+      <!-- Each button goes through a tiny tracked redirect page (/links/dl/, /links/yt/, ...) so visits show up in analytics. -->
+      <a class="btn primary" href="https://github.com/FerdiCildiz/pocket-plus/releases/latest/download/PocketPlus.zip">
+        <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg></span>
+        <span class="label">Download for Mac<small>Free, macOS 15 or later</small></span>
+        <span class="arrow" aria-hidden="true">&rarr;</span>
+      </a>
+      <a class="btn win" href="https://apps.microsoft.com/detail/9pf95668ftwf" target="_blank" rel="noopener" data-umami-event="download-windows">
+        <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 5.4l7.6-1v7.1H3V5.4zm8.7-1.2L21 3v8.5h-9.3V4.2zM3 12.5h7.6v7.1L3 18.6v-6.1zm8.7 0H21V21l-9.3-1.3v-7.2z"/></svg></span>
+        <span class="label">Download for Windows<small>Microsoft Store</small></span>
+        <span class="arrow" aria-hidden="true">&rarr;</span>
+      </a>
+      <a class="btn yt" href="https://www.youtube.com/@pocketplusapp?sub_confirmation=1">
+        <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 23.5 12a31 31 0 0 0-.5-4.8zM9.8 15.3V8.7l5.8 3.3-5.8 3.3z"/></svg></span>
+        <span class="label">YouTube<small>Demos and tutorials</small></span>
+        <span class="arrow" aria-hidden="true">&rarr;</span>
+      </a>
+      <a class="btn ig" href="/instagram/">
+        <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 3.9 3.9 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zM12 0C8.7 0 8.3 0 7.1.1 2.7.3.3 2.7.1 7.1 0 8.3 0 8.7 0 12s0 3.7.1 4.9c.2 4.4 2.6 6.8 7 7 1.2.1 1.6.1 4.9.1s3.7 0 4.9-.1c4.4-.2 6.8-2.6 7-7 .1-1.2.1-1.6.1-4.9s0-3.7-.1-4.9c-.2-4.4-2.6-6.8-7-7C15.7 0 15.3 0 12 0zm0 5.8a6.2 6.2 0 1 0 0 12.4 6.2 6.2 0 0 0 0-12.4zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.4-11.8a1.4 1.4 0 1 0 0 2.9 1.4 1.4 0 0 0 0-2.9z"/></svg></span>
+        <span class="label">Instagram<small>@pocketplus.app</small></span>
+        <span class="arrow" aria-hidden="true">&rarr;</span>
+      </a>
+      <a class="btn x" href="/links/x/">
+        <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M18.2 2.3h3.4l-7.4 8.5L23 21.7h-6.8l-5.3-7-6.1 7H1.4l7.9-9L1 2.3h7l4.8 6.4 5.4-6.4zm-1.2 17.5h1.9L7.1 4.2H5.1l11.9 15.6z"/></svg></span>
+        <span class="label">X (Twitter)<small>News and updates</small></span>
+        <span class="arrow" aria-hidden="true">&rarr;</span>
+      </a>
+      <a class="btn tt" href="https://tiktok.com/@pocketplus.app">
+        <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 3.5v10.2a3.7 3.7 0 1 1-3.7-3.7"/><path d="M14.5 3.5c.3 2.4 1.9 4 4.3 4.2"/></svg></span>
+        <span class="label">TikTok<small>@pocketplus.app</small></span>
+        <span class="arrow" aria-hidden="true">&rarr;</span>
+      </a>
+      <a class="btn ph" href="/producthunt/">
+        <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#da552f"/><path fill="#fff" d="M8.6 6.8h3.8a3.4 3.4 0 0 1 0 6.8h-1.7v2.6H8.6V6.8zm2.1 2v2.8h1.6a1.4 1.4 0 0 0 0-2.8h-1.6z"/></svg></span>
+        <span class="label">Product Hunt<small>Support us with an upvote</small></span>
+        <span class="arrow" aria-hidden="true">&rarr;</span>
+      </a>
+    </nav>
+  </div>
+</main>
+</body>
+</html>
