@@ -1,0 +1,21 @@
+{
+  "updated": "2026-12-19T18:48:57.568Z",
+  "window": "last 30 minutes",
+  "activeUsers": 1,
+  "countries": [
+    {
+      "country": "Israel",
+      "activeUsers": 1
+    }
+  ],
+  "events": [
+    {
+      "event": "user_engagement",
+      "count": 2
+    },
+    {
+      "event": "session_start",
+      "count": 1
+    }
+  ]
+}
