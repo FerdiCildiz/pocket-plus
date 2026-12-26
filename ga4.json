@@ -1,0 +1,45 @@
+{
+  "updated": "2026-12-26T13:43:29.035Z",
+  "window": "last 30 minutes",
+  "activeUsers": 4,
+  "countries": [
+    {
+      "country": "France",
+      "activeUsers": 1
+    },
+    {
+      "country": "Spain",
+      "activeUsers": 1
+    },
+    {
+      "country": "Türkiye",
+      "activeUsers": 1
+    },
+    {
+      "country": "United Kingdom",
+      "activeUsers": 1
+    }
+  ],
+  "events": [
+    {
+      "event": "page_view",
+      "count": 6
+    },
+    {
+      "event": "first_visit",
+      "count": 4
+    },
+    {
+      "event": "session_start",
+      "count": 4
+    },
+    {
+      "event": "user_engagement",
+      "count": 3
+    },
+    {
+      "event": "scroll",
+      "count": 1
+    }
+  ]
+}
