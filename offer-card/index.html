@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Pocket+ pricing</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;background:transparent}
+body{font-family:-apple-system,BlinkMacSystemFont,"Inter","Helvetica Neue",Arial,sans-serif;color:#fff;-webkit-font-smoothing:antialiased;-webkit-user-select:none;user-select:none;cursor:default}
+.card{width:100%;max-width:480px;margin:0 auto;padding:22px 28px 22px;background:#050505}
+.logo{text-align:center;font-size:25px;font-weight:700;letter-spacing:-.3px;margin:0 0 22px}
+.eyebrow{margin:0 0 10px;font-size:13px;font-weight:500;letter-spacing:.2px;color:#f9d235;text-transform:uppercase}
+h1{margin:0 0 12px;font-size:26px;line-height:1.2;font-weight:700;letter-spacing:-.4px}
+.lead{margin:0 0 22px;font-size:15px;line-height:1.5;color:#e9e9ea}
+.plans{border:1px solid #2b2b2d;border-radius:16px;padding:0 20px;margin:0 0 18px}
+.plan{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 0}
+.plan+.plan{border-top:1px solid #2b2b2d}
+.name{font-size:17px;font-weight:600}
+.was{margin-top:6px;font-size:14px;color:#a9a9ad}
+.right{text-align:right;white-space:nowrap}
+.price{font-size:26px;font-weight:700;letter-spacing:-.3px}
+.price small{font-size:14px;font-weight:600}
+.save{margin-top:5px;font-size:13px;font-weight:500;color:#f9d235}
+.note{margin:0 0 20px;text-align:center;font-size:14px;color:#a9a9ad}
+.cta{display:block;width:100%;padding:17px 20px;border-radius:999px;background:#f9d235;color:#111;font-size:17px;font-weight:600;text-align:center;text-decoration:none;cursor:pointer}
+.cta:hover{filter:brightness(1.05)}
+.later{display:block;width:100%;margin:12px 0 0;padding:8px;border:0;background:none;color:#a9a9ad;font:inherit;font-size:14px;cursor:pointer}
+.later:hover{color:#fff}
+</style></head><body>
+<div class="card" id="card">
+  <p class="logo">Pocket+</p>
+  <p class="eyebrow" id="eyebrow"></p>
+  <h1 id="h1"></h1>
+  <p class="lead" id="lead"></p>
+  <div class="plans">
+    <div class="plan"><div><div class="name">Annual Pro</div><div class="was" id="wa"></div></div><div class="right"><div class="price">$49.99<small id="yr"></small></div><div class="save" id="sa"></div></div></div>
+    <div class="plan"><div><div class="name">Lifetime Pro</div><div class="was" id="wl"></div></div><div class="right"><div class="price">$79.99</div><div class="save" id="sl"></div></div></div>
+  </div>
+  <p class="note" id="note"></p>
+  <a class="cta" id="cta" href="https://pocketplus.app/#pricing"></a>
+  <button class="later" id="later" type="button"></button>
+</div>
+<script>
+const L={
+en:{e:"Exclusive introductory pricing",h:"Go Pro. Save up to $50.",l:"Unlock the full potential of your DJI Osmo Pocket at our introductory prices before January 1, 2027.",yr:"/yr",wa:"$59.99/yr from Jan 1",wl:"$129.99 from Jan 1",s:"Save",n:"One license. Mac + Windows.",c:"Upgrade Now & Save",x:"Maybe Later"},
+tr:{e:"Özel başlangıç fiyatları",h:"Pro'ya geç. $50'a kadar tasarruf et.",l:"DJI Osmo Pocket'inin tüm potansiyelini 1 Ocak 2027'den önce başlangıç fiyatlarıyla aç.",yr:"/yıl",wa:"1 Ocak'tan sonra $59.99/yıl",wl:"1 Ocak'tan sonra $129.99",s:"Tasarruf",n:"Tek lisans. Mac + Windows.",c:"Şimdi yükselt ve tasarruf et",x:"Belki sonra"},
+de:{e:"Exklusive Einführungspreise",h:"Mit Pro starten. Bis zu $50 sparen.",l:"Hol das Maximum aus deiner DJI Osmo Pocket, zu unseren Einführungspreisen vor dem 1. Januar 2027.",yr:"/Jahr",wa:"Ab 1. Jan. $59.99/Jahr",wl:"Ab 1. Jan. $129.99",s:"Spare",n:"Eine Lizenz. Mac + Windows.",c:"Jetzt upgraden und sparen",x:"Vielleicht später"},
+es:{e:"Precios de lanzamiento exclusivos",h:"Pásate a Pro. Ahorra hasta $50.",l:"Aprovecha todo el potencial de tu DJI Osmo Pocket con nuestros precios de lanzamiento antes del 1 de enero de 2027.",yr:"/año",wa:"$59.99/año desde el 1 ene",wl:"$129.99 desde el 1 ene",s:"Ahorra",n:"Una licencia. Mac + Windows.",c:"Mejorar ahora y ahorrar",x:"Quizá más tarde"},
+fr:{e:"Prix de lancement exclusifs",h:"Passez à Pro. Économisez jusqu'à $50.",l:"Libérez tout le potentiel de votre DJI Osmo Pocket aux prix de lancement avant le 1er janvier 2027.",yr:"/an",wa:"$59.99/an dès le 1er janv.",wl:"$129.99 dès le 1er janv.",s:"Économisez",n:"Une licence. Mac + Windows.",c:"Passer à Pro et économiser",x:"Plus tard"},
+ja:{e:"限定の導入価格",h:"Proにアップグレード。最大$50お得。",l:"2027年1月1日までの導入価格で、DJI Osmo Pocketの可能性を最大限に引き出しましょう。",yr:"/年",wa:"1月1日以降は年$59.99",wl:"1月1日以降は$129.99",s:"お得",n:"1つのライセンスでMacとWindowsに対応。",c:"今すぐアップグレードしてお得に",x:"あとで"},
+zh:{e:"限时入门价",h:"升级 Pro，最多省 $50。",l:"在 2027 年 1 月 1 日前以入门价解锁 DJI Osmo Pocket 的全部潜力。",yr:"/年",wa:"1 月 1 日起 $59.99/年",wl:"1 月 1 日起 $129.99",s:"省",n:"一个许可证，Mac + Windows 通用。",c:"立即升级并省钱",x:"以后再说"},
+pt:{e:"Preços de lançamento exclusivos",h:"Vá de Pro. Economize até $50.",l:"Libere todo o potencial da sua DJI Osmo Pocket com os preços de lançamento antes de 1º de janeiro de 2027.",yr:"/ano",wa:"$59.99/ano a partir de 1º jan.",wl:"$129.99 a partir de 1º jan.",s:"Economize",n:"Uma licença. Mac + Windows.",c:"Fazer upgrade e economizar",x:"Talvez depois"}
+};
+const q=new URLSearchParams(location.search).get("lang")||navigator.language||"en";
+const k=q.toLowerCase().startsWith("zh")?"zh":q.toLowerCase().slice(0,2);
+const t=L[k]||L.en;
+document.documentElement.lang=L[k]?k:"en";
+const $=i=>document.getElementById(i);
+$("eyebrow").textContent=t.e;$("h1").textContent=t.h;$("lead").textContent=t.l;$("yr").textContent=t.yr;
+$("wa").textContent=t.wa;$("wl").textContent=t.wl;$("sa").textContent=t.s+" $10";$("sl").textContent=t.s+" $50";
+$("note").textContent=t.n;$("cta").textContent=t.c;$("later").textContent=t.x;
+const post=m=>{try{window.webkit.messageHandlers.pp.postMessage(m)}catch(e){}};
+$("later").addEventListener("click",()=>post({t:"close"}));
+$("cta").addEventListener("click",()=>post({t:"cta"}));
+const h=()=>post({t:"h",v:Math.ceil($("card").getBoundingClientRect().height)});
+addEventListener("load",h);addEventListener("resize",h);
+</script></body></html>

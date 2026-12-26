@@ -1,0 +1,333 @@
+/* newhome: fontlar Archivo, ana sayfa yapisi eskisiyle ayni */
+:root{--text:"Archivo","Helvetica Neue",Arial,sans-serif;--display:"Archivo","Helvetica Neue",Arial,sans-serif}
+.nh{position:relative}
+/* hero (Figma 4:30, 1920x1100 tasarim; JS --s ile olcekler) */
+.nh{padding:0;overflow:clip}
+.nh .glow{display:none}
+.nh .nh-holder{position:relative;height:calc(100vh + var(--nhr,0px))}
+.nh .nh-pin{position:sticky;top:0;height:100vh;overflow:hidden;background:radial-gradient(50% 43.9% at 50% 56.1%,#201f21 0,#101011 50%,#080808 75%,#000 100%)}
+.nh .nh-hstage{position:absolute;left:var(--nhl,calc(50% - 960px*var(--nhs,.5)));top:var(--nhst,0px);width:1920px;height:1100px;transform-origin:0 0;transform:scale(var(--nhs,.5))}
+.nh .nh-copy{position:absolute;left:0;right:0;top:calc(160px + var(--nhcy,0px));display:flex;flex-direction:column;align-items:center;text-align:center;gap:30px;font-family:"Archivo","Helvetica Neue",Arial,sans-serif;color:#fff;opacity:clamp(0,calc(1 - var(--nhp,0)*3),1);transform:translateY(calc(var(--nhp,0)*-90px))}
+.nh h1{font:500 56px/1.12 "Archivo","Helvetica Neue",Arial,sans-serif;letter-spacing:0}
+.nh .nh-copy .nh-sub{width:750px;max-width:none;font:300 20px/30px "Archivo","Helvetica Neue",Arial,sans-serif;letter-spacing:.2px;margin:-18px 0 0;color:#fff}
+.nh .nh-cta{display:flex;gap:20px;margin-top:0}
+.nh .nh-cta .btn{width:190px;min-width:0;white-space:nowrap;height:50px;padding:0 20px;font:600 20px/normal "Archivo","Helvetica Neue",Arial,sans-serif;border:0;border-radius:999px;display:flex;align-items:center;justify-content:center}
+.nh .nh-cta .btn:not(.btn-gold){background:rgba(255,255,255,.1)}
+.nh .nh-cta .btn-gold{background:linear-gradient(180deg,#fbce5c,#eeae26);color:#000}
+.nh-compat{display:none}
+.nh-compat small{display:block;font:300 16px/normal "Archivo","Helvetica Neue",Arial,sans-serif;letter-spacing:.16px;color:#fff;margin:0 0 10px}
+.nh-compat .nh-logos{display:flex;width:430px;height:51px;overflow:hidden;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 18%,#000 82%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 18%,#000 82%,transparent 100%)}
+.nh-track{display:flex;align-items:center;gap:40px;padding-right:40px;flex:none;animation:nhmarq 22s linear infinite}
+@keyframes nhmarq{to{transform:translateX(-100%)}}
+@media (prefers-reduced-motion:reduce){.nh-track{animation:none}}
+.nh-track img{display:block;flex:none;max-width:none;opacity:1}
+.nh-track .nh-yt{position:relative;flex:none;width:116.25px;height:25px}
+.nh-track .nh-yt img{position:absolute}
+.nh-artbox{position:absolute;left:725px;top:320.81px;width:1080px;height:737px;transform-origin:50% 50%;transform:translate(calc(var(--nhx,0)*1px),calc(var(--nhy,0)*1px)) scale(var(--nhk,1));will-change:transform}
+.nh-art{position:relative;width:1080px;height:737px;transform-origin:0 0}
+.nh-winwrap{position:absolute;left:118.8px;top:0;width:961px;height:697.7px;display:flex;align-items:center;justify-content:center}
+.nh-win{width:915px;background:#1e1e1e;border-radius:16.73px;overflow:clip;box-shadow:0 56.86px 174.29px #000000e6;
+  font-family:-apple-system,"SF Pro Text","SF Pro",system-ui,"Helvetica Neue",Arial,sans-serif;font-weight:300;color:#d7d7d7}
+.nh-win svg{display:block;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.nh-vw{position:absolute;inset:0;opacity:var(--nhv,0);background:#000}
+.nh-videl{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;background:#000;transition:opacity .7s ease}
+.nh-videl.show{opacity:1}
+.nh-win .nh-tb{height:48.1px;display:flex;align-items:center;justify-content:space-between;padding:8.37px 16.73px;color:#fff}
+.nh-win .nh-tl{display:flex;align-items:center;gap:16.73px}
+.nh-win .nh-dots{display:flex;gap:8px}.nh-win .nh-dots i{width:12px;height:12px;border-radius:50%}
+.nh-win .nh-ttl{display:flex;align-items:center;gap:8.37px;font:400 18.82px/1 -apple-system,"SF Pro Text",system-ui,sans-serif;color:rgba(255,255,255,.85);letter-spacing:-.38px}
+.nh-win .nh-pro{background:linear-gradient(90deg,#f9d235,#f9e935);color:#000;border-radius:4.18px;padding:4.18px;font:700 9.41px/6.72px -apple-system,"SF Pro Text",system-ui,sans-serif;letter-spacing:.19px;display:inline-block;height:auto}
+.nh-win .nh-tr{display:flex;align-items:center;gap:16.73px}
+.nh-win .nh-tr span{display:flex;align-items:center;gap:6.27px;font-size:12.55px;letter-spacing:.25px}
+.nh-win .nh-tr svg{width:19px;height:19px}
+.nh-win .nh-vid{position:relative;aspect-ratio:1200/675;overflow:hidden;background:#000}
+.nh-win .nh-vid>.nh-loop,.nh-win .nh-vid>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.nh-win .nh-chip{position:absolute;display:flex;align-items:center;gap:5.23px;height:25.1px;padding:0 6.27px;border-radius:999px;background:rgba(0,0,0,.2);box-shadow:0 3.14px 18.82px #0000001a;font-size:13.6px;color:#d7d7d7;white-space:nowrap}
+.nh-win svg.nh-cd{width:12.55px;height:12.55px}
+.nh-win .nh-chip svg{width:14px;height:14px}
+.nh-win .nh-chip .nh-cd{width:12.55px;height:12.55px}
+.nh-win .nh-mic{position:absolute;left:20.9px;top:20.9px;display:flex;align-items:center;gap:16.73px}
+.nh-win .nh-meter{width:94.1px;display:flex;flex-direction:column;gap:2.09px}
+.nh-win .nh-meter b{display:block;position:relative;height:4.18px;border-radius:99px;background:rgba(255,255,255,.2);overflow:hidden}
+.nh-win .nh-meter b::before{content:"";position:absolute;left:0;top:0;bottom:0;width:var(--w);background:#4ad15b}
+.nh-win .nh-meter b::after{content:"";position:absolute;right:var(--r);top:0;bottom:0;width:2.09px;background:#f34648}
+.nh-win .nh-bl{left:20.9px;top:460px;display:flex;gap:16.73px;position:absolute}
+.nh-win .nh-bl .nh-chip{position:static}
+.nh-win .nh-tc{position:absolute;left:50%;top:16.73px;transform:translateX(-50%);display:flex;gap:8.37px}
+.nh-win .nh-rnd{display:grid;place-items:center;border-radius:999px;background:rgba(0,0,0,.4);box-shadow:0 3.14px 18.82px #0000001a;color:#fff}
+.nh-win .nh-tc .nh-rnd{width:33.46px;height:33.46px}.nh-win .nh-tc .nh-rnd svg{width:16px;height:16px}
+.nh-win .nh-scn{position:absolute;right:21.26px;top:20.91px;font-size:15.69px;text-shadow:0 0 6.27px #00000026}
+.nh-win .nh-nums{position:absolute;right:20.91px;top:56.47px;display:flex;flex-direction:column;align-items:center;gap:10.46px}
+.nh-win .nh-nums span{display:grid;place-items:center;width:25.1px;height:25.1px;border-radius:50%;background:rgba(0,0,0,.3);font:400 14.64px/1 -apple-system,"SF Pro Text",system-ui,sans-serif;color:#d7d7d7;box-shadow:0 0 6.27px #00000026}
+.nh-win .nh-nums span.nh-dim{opacity:.5}
+.nh-win .nh-nums span.nh-pl{width:33.46px;height:33.46px}.nh-win .nh-nums svg{width:15px;height:15px}
+.nh-win .nh-hist{position:absolute;left:20.91px;top:62.74px;display:flex;align-items:center;gap:5.23px;font-size:15.69px;text-shadow:0 0 6.27px #00000026}
+.nh-win .nh-bar{position:relative;height:104.57px;border-top:1.05px solid #ffffff26;background:linear-gradient(180deg,#1e1e1e,#000);color:#fff}
+.nh-win .nh-bar .nh-zoom{position:absolute;left:20.91px;top:-20.91px;width:144.3px;height:46px;border-radius:999px;background:rgba(0,0,0,.2);box-shadow:0 3.14px 18.82px #0000001a;display:flex;align-items:center;justify-content:space-between;padding:0 6.27px;font:400 16.73px/1 -apple-system,"SF Pro Text",system-ui,sans-serif}
+.nh-win .nh-bar .nh-zoom i{display:grid;place-items:center;width:35.6px;height:35.6px;border-radius:50%;background:rgba(0,0,0,.2)}
+.nh-win .nh-bar .nh-zoom svg{width:15px;height:15px}
+.nh-win .nh-joy{position:absolute;right:31.37px;top:-110.85px;width:125.49px;height:125.49px;border-radius:50%;background:rgba(0,0,0,.4)}
+.nh-win .nh-joy svg{position:absolute;width:22px;height:22px}
+.nh-win .nh-joy .nh-k{left:46px;top:46px;width:33.5px;height:33.5px;border-radius:50%;background:rgba(255,255,255,.32);box-shadow:inset 0 0 0 1px #fff3}
+.nh-win .nh-rt{position:absolute;right:20.91px;top:calc(50% - 15.7px);display:flex;gap:10.46px}
+.nh-win .nh-rt .nh-rnd{width:41.83px;height:41.83px;background:rgba(0,0,0,.2)}
+.nh-win .nh-rt .nh-rnd svg{width:19px;height:19px}
+.nh-win .nh-rec{position:absolute;left:50%;top:-32.42px;transform:translateX(-50%);display:flex;align-items:center;gap:16.73px}
+.nh-win .nh-rec .nh-rnd{width:46px;height:46px}.nh-win .nh-rec .nh-rnd svg{width:20px;height:20px}
+.nh-win .nh-rec .nh-timer{height:64.8px;display:flex;align-items:center;gap:9.41px;padding:0 14.64px;border-radius:999px;background:rgba(0,0,0,.4);font-size:18.82px}
+.nh-win .nh-rec .nh-dot{width:33.46px;height:33.46px;border-radius:50%;background:#f34648;box-shadow:inset 0 0 0 3px #fff}
+.nh-win .nh-mid{position:absolute;left:50%;top:50.72px;transform:translateX(-50%);display:flex;gap:10.46px}
+.nh-win .nh-pill{display:flex;align-items:center;gap:5.23px;padding:4.18px 8.37px;border-radius:999px;background:#ffffff1a;box-shadow:0 0 6.27px #00000026;font-size:13.6px;color:#d7d7d7;white-space:nowrap}
+.nh-win .nh-pill svg{width:14px;height:14px}
+.nh-win .nh-bl2{position:absolute;left:26.14px;top:calc(50% + 11px - 15px);display:flex;gap:16.73px}
+.nh-cam{position:absolute;left:370px;top:622.2px;width:188.25px;height:457.8px;max-width:none;object-fit:fill;filter:drop-shadow(24px 8px 26px rgba(0,0,0,.55));opacity:calc(clamp(0,calc(1 - var(--nhp,0)*4),1)*var(--nhdim,1));transform:translateY(calc(var(--nhp,0)*70px));pointer-events:none}
+.nh-phone{position:absolute;left:1272.2px;top:506px;width:277.77px;height:574px;opacity:calc(clamp(0,calc(1 - var(--nhp,0)*4),1)*var(--nhdim,1));transform:translateY(calc(var(--nhp,0)*70px));pointer-events:none;filter:drop-shadow(24px 8px 26px rgba(0,0,0,.55))}
+.nh-phone img{position:absolute;display:block;max-width:none}
+.nh-phone .nh-pf{left:0;top:0;width:277.77px;height:574px}
+.nh-phone .nh-ps{left:10.9px;top:8.9px;width:255.67px;height:555.74px}
+.nh-bgb{position:absolute;inset:0;pointer-events:none;opacity:clamp(0,calc(1 - var(--nhp,0)*1.6),1);background:radial-gradient(ellipse calc(960px*var(--nhs,.5)) calc(500px*var(--nhs,.5)) at 50% 54.5%,#113a66 0,#0d2c4c 25%,#091d33 50%,#040f19 75%,#02070d 87.5%,#000 100%)}
+
+/* kisa ekran (<900px yukseklik): baslik solda 2 satir, UI+kamera+telefon saga */
+.nh-c .nh .nh-copy{left:var(--nhcl,120px);right:auto;width:520px;top:var(--nhct,150px);zoom:var(--nhz,1.1);align-items:flex-start;text-align:left;gap:24px}
+.nh-c .nh .nh-copy .nh-sub{width:480px;margin-top:-12px}
+.nh-c .nh-cam{left:calc(var(--nhc0,1225px) - 565px)}
+.nh-c .nh-phone{left:calc(var(--nhc0,1225px) + 337.2px)}
+.nh-c header.nav{padding-left:15px!important;padding-right:15px!important}
+
+/* mobil video (mevcut sitedeki YouTube tanitimi); masaustunde gizli */
+.nh-mvid{display:none}
+@media (max-width:1000px){
+  .nh-mvid{display:block;margin-top:36px}
+  .nh-mvid .win.promo{width:100%;height:auto;aspect-ratio:16/9;border-radius:16px}
+  .nh-mvid .yt-btn{height:40px;min-width:40px}
+  .nh-mvid .yt-mute{top:12px;right:12px}
+  .nh-mvid .yt-link{bottom:12px;right:12px}
+  .nh-artbox,.nh-cam,.nh-phone{display:none}
+  .nh-bgb{z-index:-1;background:radial-gradient(ellipse 110% 55% at 50% 42%,#113a66 0,#0d2c4c 25%,#091d33 50%,#040f19 75%,#02070d 87.5%,#000 100%)}
+  .nh .nh-pin{isolation:isolate}
+  .nh-compat{display:block}
+  .nh .nh-copy{opacity:1;transform:none;align-items:stretch;text-align:left;gap:20px}
+  .nh .nh-copy .nh-sub{width:auto}
+  .nh .nh-holder{height:auto}
+  .nh .nh-pin{position:relative;height:auto;padding:110px clamp(20px,5vw,40px) 30px}
+  .nh .nh-hstage{position:static;width:auto;height:auto;transform:none}
+  .nh .nh-copy,.nh-compat{position:static;width:auto;opacity:1;transform:none}
+  .nh h1{font-size:clamp(40px,11vw,64px);line-height:1.04}
+  .nh .nh-copy .nh-sub{font-size:17px;line-height:1.5;margin-top:-3px}
+  .nh .nh-cta .btn{flex:1 1 140px;width:auto;min-width:0;font-size:17px;white-space:normal;height:auto;min-height:45px;padding:8px 12px;line-height:1.15}
+  .nh-compat{margin-top:28px}
+  .nh-compat{width:100%}
+  .nh-compat small{text-align:center}
+  .nh-compat .nh-logos{width:100%;max-width:none}
+  .nh-artbox{position:relative;left:auto;top:auto;width:100%;height:calc(737px*var(--nha,.3));margin-top:36px;transform:none}
+  .nh-art{transform:scale(var(--nha,.3))}
+  .nh-videl{display:none}
+}
+
+/* glass look without backdrop-filter (cheap: static paint only) */
+.nh-win .nh-chip,.nh-win .nh-rnd,.nh-win .nh-zoom,.nh-win .nh-zoom i,.nh-win .nh-joy,.nh-win .nh-timer,.nh-win .nh-pill,.nh-win .nh-nums span{
+  background-image:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,.03) 55%,rgba(255,255,255,0));
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.14),inset 0 1px 0 rgba(255,255,255,.28),0 3px 14px rgba(0,0,0,.18)}
+.nh-win .nh-chip,.nh-win .nh-rnd,.nh-win .nh-timer,.nh-win .nh-joy{background-color:rgba(0,0,0,.6)}
+.nh-win .nh-rnd,.nh-win .nh-timer,.nh-win .nh-pill,.nh-win .nh-bl .nh-chip{position:relative}
+.nh-win .nh-zoom,.nh-win .nh-joy{position:absolute}
+.nh-win .nh-zoom{background:rgba(0,0,0,.55)}
+.nh-win .nh-pill{background-color:rgba(0,0,0,.4)}
+.nh-win .nh-nums span{background-color:rgba(0,0,0,.4)}
+.nh-win .nh-timer img{width:33px;height:33px;display:block}
+.nh-win .nh-joy>svg,.nh-win .nh-joy>.nh-k{z-index:2}
+
+/* centered state (Figma 5:1404): heading, caption, nav all scale with --nhg */
+.nh-hd{position:absolute;z-index:5;top:var(--nhgt,104px);left:calc(50% - 549px*var(--nhg,.5));width:1098px;display:flex;align-items:center;justify-content:space-between;transform:scale(var(--nhg,.5));transform-origin:0 0;opacity:var(--nhn,0);pointer-events:none;color:#fff;font-family:"Archivo","Helvetica Neue",Arial,sans-serif}
+.nh-hdt{display:flex;flex-direction:column;gap:10px;width:803px}
+.nh-hd h2{margin:0;font:500 50px/normal "Archivo","Helvetica Neue",Arial,sans-serif;color:#fff;letter-spacing:0}
+.nh-hd p{margin:0;font:300 20px/30px "Archivo","Helvetica Neue",Arial,sans-serif;letter-spacing:.2px;white-space:nowrap}
+.nh-hdb{display:flex;align-items:center;justify-content:center;height:39px;padding:0 20px;border-radius:999px;background:linear-gradient(180deg,#fbce5c,#eeae26);color:#000;font:500 18px/normal "Archivo","Helvetica Neue",Arial,sans-serif;white-space:nowrap;pointer-events:auto}
+@keyframes nhcap{from{opacity:0;filter:blur(4px)}to{opacity:1;filter:none}}
+.nh-navw{position:absolute;left:50%;top:calc(var(--nhgt,104px) + 964px*var(--nhg,.5));transform:translateX(calc(-50% + var(--nhcx,0px))) scale(var(--nhg,.5));transform-origin:50% 0;z-index:5;opacity:var(--nhn,0);pointer-events:none}
+.nh-nav{display:flex;align-items:center;gap:16px}
+.nh-nav button{position:relative;flex:none;height:50px;min-width:50px;padding:0 12.5px;border:0;border-radius:999px;background:linear-gradient(180deg,rgba(255,255,255,.14) 0,rgba(255,255,255,.05) 55%,rgba(255,255,255,.084) 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 0 -1px 0 rgba(255,255,255,.14),inset 0 0 0 1px rgba(255,255,255,.1),0 6px 16px rgba(0,0,0,.4);color:#e6e6e6;display:flex;align-items:center;justify-content:center;gap:0;cursor:pointer;font:300 16px/1 "Archivo","Helvetica Neue",Arial,sans-serif;letter-spacing:.28px;white-space:nowrap;transition:background .3s,color .3s}
+.nh-nav button::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(90% 70% at 28% 0,rgba(255,255,255,.21),rgba(255,255,255,0) 60%),linear-gradient(0deg,rgba(255,255,255,.07),rgba(255,255,255,0) 40%)}
+.nh-nav button:hover{filter:brightness(1.25)}
+.nh-nav svg,.nh-nav .nl{position:relative}
+.nh-nav svg{width:25px;height:25px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.nh-nav .nl{max-width:0;opacity:0;overflow:hidden;transition:max-width .55s cubic-bezier(.3,.7,.2,1),opacity .35s,margin .55s cubic-bezier(.3,.7,.2,1)}
+.nh-nav button.on{color:#fff;padding:0 18px 0 12.5px}
+.nh-nav button.on .nl{max-width:200px;opacity:1;margin-left:9px}
+.nh-nbar,.nh-nav .nbar{display:none}
+.nh-nav button.on .nbar{display:block;position:absolute;left:16px;right:16px;top:calc(100% + 5px);height:2px;border-radius:2px;background:rgba(255,255,255,.2);overflow:hidden}
+.nh-nav button.on .nbar::after{content:"";position:absolute;inset:0;background:#fff;transform-origin:0 50%;transform:scaleX(calc(1 - var(--nhf,0)))}
+@media (min-width:1001px){.nh-navw{pointer-events:auto}.nh-cam{transform-origin:0 0;transform:translate(calc(21.7px*var(--nhp,0)),calc(66.2px*var(--nhp,0))) scale(calc(1 - .1667*var(--nhp,0)))}}
+@media (max-width:1000px){.nh-navw,.nh-hd{display:none}}
+/* header: her zaman kompakt (Figma 5:1004), buton %15 kucuk, gradient/progressive blur yok, sadece bg blur */
+@media (min-width:901px) and (max-width:1200px){header.nav .links{gap:36px}}
+@media (min-width:901px){
+  header.nav,header.nav.scrolled{--nhi:var(--nhw,calc((100% - 1920px*var(--nhs,.5))/2 + 240px*var(--nhs,.5)));--nhm:max(0px,(100% - 1920px)/2);padding:15px calc(15px + var(--nhm));transition:none}
+  header.nav .brand{gap:12.5px}
+  header.nav .links{letter-spacing:.36px}
+  header.nav .links a{font-weight:400;color:#f3f2ff}
+  header.nav .nav-cta{gap:8.5px}
+  header.nav .nav-cta a,header.nav .nav-cta summary{height:33px;padding-top:0;padding-bottom:0;padding-left:17px;padding-right:17px;font-size:15.3px;display:inline-flex;align-items:center}
+  header.nav .nav-bg{bottom:0}
+  header.nav .nav-bg::after{display:none}
+  header.nav .nav-bg i{display:none}
+  header.nav .nav-bg i:nth-child(1){display:block;-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);-webkit-mask-image:none;mask-image:none}
+  header.nav:not(.scrolled) .nav-bg i:nth-child(1){display:block}
+  header.nav .brand .nh-logo{height:calc(41.1px - 7.1px*var(--nhp,0))}
+}
+/* centered-UI backdrop (Figma 5:32): second radial gradient fades in with --nhp */
+.nh .nh-pin::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:var(--nhp,0);background:radial-gradient(ellipse calc(1034px*var(--nhg,.5)) calc(627px*var(--nhg,.5)) at 50% calc(var(--nhgt,104px) + 483px*var(--nhg,.5)),#1a1d22 0,#000 100%)}
+.nh-amb{position:absolute;left:50%;top:calc(var(--nhgt,104px) + 483px*var(--nhg,.5));width:calc(2700px*var(--nhg,.5));height:calc(1600px*var(--nhg,.5));transform:translate(-50%,-50%);opacity:calc(var(--nhp,0)*.5);pointer-events:none;-webkit-mask-image:radial-gradient(ellipse closest-side,#000 0,#000 40%,rgba(0,0,0,.55) 70%,transparent 100%);mask-image:radial-gradient(ellipse closest-side,#000 0,#000 40%,rgba(0,0,0,.55) 70%,transparent 100%)}
+@media (max-width:1000px){.nh-amb{display:none}}
+
+/* yeni logo: ikon + yazi tek SVG (150x40). Acilista 64px, kucuk header'da 34px */
+.brand .nh-logo{display:block;height:34px;width:auto;margin:0;max-width:none;pointer-events:none}
+@media (max-width:900px){.brand .nh-logo{height:42px}}
+
+/* Loved by... bolumu ust padding sifir */
+#reviews.sec-rev{padding-top:0}
+
+/* Use cases bg (Figma 1:212): radial, kenarlar siyah */
+.sec-uc{background:radial-gradient(ellipse closest-side at 50% 50%,#0f061f 50%,#080310 75%,#000 100%)}
+
+/* One camera (scenes): siyah; Features (Figma 1:240): use cases ile ayni radial */
+.sec-scn{background:#000}
+.sec-feat{background:radial-gradient(ellipse closest-side at 50% 50%,#0f061f 50%,#080310 75%,#000 100%)}
+
+/* iPad mini yatay (901-1200): logo ve butonlar kenarlara */
+@media (min-width:901px) and (max-width:1000px){
+  header.nav,header.nav.scrolled{padding-left:15px;padding-right:15px}
+  /* hero icerigi: sol ve sag kenardan 50px (tasarim 240..1805 -> ekran 50..w-50) */
+}
+
+/* Use cases > Compatible with: masaustunde eski dizilim, mobilde hero'daki gibi kayan serit */
+.nh-uct{display:contents}
+.nh-uct+.nh-uct{display:none}
+@media (max-width:900px){
+  .sec-uc .compat{width:100%}
+  .sec-uc .logos{flex-wrap:nowrap;justify-content:flex-start;gap:0;width:100%;overflow:hidden;transform:none;
+    -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 18%,#000 82%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 18%,#000 82%,transparent 100%)}
+  .nh-uct,.nh-uct+.nh-uct{display:flex;align-items:center;gap:40px;padding-right:40px;flex:none;animation:nhmarq 22s linear infinite}
+}
+@media (max-width:900px) and (prefers-reduced-motion:reduce){.nh-uct{animation:none}}
+
+/* mobil: CTA bolumundeki kamera gorseli yok */
+@media (max-width:860px){.cta-cam{display:none}.cta-card{min-height:0}.cta-copy{padding-bottom:32px}.cta-links{align-items:center}}
+
+/* hero: face tracking karesi (tanitim videosundaki sari kare, gercek yuz tespitinden) + See all Pro Features */
+.nh-fbw{position:absolute;inset:0;overflow:hidden;opacity:var(--nhv,0);pointer-events:none}
+.nh-fb{position:absolute;left:0;top:0;opacity:0;--bk:1;--c:#f9d235;
+ background:linear-gradient(var(--c),var(--c)) 0 0/calc(20px*var(--bk)) calc(2px*var(--bk)) no-repeat,linear-gradient(var(--c),var(--c)) 0 0/calc(2px*var(--bk)) calc(20px*var(--bk)) no-repeat,
+ linear-gradient(var(--c),var(--c)) 100% 0/calc(20px*var(--bk)) calc(2px*var(--bk)) no-repeat,linear-gradient(var(--c),var(--c)) 100% 0/calc(2px*var(--bk)) calc(20px*var(--bk)) no-repeat,
+ linear-gradient(var(--c),var(--c)) 0 100%/calc(20px*var(--bk)) calc(2px*var(--bk)) no-repeat,linear-gradient(var(--c),var(--c)) 0 100%/calc(2px*var(--bk)) calc(20px*var(--bk)) no-repeat,
+ linear-gradient(var(--c),var(--c)) 100% 100%/calc(20px*var(--bk)) calc(2px*var(--bk)) no-repeat,linear-gradient(var(--c),var(--c)) 100% 100%/calc(2px*var(--bk)) calc(20px*var(--bk)) no-repeat;
+ filter:drop-shadow(0 0 4px rgba(249,210,53,.5)) drop-shadow(0 0 .5px rgba(0,0,0,.6))}
+.nh-all{position:static;height:50px;margin-left:0;display:flex;align-items:center;white-space:nowrap;color:#fff;font:400 20px/normal "Archivo","Helvetica Neue",Arial,sans-serif;letter-spacing:.2px;text-decoration:none;pointer-events:auto;transition:opacity .3s}
+.nh-all:hover{text-decoration:underline;text-underline-offset:4px}
+
+/* hero imleci + tiklanan dugmelerde sari ikon */
+.nh-cur{transition:opacity .25s;position:fixed;left:0;top:0;width:14px;height:20px;transform-origin:1.2px 1.2px;z-index:40;pointer-events:none;opacity:0;overflow:visible;filter:drop-shadow(0 1.5px 3px rgba(0,0,0,.6))}
+.nh-win .nh-rnd.nh-yl{color:#f9d235}
+
+.nh-win .nh-bar .nh-zoom{box-shadow:inset 0 0 0 1px rgba(255,255,255,.14),inset 0 1px 0 rgba(255,255,255,.28),0 3px 14px rgba(0,0,0,.18)}
+
+/* cok hafif arka plan bulaniklik: tum UI dugmeleri */
+.nh-win .nh-chip{transition:color .3s,background-color .3s}
+
+.nh-navw{display:flex;align-items:center;gap:30px}
+
+/* Wide Angle paneli (tanitim videosundaki gibi): acilir, toggle acilir, guc slider'i surulur */
+.nh-win .nh-wp{position:absolute;left:52px;top:438.6px;width:213.6px;height:61.5px;opacity:0;transform-origin:0 100%;z-index:6;pointer-events:none;filter:drop-shadow(0 10px 22px rgba(0,0,0,.5))}
+.nh-win .nh-wp img{display:block;width:100%;height:100%}
+.nh-win .nh-wp .nh-wsw{position:absolute;left:174.7px;top:12.4px;width:24.9px;height:14.6px;border-radius:8px;background:rgba(255,255,255,.2)}
+.nh-win .nh-wp .nh-wsw b{position:absolute;top:1.4px;left:1.4px;width:11.8px;height:11.8px;border-radius:50%;background:#fff;box-shadow:0 .6px 2px rgba(0,0,0,.4)}
+.nh-win .nh-wp .nh-wtr,.nh-win .nh-wp .nh-wfi{position:absolute;left:106.2px;top:35px;height:4.2px;margin-top:0;border-radius:3px}
+.nh-win .nh-wp .nh-wtr{width:93.3px;background:rgba(150,150,150,.8)}
+.nh-win .nh-wp .nh-wfi{background:#0a84ff;width:0}
+.nh-win .nh-wp .nh-wkn{position:absolute;left:106.2px;top:37.1px;width:15.1px;height:15.1px;margin:-7.55px 0 0 -7.55px;border-radius:50%;background:#fff;box-shadow:0 .6px 2.5px rgba(0,0,0,.45)}
+
+
+/* 1201-1439 px: menu araligi 1200 alti ile 1440 ustu arasinda gecis */
+@media (min-width:1201px) and (max-width:1439px){
+  header.nav .links{gap:48px;font-size:17px}
+}
+/* mobil: küçük dokunma hedeflerini büyüt (görünüm aynı kalır) */
+@media (max-width:700px){
+  .pz-i,.os{position:relative}
+  .pz-i::after,.os::after{content:"";position:absolute;inset:-8px}
+  .pz-cmp{display:inline-block;padding:8px 0}
+}
+/* diger diller: uzun metinler icin dar genislikte header ve buton ayari */
+@media (min-width:901px) and (max-width:1200px){
+  html:not([lang^="en"]) header.nav .links{gap:16px;font-size:15px}
+}
+@media (min-width:901px) and (max-width:1100px){
+  html:not([lang^="en"]) header.nav .links{gap:12px;font-size:14px}
+}
+@media (min-width:901px) and (max-width:1000px){
+  html:not([lang^="en"]) header.nav .links{gap:9px;font-size:13px}
+}
+@media (min-width:901px) and (max-width:1000px){
+  html:not([lang^="en"]) header.nav .nh-logo{width:118px;height:auto}
+  html:not([lang^="en"]) header.nav .btn{font-size:13px;padding-left:12px;padding-right:12px}
+}
+
+.nh-tt{position:fixed;z-index:60;left:0;top:0;opacity:0;pointer-events:none;transition:opacity .25s ease;padding:9px 14px;border-radius:12px;background-color:rgba(20,20,22,.88);background-image:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,.03) 55%,rgba(255,255,255,0));box-shadow:inset 0 0 0 1px rgba(255,255,255,.14),inset 0 1px 0 rgba(255,255,255,.28),0 8px 24px rgba(0,0,0,.45);color:#fff;font:400 15px/1.2 "Archivo","Helvetica Neue",Arial,sans-serif;white-space:nowrap}
+@media (max-width:1000px){.nh-tt{display:none}}
+.nh-cam,.nh-phone{transition:translate .45s cubic-bezier(.3,.7,.2,1)}
+.nh-cam:hover,.nh-phone:hover{translate:0 calc(-18px / var(--nhs,1))}
+
+.nh-artbox{opacity:var(--nhdim,1)}
+.nh-cam,.nh-phone,.nh-artbox{transition:translate .45s cubic-bezier(.3,.7,.2,1),opacity .35s ease}
+.nh-hv-cam .nh-phone,.nh-hv-cam .nh-artbox,.nh-hv-phone .nh-cam,.nh-hv-phone .nh-artbox{--nhdim:.7}
+
+/* Windows/Android/Linux: SF Pro yok, taklit uygulama penceresinde Inter */
+html.nh-inter .nh-win,html.nh-inter .nh-win *{font-family:"Inter","Segoe UI",system-ui,sans-serif!important}
+
+/* hero indirme dugmesi: macOS / Windows acilir menusu */
+.nh .nh-copy{z-index:8}
+.nh .nh-cta .dl-dd{display:block}
+.nh .nh-cta .dl-dd>summary.btn{display:flex;gap:8px;cursor:pointer}
+.nh .nh-cta .dl-menu{text-align:left;font-family:"Archivo","Helvetica Neue",Arial,sans-serif}
+@media (max-width:1000px){.nh .nh-cta .dl-dd{flex:1 1 140px;min-width:0}.nh .nh-cta .dl-dd>summary.btn{width:100%;box-sizing:border-box}}
+.nh-win .nh-bar .nh-zoom{-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+
+/* hero: Download Free + Get Pro, altinda lisans notu */
+.nh .nh-ctaw{display:flex;flex-direction:column;align-items:center;gap:14px}
+.nh .nh-cta .btn.btn-gold{width:auto;min-width:190px;padding:0 26px}
+.nh .nh-note{margin:0;font:300 15px/1.3 "Archivo","Helvetica Neue",Arial,sans-serif;letter-spacing:.2px;color:rgba(255,255,255,.7);text-align:center}
+@media (min-width:1001px){html[lang="en"] .nh .nh-copy h1{white-space:nowrap}}
+/* 1700 px civari ekranlarda hero gorselleri (UI, kamera, telefon) %10 kucuk; aralarindaki oranlar korunur (ortak noktadan olceklenir) */
+@media (min-width:1600px) and (max-width:1799px){
+  html:not(.nh-c) .nh{--g0:935px;--gpx:calc((var(--g0) - 565px + max(1805px, var(--g0) + 615px))/2)}
+  html:not(.nh-c) :is(.nh-artbox,.nh-demo,.nh-phone,.nh-cam){scale:.9}
+  html:not(.nh-c) :is(.nh-artbox,.nh-demo){margin:39.07px 0 0 calc((var(--gpx) - 1265px)*.1)}
+  html:not(.nh-c) .nh-phone{margin:28.7px 0 0 calc((var(--gpx) - var(--g0) - 476.1px)*.1)}
+  html:not(.nh-c) .nh-cam{margin:45.78px 0 0 calc((var(--gpx) - var(--g0) + 565px)*.1)}
+}
+/* masaustu: hero butonlari %10 kucuk, ~50px asagida (ekran pikseli; sahne olcegi telafi edilir) */
+@media (min-width:1001px){.nh .nh-ctaw{transform-origin:50% 0;scale:.9;translate:0 calc(50px / var(--nhs,1))}}
+@media (min-width:1001px){.nh .nh-copy h1,.nh .nh-copy .nh-sub{translate:0 calc(50px / var(--nhs,1))}}
+/* tablet: baslik, aciklama ve butonlar ortali */
+@media (max-width:1000px){.nh .nh-copy{align-items:center;text-align:center}.nh .nh-copy .nh-sub{max-width:620px}.nh .nh-ctaw{width:100%;max-width:520px}.nh .nh-cta{width:100%;justify-content:center}}
+/* telefon: butonlar alt alta, tam genislik */
+@media (max-width:600px){.nh .nh-ctaw{max-width:none}.nh .nh-cta{flex-direction:column;align-items:stretch;gap:12px}.nh .nh-cta .btn{flex:none;width:100%}.nh .nh-cta .dl-dd{width:100%;flex:none}.nh .nh-cta .btn-gold{order:-1}}
+/* telefon: baslik 2 satir (EN ve TR), her satir tek parca */
+@media (max-width:600px){.nh h1{font-size:clamp(24px,7.6vw,38px);line-height:1.12;white-space:nowrap}}
+
+/* metin solda duzeni: butonlar ve lisans notu da basligin sol kenarindan baslar */
+@media (min-width:1001px){.nh-c .nh .nh-ctaw{align-items:flex-start;transform-origin:0 0}.nh-c .nh .nh-note{text-align:left}}
+/* ortadaki arayuz: tiklaninca /demo/. Baglanti arayuzle ayni kutuda, altinda durur; arayuz fareyi gecirir */
+.nh-demo{position:absolute;left:725px;top:320.81px;width:1080px;height:737px;transform-origin:50% 50%;transform:translate(calc(var(--nhx,0)*1px),calc(var(--nhy,0)*1px)) scale(var(--nhk,1));pointer-events:none}
+.nh-demo::before{content:"";position:absolute;left:141.8px;top:15px;width:915px;height:667px;border-radius:16.73px;pointer-events:auto}
+.nh-demo:focus-visible{outline:none}
+.nh-demo:focus-visible::before{outline:3px solid #f9d235;outline-offset:6px}
+.nh .nh-artbox{pointer-events:none}
+.nh-hv-demo .nh-cam,.nh-hv-demo .nh-phone{--nhdim:.7}
+@media (max-width:1000px){.nh-demo{display:none}}
+/* masaustu: hero butonlari metne gore genisler, ic bosluk hep ayni */
+@media (min-width:1001px){.nh .nh-cta .dl-dd>summary.btn,.nh .nh-cta .btn.btn-gold{width:auto;min-width:0;padding:0 28px}}
+@media (min-width:1001px){.nh-c .nh .nh-copy h1{white-space:nowrap}}
+/* arayuz de kamera ve telefon gibi hover'da yukari kalkar; ortali duzende lisans notuna degmesin diye daha az */
+@media (min-width:1001px){.nh-hv-demo .nh-artbox{translate:0 calc(-6px / var(--nhs,1))}.nh-c .nh-hv-demo .nh-artbox{translate:0 calc(-18px / var(--nhs,1))}}

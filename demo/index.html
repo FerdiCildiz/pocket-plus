@@ -1,0 +1,1332 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>Try Pocket+ Pro</title>
+<meta name="description" content="Interactive demo of Pocket+ Pro features in the compact window.">
+<link rel="canonical" href="https://pocketplus.app/demo/">
+<link rel="me" href="https://mastodon.social/@pocketplus">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/assets/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/assets/icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Try Pocket+ Pro">
+<meta property="og:description" content="Interactive demo of Pocket+ Pro features in the compact window.">
+<meta property="og:url" content="https://pocketplus.app/demo/">
+<meta property="og:image" content="https://pocketplus.app/assets/og.jpg?v=377400e0">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Pocket+: control your DJI Osmo Pocket from your Mac or PC">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Try Pocket+ Pro">
+<meta name="twitter:description" content="Interactive demo of Pocket+ Pro features in the compact window.">
+<meta name="twitter:image" content="https://pocketplus.app/assets/og.jpg?v=377400e0">
+<meta name="twitter:image:alt" content="Pocket+: control your DJI Osmo Pocket from your Mac or PC">
+<meta name="msvalidate.01" content="C37CE93C5CEE85D6A2781B1A0F80D7F6">
+<script>
+  // Cloudflare Web Analytics (çerezsiz). Kendi ziyaretin için her tarayıcıda bir kez ?notrack=1 aç (?track=1 geri alır).
+  (() => {
+    let off = false;
+    try {
+      const q = new URLSearchParams(location.search);
+      if (q.has('notrack')) localStorage.setItem('notrack', '1');
+      if (q.has('track')) localStorage.removeItem('notrack');
+      off = localStorage.getItem('notrack') === '1';
+    } catch (e) {}
+    if (off) return;
+    const s = document.createElement('script');
+    s.type = 'module';
+    s.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+    s.dataset.cfBeacon = '{"token": "16f12da5593d494e828fd44a928bdd1a"}';
+    document.head.appendChild(s);
+    // Umami Cloud (AB bölgesi, çerezsiz): olaylar için data-umami-event (sections.js satın al/indir bağlantılarına ekler)
+    const u = document.createElement('script');
+    u.defer = true;
+    u.src = 'https://cloud.umami.is/script.js';
+    u.dataset.websiteId = '388f8fe3-fb9c-4250-8e76-82636bcd8735';
+    document.head.appendChild(u);
+  })();
+</script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('consent', 'default', {ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'granted', wait_for_update: 500});
+  // Olay takibi (GTM/GA4'e dataLayer üzerinden gider): indirme tıklaması ve kampanya (utm_source) tıklaması.
+  document.addEventListener('click', function (e) {
+    const a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (!a) return;
+    let url; try { url = new URL(a.getAttribute('href'), location.href); } catch (err) { return; }
+    if (url.hostname === 'github.com' && url.pathname.indexOf('/releases/latest/download/') !== -1) {
+      window.dataLayer.push({event: 'download_click', download_file: url.pathname.split('/').pop(), link_text: (a.textContent || '').trim().slice(0, 60), page_path: location.pathname});
+    } else if (url.hostname === 'apps.microsoft.com') {
+      window.dataLayer.push({event: 'windows_download_click', download_file: 'windows-store', link_text: (a.textContent || '').trim().slice(0, 60), page_path: location.pathname});
+    } else if (url.hostname === 'buy.polar.sh' || url.hostname === 'polar.sh' || url.hostname.endsWith('.polar.sh')) {
+      const plan = ({'polar_cl_mcq1lm': 'monthly', 'polar_cl_7UIIpu': 'annual', 'polar_cl_LyXuhX': 'lifetime'})[url.pathname.split('/').pop().slice(0, 15)] || 'other';
+      window.dataLayer.push({event: 'buy_click', plan: plan, link_text: (a.textContent || '').trim().slice(0, 60), link_url: url.origin + url.pathname, page_path: location.pathname, lang: document.documentElement.lang || 'en'});
+      try { if (window.ym) window.ym(115150480, 'reachGoal', 'buy_click', {plan: plan}); } catch (err) {}
+    } else if (url.searchParams.get('utm_source')) {
+      window.dataLayer.push({event: 'campaign_click', utm_source: url.searchParams.get('utm_source'), utm_campaign: url.searchParams.get('utm_campaign') || '', page_path: location.pathname, link_url: url.origin + url.pathname});
+    }
+  }, true);
+  // Canlı sayaç: açık sekme 20 sn'de bir kendi worker'ımıza "buradayım" der (/realtime/ panelinde görünür). Çerez yok, rastgele oturum kimliği, kişisel veri yok; notrack bayrağı ve botlar sayılmaz.
+  (function () {
+    try { var q = new URLSearchParams(location.search).get('notrack'); if (q === '1') localStorage.setItem('notrack', '1'); else if (q === '0') localStorage.removeItem('notrack'); } catch (e) {}
+    try { if (localStorage.getItem('notrack') === '1') return; } catch (e) {}
+    if (/bot|crawl|spider|headless|lighthouse|preview/i.test(navigator.userAgent)) return;
+    var id, ref = '';
+    try { id = sessionStorage.getItem('pp_id'); if (!id) { id = Math.random().toString(36).slice(2, 12) + Date.now().toString(36).slice(-4); sessionStorage.setItem('pp_id', id); } } catch (e) { id = Math.random().toString(36).slice(2, 14); }
+    try {
+      ref = sessionStorage.getItem('pp_ref');
+      if (ref === null) {
+        var u = new URLSearchParams(location.search).get('utm_source') || '';
+        if (!u && document.referrer) { var h = new URL(document.referrer).hostname.replace(/^www\./, ''); if (h !== location.hostname.replace(/^www\./, '')) u = h; }
+        ref = u.slice(0, 40); sessionStorage.setItem('pp_ref', ref);
+      }
+    } catch (e) { ref = ''; }
+    var hb = 'https://pocketplus-live.ferdicildiz.workers.dev/hb', timer = null;
+    function send(bye) { try { fetch(hb, {method: 'POST', body: JSON.stringify({id: id, p: location.pathname, r: ref, d: innerWidth < 760 ? 'mobile' : 'desktop', l: document.documentElement.lang || 'en', bye: bye ? 1 : 0}), headers: {'Content-Type': 'text/plain'}, keepalive: true, mode: 'cors'}).catch(function () {}); } catch (e) {} }
+    function start() { if (timer) return; send(false); timer = setInterval(function () { send(false); }, 20000); }
+    function stop() { if (timer) { clearInterval(timer); timer = null; } }
+    document.addEventListener('visibilitychange', function () { if (document.hidden) stop(); else start(); });
+    addEventListener('pagehide', function () { send(true); });
+    if (!document.hidden) start();
+  })();
+  (() => {
+    const T = {"en": {"body": "We use cookies for analytics.", "accept": "Accept", "reject": "Reject", "link": "Privacy"}, "tr": {"body": "Analiz için çerez kullanıyoruz.", "accept": "Kabul et", "reject": "Reddet", "link": "Gizlilik"}, "de": {"body": "Wir nutzen Cookies zur Analyse.", "accept": "Akzeptieren", "reject": "Ablehnen", "link": "Datenschutz"}, "fr": {"body": "Nous utilisons des cookies d'analyse.", "accept": "Accepter", "reject": "Refuser", "link": "Confidentialité"}, "es": {"body": "Usamos cookies de análisis.", "accept": "Aceptar", "reject": "Rechazar", "link": "Privacidad"}, "pt": {"body": "Usamos cookies de análise.", "accept": "Aceitar", "reject": "Recusar", "link": "Privacidade"}, "ja": {"body": "分析のためにCookieを使用します。", "accept": "同意する", "reject": "拒否する", "link": "プライバシー"}, "zh": {"body": "我们使用 Cookie 进行分析。", "accept": "接受", "reject": "拒绝", "link": "隐私"}, "vi": {"body": "Chúng tôi dùng cookie để phân tích.", "accept": "Chấp nhận", "reject": "Từ chối", "link": "Quyền riêng tư"}};
+    const lang = (document.documentElement.lang || 'en').toLowerCase().split('-')[0];
+    const t = T[lang] || T.en;
+    let off = false, saved = null;
+    try { off = localStorage.getItem('notrack') === '1'; saved = localStorage.getItem('consent'); } catch (e) {}
+    if (off) return;
+    const MP = '643482745790171', TP = 'DC489IBC77U6OQMIN160';
+    if (MP) {
+      !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+      fbq('init', MP); fbq('track', 'PageView');
+    }
+    if (TP) {
+      !function(w,d,t){w.TiktokAnalyticsObject=t;var ttq=w[t]=w[t]||[];ttq.methods=["page","track","identify","instances","debug","on","off","once","ready","alias","group","enableCookie","disableCookie","holdConsent","revokeConsent","grantConsent"],ttq.setAndDefer=function(t,e){t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}};for(var i=0;i<ttq.methods.length;i++)ttq.setAndDefer(ttq,ttq.methods[i]);ttq.instance=function(t){for(var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n]);return e},ttq.load=function(e,n){var i="https://analytics.tiktok.com/i18n/pixel/events.js";ttq._i=ttq._i||{},ttq._i[e]=[],ttq._i[e]._u=i,ttq._t=ttq._t||{},ttq._t[e]=+new Date,ttq._o=ttq._o||{},ttq._o[e]=n||{};var o=document.createElement("script");o.type="text/javascript",o.async=!0,o.src=i+"?sdkid="+e+"&lib="+t;var a=document.getElementsByTagName("script")[0];a.parentNode.insertBefore(o,a)};ttq.load(TP);ttq.page()}(window,document,'ttq');
+    }
+    const loadGtm = () => {
+      window.dataLayer.push({'gtm.start': Date.now(), event: 'gtm.js'});
+      const s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-KKDFBTWK';
+      document.head.appendChild(s);
+    };
+    // CONSENT_ALWAYS açıksa GTM herkes için yüklenir; reddedenlerde analytics_storage denied kalır (GA4 çerezsiz, anonim ölçüm yapar).
+    const load = () => { gtag('consent', 'update', {analytics_storage: 'granted'}); if (!true) loadGtm(); };
+    if (true) loadGtm();
+    if (saved === 'granted') { load(); return; }
+    if (saved === 'denied') return;
+    const FADE = 450;
+    const fadeIn = (...ns) => { ns.forEach((n) => { n.style.opacity = '0'; n.style.transition = 'opacity ' + FADE + 'ms ease'; }); setTimeout(() => ns.forEach((n) => { n.style.opacity = '1'; }), 50); };
+    const fadeOut = (nodes) => { const l = Array.from(nodes); l.forEach((n) => { n.removeAttribute('data-cc'); n.style.transition = 'opacity ' + FADE + 'ms ease'; n.style.opacity = '0'; n.style.pointerEvents = 'none'; }); setTimeout(() => l.forEach((n) => n.remove()), FADE); };
+    const choose = (grant) => {
+      try { localStorage.setItem('consent', grant ? 'granted' : 'denied'); } catch (e) {}
+      fadeOut(document.querySelectorAll('[data-cc]'));
+      if (grant) load();
+    };
+    const INK = '#0e1318', FONT = 'system-ui,-apple-system,"Segoe UI",sans-serif';
+    const BTN = 'padding:11px 20px;border-radius:12px;font:600 14px/1.25 ' + FONT + ';cursor:pointer;';
+    const mk = (label, css, fn) => { const x = document.createElement('button'); x.type = 'button'; x.textContent = label; x.style.cssText = BTN + css; x.onclick = fn; return x; };
+    const OUTLINE = 'border:1px solid rgba(14,19,24,.35);background:rgba(255,255,255,.55);color:' + INK + ';';
+    const style = document.createElement('style');
+    style.textContent = '[data-cc] button:focus-visible,[data-cc] a:focus-visible{outline:2px solid ' + INK + ';outline-offset:2px}[data-cc] button:hover{filter:brightness(.97)}';
+    document.head.appendChild(style);
+    const show = () => {
+      const st = document.createElement('style');
+      // ince serit: ekranin en altinda, tam genislik, icerik ortali
+      st.textContent = '.cc-card{position:fixed;left:0;right:0;bottom:0;z-index:2147483000;box-sizing:border-box;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 18px;padding:8px 16px calc(8px + env(safe-area-inset-bottom,0px));background:#0d0c08;color:#e9e7f3;border-top:1px solid rgba(255,255,255,.14);text-align:center}'
+        + '.cc-card p{margin:0;color:#d3d0dc;font:400 13px/1.35 ' + FONT + '}'
+        + '.cc-card p a{color:#f4c93e;text-decoration:underline;text-underline-offset:2px}'
+        + '.cc-row{display:flex;align-items:center;justify-content:center;gap:8px}.cc-row button{height:30px;padding:0 16px;border-radius:999px;font:600 13px/1 ' + FONT + ';white-space:nowrap;cursor:pointer}'
+        + '.cc-row .cc-ok{border:1px solid #f4c93e;background:linear-gradient(180deg,#fbd95c,#eebb26);color:#14130f}'
+        + '.cc-row .cc-no{border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.08);color:#fff}'
+        + '.cc-card button:focus-visible,.cc-card a:focus-visible{outline:2px solid #f4c93e;outline-offset:2px}'
+        + '.cc-card button:hover{filter:brightness(1.1)}'
+        + '@media (max-width:600px){.cc-row button{height:36px}}';
+      document.head.appendChild(st);
+      const b = document.createElement('div');
+      b.className = 'cc-card';
+      b.setAttribute('data-cc', 'banner');
+      b.setAttribute('role', 'dialog');
+      b.setAttribute('aria-label', 'Cookies');
+      const p = document.createElement('p');
+      p.append(t.body + ' ');
+      const a = document.createElement('a');
+      a.href = '/privacy/';
+      a.textContent = t.link;
+      p.appendChild(a);
+      const row = document.createElement('div');
+      row.className = 'cc-row';
+      const ok = mk(t.accept, '', () => choose(true)); ok.style.cssText = ''; ok.className = 'cc-ok';
+      const no = mk(t.reject, '', () => choose(false)); no.style.cssText = ''; no.className = 'cc-no';
+      row.append(ok, no);
+      b.append(p, row);
+      document.body.appendChild(b);
+      fadeIn(b);
+    };
+    if (document.body) show(); else document.addEventListener('DOMContentLoaded', show);
+  })();
+</script>
+<script defer data-website-id="dfid_wfY6mHzQfwolBjHXlVONV" data-domain="pocketplus.app" src="https://datafa.st/js/script.js"></script>
+<script>
+(function(){try{if(localStorage.getItem('notrack')==='1')return}catch(e){}
+(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r){return}}k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window,document,'script','https://mc.yandex.ru/metrika/tag.js?id=115150480','ym');
+ym(115150480,'init',{ssr:true,webvisor:true,clickmap:true,ecommerce:"dataLayer",referrer:document.referrer,url:location.href,accurateTrackBounce:true,trackLinks:true})})();
+</script>
+<script>
+  // Her indirme düğmesinde ortada isteğe bağlı %10 kod kartı açılır. E-posta girilirse kod e-postaya gider (aktivasyon yok), onay kutusu zorunlu: kod ve duyurular için iletişim izni. "Just download" e-postasız indirir ve kart 30 gün çıkmaz. × ya da Esc kartı kapatır ama indirmez.
+  // Abonelik başarılıysa pp_sub çerezi (1 yıl) konur ve o tarayıcıda kart bir daha çıkmaz. Abonelik hatası indirmeyi engellemez, ama çerez konmaz (kart yine çıkar).
+  // Olaylar yalnızca dataLayer'a gider, kişisel veri içermez.
+  (() => {
+    const T = {"en": {"off": "10% OFF", "ok": "Check your inbox!", "okd": "Your 10% OFF discount code is on its way to", "eh": "Oh, snap!", "ed": "We couldn't complete your subscription.\nBut you can still get Pocket+ Pro.", "ta": "Get Pocket+ Pro", "dl": "Download Pocket+", "title": "Unlock 10% off Pocket+ Lifetime Pro", "desc": "Drop your email to claim your exclusive 10% code\nfor Pocket+ Lifetime Pro license.", "label": "Email address", "ph": "Your email address", "go": "Get my 10% code", "skip": "No thanks, show pricing", "priv": "We use your email only to send your code and occasional Pocket+ news.", "link": "Privacy Policy", "bad": "Please enter a valid email address.", "err": "We couldn't complete your subscription. You can still get Pocket+ Pro.", "sent": "Check your inbox: your 10% code is on its way.", "cb": "I agree to be contacted about promotions and product updates.", "cbreq": "Please tick the box to get your code.", "ph2": "Confirm your email address", "mm": "The email addresses don't match.", "dt": "You're all set", "dd": "Use your 10% code at checkout.", "aq": "Download not started?", "ab": "See pricing", "close": "Close", "w": "Where did you hear about Pocket+?", "g": ["Social Media", "AI Assistant", "Search Engine"], "ot": "Other", "ch": "Choose"}, "tr": {"off": "%10 İNDİRİM", "ok": "Gelen kutunu kontrol et!", "okd": "%10 indirim kodun şu adrese yolda:", "eh": "Eyvah!", "ed": "Kaydını tamamlayamadık.\nAma Pocket+ Pro'yu yine de alabilirsin.", "ta": "Pocket+ Pro'yu al", "dl": "Pocket+'ı indir", "title": "Pocket+ Lifetime Pro'da sana özel %10 indirim", "desc": "E-postanı bırak, Pocket+ Lifetime Pro lisansı için sana özel %10 indirim kodunu kap.", "label": "E-posta adresi", "ph": "E-posta adresin", "go": "%10 kodumu al", "skip": "Hayır, fiyatları göster", "priv": "E-postanı yalnızca kodunu ve ara sıra Pocket+ haberlerini göndermek için kullanırız.", "link": "Gizlilik Politikası", "bad": "Geçerli bir e-posta adresi gir.", "err": "Kaydını tamamlayamadık. Pocket+ Pro'yu yine de alabilirsin.", "sent": "Gelen kutunu kontrol et: %10 kodun yolda.", "cb": "Kampanya ve ürün güncellemeleri için benimle iletişime geçilmesini kabul ediyorum.", "cbreq": "Kodunu almak için kutuyu işaretle.", "ph2": "E-posta adresini tekrar yaz", "mm": "E-posta adresleri eşleşmiyor.", "dt": "Hazırsın", "dd": "Kodunu ödeme sayfasında kullan.", "aq": "İndirme başlamadı mı?", "ab": "Fiyatları gör", "close": "Kapat", "w": "Pocket+'ı nereden duydun?", "g": ["Sosyal Medya", "Yapay Zeka Asistanı", "Arama Motoru"], "ot": "Diğer", "ch": "Seç"}, "de": {"off": "10 % RABATT", "ok": "Prüfe dein Postfach!", "okd": "Dein 10-%-Rabattcode ist unterwegs an", "eh": "Hoppla!", "ed": "Die Anmeldung hat nicht geklappt.\nDu kannst Pocket+ Pro aber trotzdem holen.", "ta": "Pocket+ Pro holen", "dl": "Pocket+ herunterladen", "title": "Dein exklusiver Rabatt: 10 % auf Pocket+ Lifetime Pro", "desc": "Trag deine E-Mail-Adresse ein und hol dir deinen persönlichen 10-%-Code für die Pocket+ Lifetime Pro Lizenz.", "label": "E-Mail-Adresse", "ph": "Deine E-Mail-Adresse", "go": "Meinen 10-%-Code holen", "skip": "Nein danke, Preise ansehen", "priv": "Wir verwenden deine E-Mail nur, um dir deinen Code und gelegentlich Pocket+-Neuigkeiten zu senden.", "link": "Datenschutzerklärung", "bad": "Gib eine gültige E-Mail-Adresse ein.", "err": "Wir konnten deine Anmeldung nicht abschließen. Du kannst Pocket+ Pro trotzdem holen.", "sent": "Prüfe dein Postfach: Dein 10-%-Code ist unterwegs.", "cb": "Ich bin damit einverstanden, dass ihr mich zu Aktionen und Produkt-Updates kontaktiert.", "cbreq": "Setze den Haken, um deinen Code zu erhalten.", "ph2": "E-Mail-Adresse bestätigen", "mm": "Die E-Mail-Adressen stimmen nicht überein.", "dt": "Alles bereit", "dd": "Nutze deinen 10-%-Code an der Kasse.", "aq": "Download nicht gestartet?", "ab": "Preise ansehen", "close": "Schließen", "w": "Wie hast du von Pocket+ erfahren?", "g": ["Soziale Medien", "KI-Assistent", "Suchmaschine"], "ot": "Andere", "ch": "Auswählen"}, "fr": {"off": "10 % DE RÉDUCTION", "ok": "Vérifiez votre boîte mail !", "okd": "Votre code de réduction de 10 % est en route vers", "eh": "Oups !", "ed": "L'inscription a échoué.\nMais vous pouvez quand même obtenir Pocket+ Pro.", "ta": "Obtenir Pocket+ Pro", "dl": "Télécharger Pocket+", "title": "Votre code exclusif : 10 % sur Pocket+ Lifetime Pro", "desc": "Laissez votre e-mail et recevez votre code de réduction de 10 % pour la licence Pocket+ Lifetime Pro.", "label": "Adresse e-mail", "ph": "Votre adresse e-mail", "go": "Recevoir mon code de 10 %", "skip": "Non merci, voir les tarifs", "priv": "Nous n'utilisons votre e-mail que pour envoyer votre code et, de temps en temps, des nouveautés Pocket+.", "link": "Politique de confidentialité", "bad": "Saisissez une adresse e-mail valide.", "err": "Nous n'avons pas pu finaliser votre inscription. Vous pouvez quand même obtenir Pocket+ Pro.", "sent": "Vérifiez votre boîte mail : votre code de 10 % est en route.", "cb": "J'accepte d'être contacté(e) au sujet des promotions et des mises à jour du produit.", "cbreq": "Cochez la case pour recevoir votre code.", "ph2": "Confirmez votre adresse e-mail", "mm": "Les adresses e-mail ne correspondent pas.", "dt": "Tout est prêt", "dd": "Utilisez votre code de 10 % au moment du paiement.", "aq": "Le téléchargement n'a pas démarré ?", "ab": "Voir les tarifs", "close": "Fermer", "w": "Comment avez-vous entendu parler de Pocket+ ?", "g": ["Réseaux sociaux", "Assistant IA", "Moteur de recherche"], "ot": "Autre", "ch": "Choisir"}, "es": {"off": "10 % DE DESCUENTO", "ok": "¡Revisa tu bandeja de entrada!", "okd": "Tu código de descuento del 10 % va de camino a", "eh": "¡Vaya!", "ed": "No pudimos completar tu suscripción.\nPero aún puedes conseguir Pocket+ Pro.", "ta": "Conseguir Pocket+ Pro", "dl": "Descargar Pocket+", "title": "Reclama tu 10 % de descuento en Pocket+ Lifetime Pro", "desc": "Deja tu correo y recibe tu código exclusivo del 10 % para la licencia Pocket+ Lifetime Pro.", "label": "Correo electrónico", "ph": "Tu correo electrónico", "go": "Recibir mi código del 10 %", "skip": "No, gracias, ver precios", "priv": "Solo usamos tu correo para enviarte tu código y, de vez en cuando, novedades de Pocket+.", "link": "Política de privacidad", "bad": "Introduce una dirección de correo válida.", "err": "No pudimos completar tu suscripción. Aun así puedes conseguir Pocket+ Pro.", "sent": "Revisa tu bandeja de entrada: tu código del 10 % va de camino.", "cb": "Acepto que se pongan en contacto conmigo para informarme de promociones y novedades del producto.", "cbreq": "Marca la casilla para recibir tu código.", "ph2": "Confirma tu correo electrónico", "mm": "Las direcciones de correo no coinciden.", "dt": "Todo listo", "dd": "Usa tu código del 10 % al pagar.", "aq": "¿No empezó la descarga?", "ab": "Ver precios", "close": "Cerrar", "w": "¿Cómo conociste Pocket+?", "g": ["Redes sociales", "Asistente de IA", "Buscador"], "ot": "Otro", "ch": "Elegir"}, "pt": {"off": "10% DE DESCONTO", "ok": "Verifique sua caixa de entrada!", "okd": "Seu código de desconto de 10% está a caminho de", "eh": "Opa!", "ed": "Não foi possível concluir sua inscrição.\nMas você ainda pode obter o Pocket+ Pro.", "ta": "Obter o Pocket+ Pro", "dl": "Baixar o Pocket+", "title": "Garanta 10% de desconto no Pocket+ Lifetime Pro", "desc": "Informe seu e-mail e receba seu código exclusivo de 10% para a licença Pocket+ Lifetime Pro.", "label": "Endereço de e-mail", "ph": "Seu endereço de e-mail", "go": "Receber meu código de 10%", "skip": "Não, obrigado, ver preços", "priv": "Usamos seu e-mail apenas para enviar seu código e, de vez em quando, novidades do Pocket+.", "link": "Política de Privacidade", "bad": "Digite um endereço de e-mail válido.", "err": "Não foi possível concluir sua inscrição. Você ainda pode adquirir o Pocket+ Pro.", "sent": "Verifique sua caixa de entrada: seu código de 10% está a caminho.", "cb": "Concordo em ser contatado sobre promoções e atualizações do produto.", "cbreq": "Marque a caixa para receber seu código.", "ph2": "Confirme seu endereço de e-mail", "mm": "Os endereços de e-mail não coincidem.", "dt": "Tudo pronto", "dd": "Use seu código de 10% na finalização da compra.", "aq": "O download não começou?", "ab": "Ver preços", "close": "Fechar", "w": "Como você conheceu o Pocket+?", "g": ["Redes sociais", "Assistente de IA", "Mecanismo de busca"], "ot": "Outro", "ch": "Escolher"}, "ja": {"off": "10%オフ", "ok": "受信トレイをご確認ください!", "okd": "10%割引コードを次のアドレスにお送りしました", "eh": "おっと!", "ed": "登録を完了できませんでした。\nそれでもPocket+ Proはご利用いただけます。", "ta": "Pocket+ Proを入手", "dl": "Pocket+をダウンロード", "title": "Pocket+ Lifetime Proが、あなただけ10%オフ", "desc": "メールアドレスを入力して、限定の10%割引コードを手に入れよう。Pocket+ Lifetime Proライセンスに使えます。", "label": "メールアドレス", "ph": "メールアドレスを入力", "go": "10%コードを受け取る", "skip": "いいえ、料金を見る", "priv": "メールアドレスは、コードの送信とPocket+のお知らせにのみ使用します。", "link": "プライバシーポリシー", "bad": "有効なメールアドレスを入力してください。", "err": "登録を完了できませんでした。Pocket+ Pro はそのままご購入いただけます。", "sent": "受信トレイをご確認ください。10%割引コードをお送りしました。", "cb": "キャンペーンや製品アップデートに関するご連絡を受け取ることに同意します。", "cbreq": "コードを受け取るには、チェックボックスをオンにしてください。", "ph2": "メールアドレスを再入力", "mm": "メールアドレスが一致しません。", "dt": "準備完了です", "dd": "10%コードはお支払い時にご利用ください。", "aq": "ダウンロードが始まりませんか?", "ab": "料金を見る", "close": "閉じる", "w": "Pocket+ をどこで知りましたか?", "g": ["SNS", "AIアシスタント", "検索エンジン"], "ot": "その他", "ch": "選択してください"}, "zh": {"off": "九折优惠", "ok": "请查收邮件!", "okd": "10% 折扣码已发送至", "eh": "哎呀!", "ed": "订阅未成功。\n你仍可获取 Pocket+ Pro。", "ta": "获取 Pocket+ Pro", "dl": "下载 Pocket+", "title": "立享 Pocket+ Lifetime Pro 九折专属优惠", "desc": "填写邮箱，即可领取专属 10% 折扣码，适用于 Pocket+ Lifetime Pro 许可。", "label": "电子邮箱", "ph": "输入电子邮箱地址", "go": "领取 10% 折扣码", "skip": "不用了，查看价格", "priv": "我们仅使用你的邮箱发送折扣码和不定期的 Pocket+ 动态。", "link": "隐私政策", "bad": "请输入有效的电子邮箱地址。", "err": "我们未能完成订阅。你仍然可以获取 Pocket+ Pro。", "sent": "请查收邮件:10% 折扣码已发送。", "cb": "我同意就促销活动和产品更新与我联系。", "cbreq": "请勾选复选框以获取折扣码。", "ph2": "再次输入电子邮箱", "mm": "两次输入的邮箱地址不一致。", "dt": "一切就绪", "dd": "结账时使用你的 10% 折扣码。", "aq": "下载没有开始？", "ab": "查看价格", "close": "关闭", "w": "你是从哪里了解到 Pocket+ 的?", "g": ["社交媒体", "AI 助手", "搜索引擎"], "ot": "其他", "ch": "请选择"}, "vi": {"off": "GIẢM 10%", "ok": "Hãy kiểm tra hộp thư!", "okd": "Mã giảm giá 10% của bạn đang được gửi tới", "eh": "Ôi, tiếc quá!", "ed": "Chúng tôi chưa hoàn tất được việc đăng ký của bạn.\nNhưng bạn vẫn có thể lấy Pocket+ Pro.", "ta": "Lấy Pocket+ Pro", "dl": "Tải Pocket+", "title": "Nhận ngay ưu đãi giảm 10% cho Pocket+ Lifetime Pro", "desc": "Để lại email để nhận mã giảm 10% dành riêng cho giấy phép Pocket+ Lifetime Pro.", "label": "Địa chỉ email", "ph": "Email của bạn", "go": "Nhận mã giảm 10%", "skip": "Thôi, xem bảng giá", "priv": "Chúng tôi chỉ dùng email của bạn để gửi mã và thỉnh thoảng gửi tin tức về Pocket+.", "link": "Chính sách quyền riêng tư", "bad": "Vui lòng nhập một địa chỉ email hợp lệ.", "err": "Chúng tôi chưa hoàn tất được việc đăng ký của bạn. Bạn vẫn có thể lấy Pocket+ Pro.", "sent": "Hãy kiểm tra hộp thư: mã giảm 10% của bạn đang trên đường tới.", "cb": "Tôi đồng ý nhận liên hệ về khuyến mãi và cập nhật sản phẩm.", "cbreq": "Vui lòng đánh dấu vào ô để nhận mã.", "ph2": "Nhập lại địa chỉ email", "mm": "Hai địa chỉ email không khớp nhau.", "dt": "Mọi thứ đã sẵn sàng", "dd": "Hãy dùng mã giảm 10% khi thanh toán.", "aq": "Chưa thấy tải xuống?", "ab": "Xem bảng giá", "close": "Đóng", "w": "Bạn biết đến Pocket+ từ đâu?", "g": ["Mạng xã hội", "Trợ lý AI", "Công cụ tìm kiếm"], "ot": "Khác", "ch": "Chọn"}}, URL_ = "https://pocketplus-subscribe.ferdicildiz.workers.dev/";
+    const lang = (document.documentElement.lang || 'en').toLowerCase().split('-')[0];
+    const t = T[lang] || T.en;
+    const CK = 'pp_sub', YEAR = 31536e3;
+    const APP = /[?&]offer=app\b/.test(location.search);   // uygulama içi duyurudan gelen: kart hemen açılır, e-posta zorunlu ("Just download" ve kaynak sorusu yok), kaynak free_app
+    const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const local = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);   // yerelde 30 gün gizleme yok: her denemede çıksın
+    const seen = () => {
+      if (local || APP) return false;
+      if (document.cookie.split('; ').some((c) => c.indexOf(CK + '=') === 0)) return true;
+      try { if (localStorage.getItem('dl_form_sub')) return true; const k = +localStorage.getItem('dl_form_skip'); return !!(k && Date.now() - k < 30 * 864e5); } catch (e) { return false; }   // eski yöntemle kaydolanlar ve 30 gün içinde atlayanlar tanınsın
+    };
+    const mark = () => {
+      try { document.cookie = CK + '=1; max-age=' + YEAR + '; path=/; SameSite=Lax' + (location.protocol === 'https:' ? '; Secure' : ''); } catch (e) {}
+      try { localStorage.setItem('dl_form_sub', String(Date.now())); } catch (e) {}
+    };
+    const push = (ev) => { try { (window.dataLayer = window.dataLayer || []).push({event: ev, page_path: location.pathname, page_lang: lang}); } catch (e) {} };
+    const EMAIL_RE = /^[^@\s]{1,64}@[^@\s]{1,255}\.[^@\s]{2,}$/;
+    let shown = false, href = '', lastHref = '', busy = false, blank = false, lastBlank = false;
+    const st = document.createElement('style');
+    st.textContent = '.dlf button:focus-visible,.dlf input[type=checkbox]:focus-visible,.dlf a:focus-visible{outline:2px solid #ffc02e;outline-offset:2px}.dlf input:not([type=checkbox]):focus-visible,.dlf select:focus-visible{outline:none;border-color:#ffc02e!important}.dlf input[type=checkbox][aria-invalid=true]{outline:2px solid #ff6b5e;outline-offset:2px}.dlf input[aria-invalid=true]:not([type=checkbox]),.dlf input[aria-invalid=true]:not([type=checkbox]):focus-visible{border-color:#ff6b5e!important}.dlf input::placeholder{color:rgba(255,255,255,.5)}.dlf button:disabled{opacity:.6;cursor:default}';
+    document.head.appendChild(st);
+    const show = () => {
+      if (shown || seen() || !document.body) return;
+      shown = true;
+      const veil = document.createElement('div');
+      veil.style.cssText = 'position:fixed;inset:0;z-index:2147481000;background:rgba(8,6,16,.55);opacity:0;transition:' + (reduce ? 'none' : 'opacity .6s ease');
+      const card = document.createElement('div');
+      card.className = 'dlf';
+      card.setAttribute('role', 'dialog');
+      card.setAttribute('aria-modal', 'true');
+      card.setAttribute('aria-labelledby', 'dlf-t');
+      card.setAttribute('aria-describedby', 'dlf-d');
+      card.style.cssText = 'position:fixed;left:50%;top:50%;z-index:2147482000;width:min(420px,calc(100vw - 32px));max-height:calc(100vh - 32px);overflow:auto;box-sizing:border-box;padding:26px 28px 24px;border-radius:22px;background:rgba(24,19,38,.96);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);border:1px solid rgba(255,255,255,.16);box-shadow:0 24px 80px rgba(0,0,0,.55);font:14px/1.45 system-ui,sans-serif;color:#fff;opacity:0;transform:translate(-50%,calc(-50% + 12px));transition:' + (reduce ? 'none' : 'opacity .6s ease,transform .6s ease');
+      const close = document.createElement('button');
+      close.type = 'button'; close.setAttribute('aria-label', t.close); close.textContent = '\u00d7';
+      close.style.cssText = 'position:absolute;top:12px;right:14px;width:32px;height:32px;border:0;border-radius:8px;background:none;color:rgba(255,255,255,.65);font:22px/1 system-ui,sans-serif;cursor:pointer';
+      const glowBox = document.createElement('div');   // Figma: opak #171225 zemin üstünde 2 bulanık #FFC02E elips (Ellipse 4: difference, Ellipse 5: color-dodge), %40, blur 50
+      glowBox.setAttribute('aria-hidden', 'true');
+      glowBox.style.cssText = 'position:absolute;left:0;top:0;right:0;bottom:0;border-radius:21px;overflow:hidden;isolation:isolate;z-index:-1;background:#171225;pointer-events:none';
+      const glows = [];
+      const mkGlow = (cy, rx, ry, mode) => {
+        const g = document.createElement('div');
+        g.style.cssText = 'position:absolute;left:50%;top:' + (cy - ry) + 'px;width:' + (rx * 2) + 'px;height:' + (ry * 2) + 'px;margin-left:' + (-rx) + 'px;border-radius:50%;background:#ffc02e;opacity:.4;filter:blur(50px);mix-blend-mode:' + mode;
+        glowBox.appendChild(g); glows.push(g);
+      };
+      mkGlow(28, 104.97, 54.7, 'difference'); mkGlow(8.65, 214.73, 35.35, 'color-dodge');
+      const setGlow = (c) => glows.forEach((g) => { g.style.background = c; });   // başarı: yeşil #18AC47, hata: kırmızı #8A1717
+      const head = document.createElement('div');
+      head.style.cssText = 'position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:0;margin:0 0 10px';
+      const gift = document.createElement('div');
+      gift.setAttribute('aria-hidden', 'true');
+      gift.style.cssText = 'width:60px;height:65px;line-height:0;margin:0 0 10px';
+      gift.innerHTML = '<svg width="60" height="65" viewBox="0 0 60 65" fill="none" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="dlfg1" x1="29.9102" y1="32.4531" x2="29.9102" y2="64.9062" gradientUnits="userSpaceOnUse"><stop stop-color="#FFC02E"/><stop offset="1" stop-color="#FF8689"/></linearGradient><linearGradient id="dlfg2" x1="29.9102" y1="32.4531" x2="29.9102" y2="64.9062" gradientUnits="userSpaceOnUse"><stop stop-color="#FFC02E"/><stop offset="1" stop-color="#FF8689"/></linearGradient><path id="dlfp" d="M4.08691 56.793V38.75H26.7617V64.9062H12.4727C9.82878 64.9062 7.77018 64.21 6.29688 62.8174C4.82357 61.4248 4.08691 59.4167 4.08691 56.793ZM33.0283 64.9062V38.75H55.7334V56.793C55.7334 59.4167 54.9967 61.4248 53.5234 62.8174C52.0501 64.21 49.9915 64.9062 47.3477 64.9062H33.0283ZM0 29.6377V23.3105C0 21.2721 0.565104 19.7585 1.69531 18.7695C2.82552 17.7806 4.36947 17.2861 6.32715 17.2861H11.625C10.7572 16.4183 10.071 15.4193 9.56641 14.2891C9.08203 13.1387 8.83984 11.8874 8.83984 10.5352C8.83984 8.49675 9.33431 6.69043 10.3232 5.11621C11.3122 3.52181 12.6341 2.27051 14.2891 1.3623C15.9642 0.454102 17.821 0 19.8594 0C22.1803 0 24.249 0.635742 26.0654 1.90723C27.902 3.17871 29.1836 4.99512 29.9102 7.35645C30.6367 4.99512 31.9082 3.17871 33.7246 1.90723C35.5612 0.635742 37.6299 0 39.9307 0C41.9691 0 43.8258 0.454102 45.501 1.3623C47.1761 2.27051 48.5081 3.52181 49.4971 5.11621C50.486 6.69043 50.9805 8.49675 50.9805 10.5352C50.9805 11.8874 50.7282 13.1387 50.2236 14.2891C49.7393 15.4193 49.0632 16.4183 48.1953 17.2861H53.4932C55.5114 17.2861 57.0654 17.7806 58.1553 18.7695C59.2653 19.7585 59.8203 21.2721 59.8203 23.3105V29.6377C59.8203 31.3734 59.3359 32.665 58.3672 33.5127C57.4186 34.3604 56.0866 34.7842 54.3711 34.7842H33.0283V17.2861H37.4785C39.7591 17.2861 41.515 16.7008 42.7461 15.5303C43.9974 14.3395 44.623 12.9368 44.623 11.3223C44.623 9.72786 44.1286 8.47656 43.1396 7.56836C42.1709 6.66016 40.8792 6.20605 39.2646 6.20605C37.5492 6.20605 36.0758 6.8418 34.8447 8.11328C33.6338 9.38477 33.0283 11.0599 33.0283 13.1387V17.2861H26.7617V13.1387C26.7617 11.0599 26.1562 9.38477 24.9453 8.11328C23.7344 6.8418 22.2712 6.20605 20.5557 6.20605C18.9411 6.20605 17.6393 6.66016 16.6504 7.56836C15.6615 8.47656 15.167 9.72786 15.167 11.3223C15.167 12.9368 15.7926 14.3395 17.0439 15.5303C18.2952 16.7008 20.0612 17.2861 22.3418 17.2861H26.7617V34.7842H5.41895C3.72363 34.7842 2.3916 34.3604 1.42285 33.5127C0.474284 32.665 0 31.3734 0 29.6377Z"/></defs><use href="#dlfp" fill="url(#dlfg1)"/><use href="#dlfp" fill="url(#dlfg2)" style="mix-blend-mode:overlay"/></svg>';
+      const big = document.createElement('p');
+      big.textContent = t.off;
+      big.style.cssText = 'margin:0;font:600 32px/1.1 system-ui,sans-serif;color:#ffc337;white-space:nowrap';
+      const h = document.createElement('h2');
+      h.id = 'dlf-t'; h.textContent = 'Pocket+ Lifetime Pro'; h.setAttribute('aria-label', t.title);
+      h.style.cssText = 'margin:0;font:600 22px/1.25 system-ui,sans-serif;color:#fff';
+      head.append(gift, big, h);
+      const d = document.createElement('p');
+      d.id = 'dlf-d'; d.textContent = t.desc;
+      d.style.cssText = 'margin:0 0 18px;font-size:15px;line-height:1.5;color:rgba(255,255,255,.75);text-align:center;white-space:pre-line;text-wrap:balance';
+      const form = document.createElement('form');
+      form.noValidate = true;
+      const lab = document.createElement('label');
+      lab.htmlFor = 'dlf-e'; lab.textContent = t.label;
+      lab.style.cssText = 'position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap';
+      const em = document.createElement('input');
+      em.id = 'dlf-e'; em.type = 'email'; em.name = 'email'; em.autocomplete = 'email'; em.inputMode = 'email'; em.required = true; em.placeholder = t.ph;
+      em.setAttribute('aria-describedby', 'dlf-m1');
+      em.style.cssText = 'width:100%;box-sizing:border-box;padding:14px 16px;margin:0 0 10px;border-radius:12px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#fff;font:16px system-ui,sans-serif';
+      const em2 = document.createElement('input');
+      em2.id = 'dlf-e2'; em2.type = 'email'; em2.name = 'email2'; em2.autocomplete = 'off'; em2.inputMode = 'email'; em2.placeholder = t.ph2;
+      em2.setAttribute('aria-label', t.ph2); em2.setAttribute('aria-describedby', 'dlf-m2');
+      em2.style.cssText = em.style.cssText;
+      em2.addEventListener('paste', (e) => e.preventDefault());   // yapıştırma kapalı: yazım hatasını yakalamak için ikinci kez elle yazılmalı
+      const mkErr = (id) => { const e = document.createElement('p'); e.id = id; e.setAttribute('role', 'alert'); e.style.cssText = 'display:none;margin:-4px 0 10px;font-size:13px;line-height:1.4;color:#ff9a90'; return e; };
+      const setErr = (inp, e, text) => { if (text) { inp.setAttribute('aria-invalid', 'true'); e.textContent = text; e.style.display = 'block'; } else { inp.removeAttribute('aria-invalid'); e.style.display = 'none'; } };   // her hata kendi alanının altında
+      const err1 = mkErr('dlf-m1'), err2 = mkErr('dlf-m2'), errCb = mkErr('dlf-m3');
+      em.addEventListener('input', () => setErr(em, err1, ''));
+      em2.addEventListener('input', () => setErr(em2, err2, ''));
+      const cbw = document.createElement('label');
+      cbw.style.cssText = 'display:flex;gap:10px;align-items:flex-start;margin:0 0 12px;font-size:13.5px;line-height:1.45;color:rgba(255,255,255,.78);cursor:pointer';
+      const cb = document.createElement('input');
+      cb.type = 'checkbox'; cb.name = 'consent';
+      cb.style.cssText = 'margin:2px 0 0;width:18px;height:18px;flex:none;accent-color:#ffc02e;cursor:pointer';
+      cbw.append(cb, document.createTextNode(t.cb));
+      cb.addEventListener('change', () => setErr(cb, errCb, ''));
+      const sl = document.createElement('label');
+      sl.htmlFor = 'dlf-s'; sl.textContent = t.w;
+      sl.style.cssText = 'display:block;margin:2px 0 6px;font-size:13.5px;line-height:1.4;color:rgba(255,255,255,.78)';
+      const sr = document.createElement('select');
+      sr.id = 'dlf-s'; sr.name = 'source'; sr.setAttribute('aria-label', t.w);
+      sr.style.cssText = 'width:100%;box-sizing:border-box;padding:14px 40px 14px 16px;margin:0 0 10px;border-radius:12px;border:1px solid rgba(255,255,255,.25);background-color:rgba(255,255,255,.08);color:#fff;font:16px system-ui,sans-serif;appearance:none;-webkit-appearance:none;cursor:pointer;text-overflow:ellipsis;white-space:nowrap;overflow:hidden;color-scheme:dark;background-image:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2712%27 height=%277%27%3E%3Cpath d=%27M1 1l5 5 5-5%27 fill=%27none%27 stroke=%27%23fff%27 stroke-width=%271.6%27/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center';
+      const o0 = document.createElement('option');
+      o0.value = ''; o0.textContent = t.w; o0.selected = true; o0.style.cssText = 'background:#181326;color:#fff';
+      sr.appendChild(o0);
+      const SRC = [['social', [['reddit', 'Reddit'], ['facebook', 'Facebook'], ['instagram', 'Instagram'], ['x', 'X (Twitter)'], ['youtube', 'YouTube'], ['threads', 'Threads'], ['bluesky', 'Bluesky'], ['other', 0]]], ['ai', [['chatgpt', 'ChatGPT'], ['claude', 'Claude'], ['perplexity', 'Perplexity'], ['metaai', 'Meta AI'], ['gemini', 'Gemini'], ['other', 0]]], ['search', [['google', 'Google'], ['bing', 'Bing'], ['yandex', 'Yandex'], ['duckduckgo', 'DuckDuckGo'], ['other', 0]]]];
+      SRC.forEach((grp, gi) => {
+        const og = document.createElement('optgroup');
+        og.label = t.g[gi];
+        grp[1].forEach((it) => { const o = document.createElement('option'); o.value = grp[0] + '_' + it[0]; o.textContent = it[1] || t.ot; o.style.cssText = 'background:#181326;color:#fff'; og.appendChild(o); });
+        sr.appendChild(og);
+      });
+      const hp = document.createElement('input');
+      hp.type = 'text'; hp.name = 'website'; hp.tabIndex = -1; hp.autocomplete = 'off'; hp.setAttribute('aria-hidden', 'true'); hp.style.cssText = 'position:absolute;left:-9999px;opacity:0';
+      const btn = 'width:100%;box-sizing:border-box;min-height:48px;padding:12px 18px;border-radius:12px;font:600 16px/1.25 system-ui,sans-serif;cursor:pointer;text-align:center;white-space:normal;';
+      const go = document.createElement('button');
+      go.type = 'submit'; go.textContent = t.go;
+      go.style.cssText = btn + 'border:0;background:#ffc02e;color:#000;margin:0';
+      go.style.marginBottom = '0';
+      const skip = document.createElement('button');
+      skip.type = 'button'; skip.textContent = t.skip;
+      skip.style.cssText = btn + 'border:1px solid rgba(255,255,255,.25);background:none;color:#fff;margin:10px 0 0';
+      form.append(lab, em, err1, em2, err2, ...(APP ? [] : [sr]), hp, cbw, errCb, go, ...(APP ? [] : [skip]));
+      card.append(glowBox, close, head, d, form);
+      const gone = () => { shown = false; document.removeEventListener('keydown', onKey); card.style.opacity = '0'; veil.style.opacity = '0'; setTimeout(() => { card.remove(); veil.remove(); }, reduce ? 0 : 650); try { if (last && last.isConnected) last.focus(); } catch (e) {} };
+      const dismiss = () => { if (busy) return; href = ''; push('dl_form_dismiss'); gone(); };   // X ya da Esc: indirme başlamaz, çerez konmaz, sonraki tıklamada kart yine çıkar
+      const start = () => { if (href) { const h2 = href, nb = blank; lastHref = h2; lastBlank = nb; href = ''; push('dl_form_download'); setTimeout(() => { if (nb) window.open(h2, '_blank', 'noopener'); else location.href = h2; }, 150); } };   // Windows (Microsoft Store) yeni sekmede açılır   // href = fiyat bölümü (#pricing)
+      const OKI = '<svg width="47.5312" height="46.4625" viewBox="0 0 47.5312 46.4625" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><g id="Title"><use xlink:href="#dlfok" fill="url(#dlfokg1)"/><use xlink:href="#dlfok" fill="url(#dlfokg2)" style="mix-blend-mode:overlay"/></g><defs><linearGradient id="dlfokg1" x1="23.7656" y1="23.2313" x2="23.7656" y2="46.4625" gradientUnits="userSpaceOnUse"><stop stop-color="#1AE95B"/><stop offset="1" stop-color="#86B7FF"/></linearGradient><linearGradient id="dlfokg2" x1="23.7656" y1="23.2313" x2="23.7656" y2="46.4625" gradientUnits="userSpaceOnUse"><stop stop-color="#1AE95B"/><stop offset="1" stop-color="#86B7FF"/></linearGradient><path id="dlfok" d="M18.2812 46.4625C16.9313 46.4625 15.7781 45.8813 14.8219 44.7188L1.06875 27.6188C0.69375 27.1688 0.421875 26.7375 0.253125 26.325C0.084375 25.8938 0 25.4531 0 25.0031C0 24.0094 0.328125 23.1844 0.984375 22.5281C1.65938 21.8719 2.5125 21.5438 3.54375 21.5438C4.70625 21.5438 5.68125 22.0594 6.46875 23.0906L18.1688 37.9969L40.95 1.85625C41.3813 1.18125 41.8313 0.703125 42.3 0.421875C42.7875 0.140625 43.3875 0 44.1 0C45.1125 0 45.9375 0.31875 46.575 0.95625C47.2125 1.59375 47.5312 2.41875 47.5312 3.43125C47.5312 3.80625 47.4656 4.2 47.3344 4.6125C47.2031 5.025 46.9969 5.45625 46.7156 5.90625L21.7406 44.6344C20.9344 45.8531 19.7812 46.4625 18.2812 46.4625Z"/></defs></svg>', ERI = '<svg width="44.8439" height="40.7327" viewBox="0 0 44.8439 40.7327" fill="none" xmlns="http://www.w3.org/2000/svg"><path id="dlfer" d="M6.09984 40.7327C4.86349 40.7327 3.78354 40.4571 2.86 39.9059C1.95135 39.3697 1.2438 38.6398 0.737344 37.7163C0.245781 36.7927 0 35.7723 0 34.6552C0 33.5678 0.283021 32.54 0.849062 31.5717L17.1823 3.06109C17.7633 2.04818 18.523 1.28849 19.4614 0.782031C20.3998 0.260677 21.383 0 22.4108 0C23.4386 0 24.4217 0.260677 25.3602 0.782031C26.2986 1.28849 27.0657 2.04818 27.6616 3.06109L43.9948 31.5494C44.2779 32.0558 44.4864 32.5697 44.6205 33.0911C44.7694 33.6124 44.8439 34.1338 44.8439 34.6552C44.8439 35.7723 44.5907 36.7927 44.0842 37.7163C43.5927 38.6398 42.8851 39.3697 41.9616 39.9059C41.0529 40.4571 39.9804 40.7327 38.7441 40.7327H6.09984ZM6.61375 36.465H38.2302C38.8558 36.465 39.3473 36.249 39.7048 35.817C40.0772 35.3999 40.2634 34.9158 40.2634 34.3647C40.2634 33.9774 40.1666 33.605 39.973 33.2475L24.1313 5.51891C23.9525 5.1912 23.7067 4.95286 23.3939 4.80391C23.0811 4.64005 22.7534 4.55813 22.4108 4.55813C22.0831 4.55813 21.7554 4.6326 21.4277 4.78156C21.1148 4.93052 20.8616 5.16885 20.668 5.49656L4.84859 33.2028C4.74432 33.3965 4.66984 33.5976 4.62516 33.8061C4.59536 34.0146 4.58047 34.2008 4.58047 34.3647C4.58047 34.9158 4.75922 35.3999 5.11672 35.817C5.48911 36.249 5.98812 36.465 6.61375 36.465ZM22.4331 25.9634C21.1521 25.9634 20.4892 25.3229 20.4445 24.0419L20.1541 14.1213C20.1243 13.4658 20.3254 12.937 20.7573 12.5348C21.1893 12.1178 21.7405 11.9092 22.4108 11.9092C23.0811 11.9092 23.6397 12.1178 24.0866 12.5348C24.5334 12.9519 24.742 13.4882 24.7122 14.1436L24.377 24.0195C24.3323 25.3155 23.6844 25.9634 22.4331 25.9634ZM22.4331 33.0241C21.733 33.0241 21.1297 32.8006 20.6233 32.3538C20.1317 31.9069 19.8859 31.3408 19.8859 30.6556C19.8859 29.9704 20.1317 29.4044 20.6233 28.9575C21.1148 28.5106 21.7181 28.2872 22.4331 28.2872C23.1481 28.2872 23.7514 28.5106 24.243 28.9575C24.7494 29.4044 25.0027 29.9704 25.0027 30.6556C25.0027 31.3557 24.7494 31.9292 24.243 32.3761C23.7514 32.8081 23.1481 33.0241 22.4331 33.0241Z" fill="url(#dlferg)"/><defs><linearGradient id="dlferg" x1="22.422" y1="20.3663" x2="22.422" y2="40.7327" gradientUnits="userSpaceOnUse"><stop stop-color="#E91A32"/><stop offset="1" stop-color="#E91A51"/></linearGradient></defs></svg>';
+      let res = null;
+      const showRes = (kind, email) => {   // başarı / hata görünümü (Figma): form gizlenir, yerine ikon + başlık + açıklama + sarı düğme
+        busy = false;
+        if (res) res.remove();
+        head.style.display = 'none'; d.style.display = 'none'; form.style.display = 'none';
+        setGlow(kind === 'ok' ? '#18ac47' : '#8a1717');
+        res = document.createElement('div');
+        const ico = document.createElement('div');
+        ico.setAttribute('aria-hidden', 'true');
+        ico.style.cssText = 'line-height:0;margin:0 0 10px';
+        ico.innerHTML = kind === 'ok' ? OKI : ERI;
+        const ttl = document.createElement('p');
+        ttl.setAttribute('role', kind === 'ok' ? 'status' : 'alert');
+        ttl.textContent = kind === 'ok' ? t.ok : t.eh;
+        ttl.style.cssText = 'margin:0 0 10px;font:600 22px/1.25 system-ui,sans-serif;color:' + (kind === 'ok' ? '#27f0b6' : '#fff');
+        const dsc = document.createElement('p');
+        dsc.style.cssText = 'margin:0;font-size:15px;line-height:22px;color:rgba(255,255,255,.75);white-space:pre-line;text-wrap:balance';
+        dsc.textContent = kind === 'ok' ? t.okd : t.ed;
+        const top = document.createElement('div');
+        top.style.cssText = 'position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;margin:0 0 18px';
+        top.append(ico, ttl, dsc);
+        if (kind === 'ok') {
+          const em3 = document.createElement('p');
+          em3.textContent = email;
+          em3.style.cssText = 'margin:5px 0 0;font:700 19px/22px system-ui,sans-serif;color:rgba(255,255,255,.75);word-break:break-all';
+          top.appendChild(em3);
+        }
+        const act = document.createElement('a');
+        act.style.cssText = btn + 'display:flex;align-items:center;justify-content:center;border:0;background:#ffc02e;color:#000;text-decoration:none;margin:0;position:relative';
+        if (kind === 'ok') {
+          const pr = /#pricing$/.test(lastHref);
+          act.href = lastHref || 'https://github.com/FerdiCildiz/pocket-plus/releases/latest/download/PocketPlus.zip';
+          if (lastBlank) { act.target = '_blank'; act.rel = 'noopener'; }
+          act.textContent = pr ? t.ab : t.dl;
+          act.onclick = () => { push('dl_form_retry'); if (pr) gone(); };
+        } else {
+          act.href = href || '#pricing';   // hata: "Get Pocket+ Pro" fiyat bölümüne gider (Figma)
+          act.textContent = t.ta;
+          act.onclick = () => { push('dl_form_retry'); gone(); };
+        }
+        res.append(top, act);
+        card.appendChild(res);
+        push(kind === 'ok' ? 'dl_form_done' : 'dl_form_error_view');
+        try { act.focus({preventScroll: true}); } catch (e) {}
+      };
+      const onKey = (e) => {
+        if (e.key === 'Escape') { dismiss(); return; }
+        if (e.key !== 'Tab') return;
+        const f = card.querySelectorAll('button:not(:disabled),input:not([tabindex="-1"]),select,a[href]');
+        if (!f.length) return;
+        const a = f[0], z = f[f.length - 1];
+        if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); }
+        else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); }
+      };
+      close.onclick = dismiss;
+      skip.onclick = () => { if (busy) return; try { localStorage.setItem('dl_form_skip', String(Date.now())); } catch (e) {} push('dl_form_skip'); start(); gone(); };
+      form.onsubmit = (e) => {
+        e.preventDefault();
+        if (busy) return;
+        const v = em.value.trim();
+        if (hp.value) return;
+        setErr(em, err1, ''); setErr(em2, err2, ''); setErr(cb, errCb, '');
+        let first = null;
+        if (!EMAIL_RE.test(v)) { setErr(em, err1, t.bad); first = em; }
+        else if (em2.value.trim().toLowerCase() !== v.toLowerCase()) { setErr(em2, err2, t.mm); first = em2; }
+        if (!cb.checked) { setErr(cb, errCb, t.cbreq); first = first || cb; }   // kod için iletişim onayı şart
+        if (first) { first.focus(); return; }
+        busy = true; go.disabled = true; skip.disabled = true; cb.disabled = true; em.readOnly = true; em2.readOnly = true; sr.disabled = true;
+        push('dl_form_attempt');
+        const finish = (ok) => {
+          if (ok) mark();
+          push(ok ? 'dl_form_submit' : 'dl_form_error');
+          if (!ok) { showRes('err'); return; }   // hata: indirme başlamaz, "Try again" forma döner
+          start();
+          showRes('ok', v);
+        };
+        const ctl = window.AbortController ? new AbortController() : null;
+        const to = setTimeout(() => { if (ctl) ctl.abort(); }, 8000);
+        fetch(URL_, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({email: v, source: APP ? 'free_app' : sr.value, lang: lang, page: location.pathname, consent: cb.checked}), signal: ctl ? ctl.signal : undefined})
+          .then((r) => { clearTimeout(to); finish(r.ok); })
+          .catch(() => { clearTimeout(to); finish(false); });
+      };
+      const last = document.activeElement;
+      document.body.append(veil, card);
+      document.addEventListener('keydown', onKey);
+      setTimeout(() => { veil.style.opacity = '1'; card.style.opacity = '1'; card.style.transform = 'translate(-50%,-50%)'; }, 50);
+      setTimeout(() => { try { em.focus({preventScroll: true}); } catch (e) {} }, reduce ? 0 : 300);
+      push('dl_form_view');
+      const demo = (location.search.match(/[?&]dlform=(ok|err)/) || [])[1];   // yerel test: ?dlform=ok ve ?dlform=err doğrudan başarı / hata ekranını açar
+      if (demo) setTimeout(() => showRes(demo, 'ferdicildiz@gmail.com'), 1000);
+    };
+    document.addEventListener('click', (e) => {
+      const a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+      if (!a) return;
+      let u; try { u = new URL(a.getAttribute('href'), location.href); } catch (err) { return; }
+      const isDl = (u.hostname === 'github.com' && u.pathname.indexOf('/releases/latest/download/') !== -1) || u.hostname === 'apps.microsoft.com';   // macOS zip ve Windows (Microsoft Store)
+      if (isDl && !APP && !seen() && !shown) { e.preventDefault(); href = u.href; blank = a.target === '_blank'; show(); }   // İndirme düğmeleri: kart açılır, sonra indirme başlar. Get Pro düğmeleri doğrudan fiyatlara gider
+    }, true);
+    if (APP) lastHref = '#pricing';
+    if (APP || /[?&]dlform=(1|ok|err)\b/.test(location.search)) setTimeout(show, 600);   // yerel test: ?dlform=1 (indirme başlatmaz)
+  })();
+</script>
+<script>
+  // Windows masaüstünde tüm indirme düğmeleri Microsoft Store'a gider (yeni sekme). Apple ikonu (a.os) ve telefonlar zip'te kalır.
+  (() => {
+    if (!/Windows/i.test(navigator.userAgent) || /Phone|Mobile/i.test(navigator.userAgent)) return;
+    const S = 'https://apps.microsoft.com/detail/9pf95668ftwf';
+    const run = () => document.querySelectorAll('a[href*="PocketPlus.zip"]').forEach((a) => {
+      if (a.classList.contains('os')) return;
+      a.href = S; a.target = '_blank'; a.rel = 'noopener'; a.setAttribute('data-umami-event', 'download-windows');
+    });
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@200;300;400;500;600;700&display=swap">
+<link rel="stylesheet" href="/hero.css?v=4bf208af">
+<link rel="stylesheet" href="/sections.css?v=67f008cc">
+<link rel="stylesheet" href="/features.css?v=d0455854">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@200;300;400;500;600;700&display=swap">
+<link rel="stylesheet" href="/newhome/newhero.css?v=a5d63469">
+</head>
+<body class="page-ft">
+<a class="nh-band" href="/#pricing"><span>Pro prices increase January 1.</span><span class="nh-bs">Save up to $50 today.</span><span class="nh-bt" data-d="d" aria-hidden="true" hidden></span><span aria-hidden="true">→</span></a><script>(function(){var b=document.querySelector('.nh-band'),c=b.querySelector('.nh-bt'),u=c.getAttribute('data-d'),end=new Date(2027,0,1).getTime();function p(n){return(n<10?'0':'')+n}function tick(){var t=end-Date.now();if(t<=0){b.hidden=true;document.documentElement.style.setProperty('--bandh','0px');return}var d=Math.floor(t/864e5);c.textContent=(d?d+u+' ':'')+p(Math.floor(t/36e5)%24)+':'+p(Math.floor(t/6e4)%60)+':'+p(Math.floor(t/1e3)%60);c.hidden=false;setTimeout(tick,1000-Date.now()%1000)}tick()})()</script>
+<header class="nav">
+    <div class="nav-bg" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <a class="brand rv" href="/"><img class="nh-logo" src="/assets/logo-full.svg" width="150" height="40" alt="Pocket+"></a>
+    <nav class="links rv" aria-label="Main">
+      <a href="/features/" aria-current="page">Features</a>
+      <a href="/demo/">Interactive Demo</a>
+      <a href="/use-cases/">Use Cases</a>
+      <a href="/blog/">Blog</a>
+      <a href="/faq/">FAQ</a>
+      <a href="#pricing">Pricing</a>
+    </nav>
+    <div class="nav-cta rv">
+      <details class="dl-dd dl-end nav-lang"><summary class="btn btn-glass btn-sm" aria-label="Language"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18M4.6 7.4c4.7 1.6 10.1 1.6 14.8 0M4.6 16.6c4.7-1.6 10.1-1.6 14.8 0"/></svg></summary><div class="dl-menu"><a href="/demo/" lang="en" hreflang="en" aria-current="page">English</a><a href="/tr/" lang="tr" hreflang="tr">Türkçe</a><a href="/de/" lang="de" hreflang="de">Deutsch</a><a href="/fr/" lang="fr" hreflang="fr">Français</a><a href="/es/" lang="es" hreflang="es">Español</a><a href="/pt/" lang="pt-BR" hreflang="pt-BR">Português</a><a href="/ja/" lang="ja" hreflang="ja">日本語</a><a href="/zh/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a><a href="/vi/" lang="vi" hreflang="vi">Tiếng Việt</a></div></details>
+      <details class="dl-dd dl-end"><summary class="btn btn-glass btn-sm"><span>Download</span><svg class="dl-chev" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="dl-menu"><a class="dl-opt os" href="https://github.com/FerdiCildiz/pocket-plus/releases/latest/download/PocketPlus.zip"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg><span>macOS</span></a><a class="dl-opt" href="https://apps.microsoft.com/detail/9pf95668ftwf" target="_blank" rel="noopener" data-umami-event="download-windows"><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M0 3.449 9.75 2.1v9.451H0m10.949-9.602L24 0v11.4H10.949M0 12.6h9.75v9.451L0 20.699M10.949 12.6H24V24l-12.9-1.801"/></svg><span>Windows</span></a></div></details>
+      <a class="btn btn-gold btn-sm hide-m" href="#pricing">Get Pro</a>
+      <button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mmenu"><img class="ic" style="--s:20px" src="/assets/ui/line.3.horizontal.png" alt=""></button>
+    </div>
+  </header>
+  <div class="mmenu" id="mmenu" hidden>
+    <a href="/features/">Features</a><a href="/demo/">Interactive Demo</a><a href="/use-cases/">Use Cases</a><a href="/blog/">Blog</a><a href="/faq/">FAQ</a><a href="/about/">About</a><a href="#pricing">Pricing</a>
+    <a class="btn btn-gold btn-lg" href="#pricing">Get Pro Version</a>
+  </div>
+<main class="ft-page"><div class="hero-bg" aria-hidden="true"></div><script>if(!/Mac|iPhone|iPad|iPod/.test(navigator.userAgent)){document.documentElement.classList.add('nh-inter');var l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap';document.head.appendChild(l)}</script>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<g id="i-battery"><rect x="2" y="7.5" width="17" height="9" rx="2.5"/><path d="M21.5 10.5v3"/><rect x="4" y="9.5" width="13" height="5" rx="1" fill="currentColor" stroke="none"/></g>
+<g id="i-drive"><path d="M4 14h16v4a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 18zM4 14l2.5-7h11L20 14"/><circle cx="16.5" cy="16.7" r=".6" fill="currentColor"/></g>
+<g id="i-refresh" fill="currentColor" stroke="none"><path d="M5.72148 13.6824C4.79236 10.2149 6.85014 6.6507 10.3177 5.72158C12.4428 5.15216 14.6023 5.70624 16.1708 7.01784L15.837 5.77207C15.7525 5.45683 15.9396 5.13283 16.2548 5.04836C16.5701 4.96389 16.8941 5.15096 16.9785 5.46619L17.6668 8.03468C17.7512 8.34992 17.5642 8.67392 17.2489 8.75839L14.6804 9.44662C14.3652 9.53108 14.0412 9.34402 13.9567 9.02878C13.8723 8.71354 14.0593 8.38953 14.3746 8.30507L15.5044 8.00233C14.2143 6.87302 12.4041 6.38604 10.6235 6.86313C7.78648 7.62332 6.10283 10.5395 6.86302 13.3765C7.62321 16.2136 10.5394 17.8973 13.3764 17.1371C13.6917 17.0526 14.0157 17.2397 14.1002 17.5549C14.1846 17.8701 13.9976 18.1941 13.6823 18.2786C10.2148 19.2077 6.6506 17.15 5.72148 13.6824Z"/></g>
+<g id="i-folder" fill="currentColor" stroke="none"><path d="M5.3889 7.52778V8.88889H8.98898C9.14369 8.88889 9.29206 8.82743 9.40146 8.71803L10.5917 7.52778L9.40146 6.33752C9.29206 6.22813 9.14369 6.16667 8.98898 6.16667H6.75001C5.99828 6.16667 5.3889 6.77606 5.3889 7.52778ZM4.22223 7.52778C4.22223 6.13172 5.35395 5 6.75001 5H8.98898C9.45311 5 9.89823 5.18437 10.2264 5.51256L11.6583 6.94444H17.25C18.646 6.94444 19.7778 8.07617 19.7778 9.47222V16.4722C19.7778 17.8683 18.646 19 17.25 19H6.75001C5.35395 19 4.22223 17.8683 4.22223 16.4722V7.52778ZM5.3889 10.0556V16.4722C5.3889 17.2239 5.99828 17.8333 6.75001 17.8333H17.25C18.0017 17.8333 18.6111 17.2239 18.6111 16.4722V9.47222C18.6111 8.7205 18.0017 8.11111 17.25 8.11111H11.6583L10.2264 9.54299C9.89823 9.87118 9.45311 10.0556 8.98898 10.0556H5.3889Z"/></g>
+<g id="i-gear" fill="currentColor" stroke="none"><path d="M14.4917 9.00321C14.7685 9.00321 14.9929 9.22764 14.9929 9.50439V13.5139C14.9929 13.7906 14.7685 14.015 14.4917 14.015C14.2149 14.015 13.9905 13.7906 13.9905 13.5139V10.7142L9.83423 14.8706C9.63857 15.0663 9.32122 15.0663 9.12556 14.8706C8.92979 14.6748 8.92979 14.3576 9.12556 14.1619L13.2818 10.0056H10.4823C10.2055 10.0056 9.98108 9.78114 9.98108 9.50439C9.98108 9.22764 10.2055 9.00321 10.4823 9.00321H14.4917Z"/><path d="M9.0071 6.99795V5.99558H14.9929V6.99795H9.0071ZM7.00237 9.00268V14.9973C7.00237 16.1044 7.90008 17.0018 9.0071 17.002H14.9929C16.1001 17.002 16.9976 16.1045 16.9976 14.9973V9.00268C16.9974 7.89572 16.0999 6.99795 14.9929 6.99795V5.99558L15.1476 5.9995C16.6851 6.07738 17.9179 7.31057 17.9961 8.84802L18 9.00268V14.9973C18 16.6062 16.7365 17.92 15.1476 18.0005L14.9929 18.0044H9.0071L8.85244 18.0005C7.26371 17.9198 6 16.6061 6 14.9973V9.00268L6.00392 8.84802C6.08204 7.31068 7.31508 6.07756 8.85244 5.9995L9.0071 5.99558V6.99795C7.90025 6.99815 7.00263 7.89585 7.00237 9.00268Z"/></g>
+<g id="i-mic" fill="currentColor" stroke="none"><path d="M12 4.5C10.2741 4.5 8.875 5.89911 8.875 7.625V12C8.875 13.7259 10.2741 15.125 12 15.125C13.7259 15.125 15.125 13.7259 15.125 12V7.625C15.125 5.89911 13.7259 4.5 12 4.5ZM7 11.375C7.34518 11.375 7.625 11.6548 7.625 12C7.625 14.4163 9.58375 16.375 12 16.375C14.4163 16.375 16.375 14.4163 16.375 12C16.375 11.6548 16.6549 11.375 17 11.375C17.3451 11.375 17.625 11.6548 17.625 12C17.625 14.8954 15.4375 17.2797 12.625 17.5906V18.875C12.625 19.2201 12.3452 19.5 12 19.5C11.6548 19.5 11.375 19.2201 11.375 18.875V17.5906C8.56253 17.2797 6.375 14.8954 6.375 12C6.375 11.6548 6.65483 11.375 7 11.375Z"/></g>
+<g id="i-pano" fill="currentColor" stroke="none"><path d="M5.02393 17.4368C4.67692 17.4368 4.41243 17.3352 4.23047 17.1321C4.0485 16.9332 3.95752 16.6581 3.95752 16.3069V7.69312C3.95752 7.34188 4.0485 7.06681 4.23047 6.86792C4.41243 6.66479 4.67692 6.56323 5.02393 6.56323C5.25667 6.56323 5.52116 6.60978 5.81738 6.70288C6.11361 6.79598 6.45215 6.91235 6.83301 7.052C7.2181 7.19165 7.6582 7.3313 8.15332 7.47095C8.64844 7.60636 9.21338 7.72274 9.84814 7.82007C10.4829 7.91317 11.2002 7.95972 12 7.95972C12.7998 7.95972 13.5171 7.91317 14.1519 7.82007C14.7866 7.72274 15.3516 7.60636 15.8467 7.47095C16.346 7.3313 16.7861 7.19165 17.167 7.052C17.5521 6.91235 17.8906 6.79598 18.1826 6.70288C18.4788 6.60978 18.7433 6.56323 18.9761 6.56323C19.3273 6.56323 19.5918 6.66479 19.7695 6.86792C19.9515 7.06681 20.0425 7.34399 20.0425 7.69946V16.3005C20.0425 16.6518 19.9515 16.9268 19.7695 17.1257C19.5918 17.3289 19.3273 17.4304 18.9761 17.4304C18.7433 17.4304 18.4788 17.3839 18.1826 17.2908C17.8906 17.1977 17.5521 17.0813 17.167 16.9417C16.7861 16.8062 16.346 16.6708 15.8467 16.5354C15.3516 16.3958 14.7866 16.2794 14.1519 16.1863C13.5171 16.0889 12.7998 16.0403 12 16.0403C11.2002 16.0403 10.4829 16.0889 9.84814 16.1863C9.21338 16.2794 8.64632 16.3958 8.14697 16.5354C7.65186 16.6708 7.21387 16.8083 6.83301 16.948C6.45215 17.0876 6.11361 17.204 5.81738 17.2971C5.52116 17.3902 5.25667 17.4368 5.02393 17.4368ZM5.15723 16.3831C5.27995 16.3831 5.51481 16.3175 5.86182 16.1863C6.20882 16.0551 6.66797 15.9028 7.23926 15.7292C7.81478 15.5557 8.49821 15.4034 9.28955 15.2722C10.0851 15.141 10.9886 15.0754 12 15.0754C13.0114 15.0754 13.9064 15.141 14.6851 15.2722C15.4679 15.4034 16.1408 15.5557 16.7036 15.7292C17.2664 15.9028 17.7256 16.0551 18.0811 16.1863C18.4365 16.3175 18.6925 16.3831 18.8491 16.3831C18.9634 16.3831 19.0205 16.3217 19.0205 16.199V7.80103C19.0205 7.67407 18.9634 7.6106 18.8491 7.6106C18.7264 7.6106 18.4894 7.6783 18.1382 7.81372C17.7912 7.94491 17.3299 8.09725 16.7544 8.27075C16.1831 8.44002 15.4997 8.59237 14.7041 8.72778C13.9128 8.85897 13.0114 8.92456 12 8.92456C10.9928 8.92456 10.0978 8.85897 9.31494 8.72778C8.53206 8.5966 7.85921 8.44425 7.29639 8.27075C6.73356 8.09725 6.27441 7.94491 5.91895 7.81372C5.56348 7.68254 5.30957 7.61694 5.15723 7.61694C5.03874 7.61694 4.97949 7.6783 4.97949 7.80103V16.199C4.97949 16.3217 5.03874 16.3831 5.15723 16.3831Z"/></g>
+<g id="i-sliders" fill="currentColor" stroke="none"><path d="M17.8875 8.63574C18.0271 8.63574 18.1477 8.58708 18.2493 8.48975C18.3466 8.38818 18.3953 8.26546 18.3953 8.12158C18.3953 7.98193 18.3466 7.86344 18.2493 7.76611C18.1477 7.66455 18.0271 7.61377 17.8875 7.61377H11.5652V8.63574H17.8875ZM10.4226 9.61963C10.7146 9.61963 10.9727 9.55615 11.197 9.4292C11.4213 9.29801 11.5969 9.12028 11.7239 8.896C11.8508 8.67171 11.9143 8.41357 11.9143 8.12158C11.9143 7.82959 11.8508 7.57145 11.7239 7.34717C11.5969 7.12288 11.4213 6.94727 11.197 6.82031C10.9727 6.69336 10.7146 6.62988 10.4226 6.62988H9.20386C8.91187 6.62988 8.65373 6.69336 8.42944 6.82031C8.20516 6.94727 8.02954 7.12288 7.90259 7.34717C7.77563 7.57145 7.71216 7.82959 7.71216 8.12158C7.71216 8.41357 7.77563 8.67171 7.90259 8.896C8.02954 9.12028 8.20516 9.29801 8.42944 9.4292C8.65373 9.55615 8.91187 9.61963 9.20386 9.61963H10.4226ZM10.4226 8.85156H9.20386C8.99227 8.85156 8.81877 8.78385 8.68335 8.64844C8.54793 8.51302 8.48022 8.3374 8.48022 8.12158C8.48022 7.90999 8.54793 7.73649 8.68335 7.60107C8.81877 7.46566 8.99227 7.39795 9.20386 7.39795H10.4226C10.6384 7.39795 10.814 7.46566 10.9495 7.60107C11.0806 7.73649 11.1462 7.90999 11.1462 8.12158C11.1462 8.3374 11.0806 8.51302 10.9495 8.64844C10.814 8.78385 10.6384 8.85156 10.4226 8.85156ZM8.06128 8.63574V7.61377H6.09351C5.96232 7.61377 5.84806 7.66455 5.75073 7.76611C5.6534 7.86344 5.60474 7.98193 5.60474 8.12158C5.60474 8.26546 5.6534 8.38818 5.75073 8.48975C5.84806 8.58708 5.96232 8.63574 6.09351 8.63574H8.06128ZM17.9128 12.5078C18.0398 12.5078 18.1519 12.4591 18.2493 12.3618C18.3466 12.2645 18.3953 12.1439 18.3953 12C18.3953 11.8561 18.3466 11.7355 18.2493 11.6382C18.1519 11.5366 18.0398 11.4858 17.9128 11.4858H15.9387V12.5078H17.9128ZM14.7961 13.4917C15.0881 13.4917 15.3463 13.4282 15.5706 13.3013C15.7948 13.1743 15.9726 12.9987 16.1038 12.7744C16.2307 12.5501 16.2942 12.292 16.2942 12C16.2942 11.708 16.2307 11.4499 16.1038 11.2256C15.9726 11.0013 15.7948 10.8257 15.5706 10.6987C15.3463 10.5675 15.0881 10.502 14.7961 10.502H13.5774C13.2854 10.502 13.0273 10.5675 12.803 10.6987C12.5787 10.8257 12.4031 11.0013 12.2761 11.2256C12.1492 11.4499 12.0857 11.708 12.0857 12C12.0857 12.292 12.1492 12.5501 12.2761 12.7744C12.4031 12.9987 12.5787 13.1743 12.803 13.3013C13.0273 13.4282 13.2854 13.4917 13.5774 13.4917H14.7961ZM14.7961 12.7236H13.5774C13.3658 12.7236 13.1923 12.658 13.0569 12.5269C12.9215 12.3914 12.8538 12.2158 12.8538 12C12.8538 11.7842 12.9215 11.6086 13.0569 11.4731C13.1923 11.3377 13.3658 11.27 13.5774 11.27H14.7961C15.012 11.27 15.1876 11.3377 15.323 11.4731C15.4584 11.6086 15.5261 11.7842 15.5261 12C15.5261 12.2158 15.4584 12.3914 15.323 12.5269C15.1876 12.658 15.012 12.7236 14.7961 12.7236ZM12.4412 12.5078V11.4858H6.1189C5.97502 11.4858 5.85441 11.5366 5.75708 11.6382C5.65552 11.7355 5.60474 11.8561 5.60474 12C5.60474 12.1439 5.65552 12.2645 5.75708 12.3618C5.85441 12.4591 5.97502 12.5078 6.1189 12.5078H12.4412ZM17.8875 16.3862C18.0271 16.3862 18.1477 16.3376 18.2493 16.2402C18.3466 16.1387 18.3953 16.0181 18.3953 15.8784C18.3953 15.7345 18.3466 15.6139 18.2493 15.5166C18.1477 15.415 18.0271 15.3643 17.8875 15.3643H11.5652V16.3862H17.8875ZM10.4226 17.3701C10.7146 17.3701 10.9727 17.3066 11.197 17.1797C11.4213 17.0527 11.5969 16.8771 11.7239 16.6528C11.8508 16.4285 11.9143 16.1704 11.9143 15.8784C11.9143 15.5864 11.8508 15.3283 11.7239 15.104C11.5969 14.8755 11.4213 14.6978 11.197 14.5708C10.9727 14.4438 10.7146 14.3804 10.4226 14.3804H9.20386C8.91187 14.3804 8.65373 14.4438 8.42944 14.5708C8.20516 14.6978 8.02954 14.8755 7.90259 15.104C7.77563 15.3283 7.71216 15.5864 7.71216 15.8784C7.71216 16.1704 7.77563 16.4285 7.90259 16.6528C8.02954 16.8771 8.20516 17.0527 8.42944 17.1797C8.65373 17.3066 8.91187 17.3701 9.20386 17.3701H10.4226ZM10.4226 16.6021H9.20386C8.99227 16.6021 8.81877 16.5343 8.68335 16.3989C8.54793 16.2635 8.48022 16.09 8.48022 15.8784C8.48022 15.6626 8.54793 15.487 8.68335 15.3516C8.81877 15.2161 8.99227 15.1484 9.20386 15.1484H10.4226C10.6384 15.1484 10.814 15.2161 10.9495 15.3516C11.0806 15.487 11.1462 15.6626 11.1462 15.8784C11.1462 16.09 11.0806 16.2635 10.9495 16.3989C10.814 16.5343 10.6384 16.6021 10.4226 16.6021ZM8.06128 16.3862V15.3643H6.09351C5.96232 15.3643 5.84806 15.415 5.75073 15.5166C5.6534 15.6139 5.60474 15.7345 5.60474 15.8784C5.60474 16.0181 5.6534 16.1387 5.75073 16.2402C5.84806 16.3376 5.96232 16.3862 6.09351 16.3862H8.06128Z"/></g>
+<g id="i-rect" fill="currentColor" stroke="none"><path d="M6.00928 17.843C5.34489 17.843 4.84554 17.678 4.51123 17.3479C4.18115 17.0221 4.01611 16.5333 4.01611 15.8816V8.12476C4.01611 7.46883 4.18115 6.97795 4.51123 6.6521C4.84554 6.32202 5.34489 6.15698 6.00928 6.15698H17.9907C18.6593 6.15698 19.1587 6.32202 19.4888 6.6521C19.8188 6.98218 19.9839 7.47306 19.9839 8.12476V15.8816C19.9839 16.5333 19.8188 17.0221 19.4888 17.3479C19.1587 17.678 18.6593 17.843 17.9907 17.843H6.00928ZM6.02197 16.821H17.978C18.2912 16.821 18.5324 16.7385 18.7017 16.5735C18.8752 16.4042 18.9619 16.1545 18.9619 15.8245V8.18188C18.9619 7.85181 18.8752 7.60213 18.7017 7.43286C18.5324 7.26359 18.2912 7.17896 17.978 7.17896H6.02197C5.70459 7.17896 5.46126 7.26359 5.29199 7.43286C5.12272 7.60213 5.03809 7.85181 5.03809 8.18188V15.8245C5.03809 16.1545 5.12272 16.4042 5.29199 16.5735C5.46126 16.7385 5.70459 16.821 6.02197 16.821Z"/></g>
+<g id="i-port" fill="currentColor" stroke="none"><path d="M6.66162 17.3179V6.68848C6.66162 6.02832 6.82454 5.53109 7.15039 5.19678C7.48047 4.86247 7.97347 4.69531 8.62939 4.69531H15.3706C16.0265 4.69531 16.5174 4.86247 16.8433 5.19678C17.1733 5.53109 17.3384 6.02832 17.3384 6.68848V17.3179C17.3384 17.9823 17.1733 18.4795 16.8433 18.8096C16.5174 19.1396 16.0265 19.3047 15.3706 19.3047H8.62939C7.97347 19.3047 7.48047 19.1396 7.15039 18.8096C6.82454 18.4795 6.66162 17.9823 6.66162 17.3179ZM7.68359 17.2988C7.68359 17.6162 7.76611 17.8595 7.93115 18.0288C8.10042 18.1981 8.3501 18.2827 8.68018 18.2827H15.3198C15.6499 18.2827 15.8975 18.1981 16.0625 18.0288C16.2318 17.8595 16.3164 17.6162 16.3164 17.2988V6.70752C16.3164 6.39014 16.2318 6.14681 16.0625 5.97754C15.8975 5.80404 15.6499 5.71729 15.3198 5.71729H8.68018C8.3501 5.71729 8.10042 5.80404 7.93115 5.97754C7.76611 6.14681 7.68359 6.39014 7.68359 6.70752V17.2988Z"/></g>
+<g id="i-plus" fill="currentColor" stroke="none"><path d="M12.5713 16.6719C12.5713 16.8242 12.5142 16.9554 12.3999 17.0654C12.2899 17.1797 12.1566 17.2368 12 17.2368C11.8434 17.2368 11.7101 17.1797 11.6001 17.0654C11.4901 16.9554 11.4351 16.8242 11.4351 16.6719V7.32812C11.4351 7.17578 11.4901 7.0446 11.6001 6.93457C11.7101 6.82031 11.8434 6.76318 12 6.76318C12.1566 6.76318 12.2899 6.82031 12.3999 6.93457C12.5142 7.0446 12.5713 7.17578 12.5713 7.32812V16.6719ZM7.32812 12.5649C7.17578 12.5649 7.04248 12.5099 6.92822 12.3999C6.8182 12.2899 6.76318 12.1566 6.76318 12C6.76318 11.8434 6.8182 11.7101 6.92822 11.6001C7.04248 11.4858 7.17578 11.4287 7.32812 11.4287H16.6719C16.8242 11.4287 16.9554 11.4858 17.0654 11.6001C17.1797 11.7101 17.2368 11.8434 17.2368 12C17.2368 12.1566 17.1797 12.2899 17.0654 12.3999C16.9554 12.5099 16.8242 12.5649 16.6719 12.5649H7.32812Z"/></g>
+<g id="i-minus" fill="currentColor" stroke="none"><path d="M7.32812 12.5681C7.22656 12.5681 7.13346 12.5427 7.04883 12.4919C6.96419 12.4412 6.89437 12.3735 6.83936 12.2888C6.78857 12.2 6.76318 12.1026 6.76318 11.9968C6.76318 11.8953 6.78857 11.8022 6.83936 11.7175C6.89437 11.6287 6.96419 11.5588 7.04883 11.5081C7.13346 11.4573 7.22656 11.4319 7.32812 11.4319H16.6719C16.7734 11.4319 16.8665 11.4573 16.9512 11.5081C17.04 11.5588 17.1099 11.6287 17.1606 11.7175C17.2114 11.8022 17.2368 11.8953 17.2368 11.9968C17.2368 12.1026 17.2114 12.2 17.1606 12.2888C17.1099 12.3735 17.04 12.4412 16.9512 12.4919C16.8665 12.5427 16.7734 12.5681 16.6719 12.5681H7.32812Z"/></g>
+<g id="i-up" fill="currentColor" stroke="none"><path d="M17.8003 15.1413C17.534 15.4075 17.1023 15.4075 16.8361 15.1413L12 10.3052L7.16393 15.1413C6.89764 15.4075 6.46597 15.4075 6.19968 15.1413C5.93344 14.875 5.93344 14.4433 6.19968 14.177L11.5179 8.85886C11.7842 8.59262 12.2158 8.59262 12.4821 8.85886L17.8003 14.177C18.0666 14.4433 18.0666 14.875 17.8003 15.1413Z"/></g>
+<g id="i-down" fill="currentColor" stroke="none"><path d="M17.8003 8.8587C17.534 8.59246 17.1023 8.59246 16.8361 8.8587L12 13.6948L7.16393 8.8587C6.89764 8.59246 6.46597 8.59246 6.19968 8.8587C5.93344 9.12499 5.93344 9.55666 6.19968 9.82296L11.5179 15.1411C11.7842 15.4074 12.2158 15.4074 12.4821 15.1411L17.8003 9.82296C18.0666 9.55666 18.0666 9.12499 17.8003 8.8587Z"/></g>
+<g id="i-left" fill="currentColor" stroke="none"><path d="M15.1412 6.1997C15.4075 6.46597 15.4075 6.89767 15.1412 7.16394L10.3052 12L15.1412 16.8361C15.4075 17.1024 15.4075 17.534 15.1412 17.8003C14.8749 18.0666 14.4433 18.0666 14.177 17.8003L8.85878 12.4821C8.59254 12.2158 8.59254 11.7842 8.85878 11.5179L14.177 6.1997C14.4433 5.93343 14.8749 5.93343 15.1412 6.1997Z"/></g>
+<g id="i-right" fill="currentColor" stroke="none"><path d="M8.85878 6.1997C8.59254 6.46597 8.59254 6.89767 8.85878 7.16394L13.6948 12L8.85878 16.8361C8.59254 17.1024 8.59254 17.534 8.85878 17.8003C9.12507 18.0666 9.55675 18.0666 9.82304 17.8003L15.1412 12.4821C15.4075 12.2158 15.4075 11.7842 15.1412 11.5179L9.82304 6.1997C9.55675 5.93343 9.12507 5.93343 8.85878 6.1997Z"/></g>
+<g id="i-camera" fill="currentColor" stroke="none"><path d="M13.8365 5C14.3196 5 14.7686 5.2491 15.0244 5.65902L15.971 7.17617H17.4452C18.5621 7.17617 19.4677 8.08167 19.4677 9.19866V16.9775C19.4677 18.0945 18.5621 19 17.4452 19H6.55483C5.43783 19 4.53233 18.0945 4.53233 16.9775V9.19866C4.53233 8.08167 5.43783 7.17617 6.55483 7.17617H8.15322L9.01361 5.69639C9.26428 5.26526 9.72535 5 10.2241 5H13.8365ZM13.8365 5.93346H10.2241C10.0816 5.93346 9.94832 5.99842 9.86051 6.10748L9.82056 6.16558L8.82523 7.8775C8.74167 8.02121 8.58798 8.10963 8.42174 8.10963H6.55483C5.95337 8.10963 5.46579 8.59721 5.46579 9.19866V16.9775C5.46579 17.579 5.95337 18.0665 6.55483 18.0665H17.4452C18.0466 18.0665 18.5342 17.579 18.5342 16.9775V9.19866C18.5342 8.59721 18.0466 8.10963 17.4452 8.10963H15.7121C15.551 8.10963 15.4013 8.0266 15.3161 7.88996L14.2325 6.15313C14.1472 6.01649 13.9975 5.93346 13.8365 5.93346ZM12 9.35486C13.8903 9.35486 15.4227 10.8873 15.4227 12.7775C15.4227 14.6678 13.8903 16.2002 12 16.2002C10.1097 16.2002 8.57732 14.6678 8.57732 12.7775C8.57732 10.8873 10.1097 9.35486 12 9.35486ZM12 10.2883C10.6253 10.2883 9.51078 11.4028 9.51078 12.7775C9.51078 14.1523 10.6253 15.2667 12 15.2667C13.3747 15.2667 14.4892 14.1523 14.4892 12.7775C14.4892 11.4028 13.3747 10.2883 12 10.2883Z"/></g>
+<g id="i-face" fill="currentColor" stroke="none"><path d="M7.275 6.05C6.59845 6.05 6.05 6.59845 6.05 7.275V9.375C6.05 9.66495 5.81495 9.9 5.525 9.9C5.23505 9.9 5 9.66495 5 9.375V7.275C5 6.01855 6.01855 5 7.275 5H9.375C9.66495 5 9.9 5.23505 9.9 5.525C9.9 5.81495 9.66495 6.05 9.375 6.05H7.275ZM7.275 17.95C6.59845 17.95 6.05 17.4015 6.05 16.725V14.625C6.05 14.3351 5.81495 14.1 5.525 14.1C5.23505 14.1 5 14.3351 5 14.625V16.725C5 17.9814 6.01855 19 7.275 19H9.375C9.66495 19 9.9 18.7649 9.9 18.475C9.9 18.4136 9.88947 18.3547 9.87012 18.3L9.8664 18.2898C9.79153 18.0913 9.59976 17.95 9.375 17.95H7.275ZM17.95 7.275C17.95 6.59845 17.4015 6.05 16.725 6.05H14.625C14.3351 6.05 14.1 5.81495 14.1 5.525C14.1 5.23505 14.3351 5 14.625 5H16.725C17.9814 5 19 6.01855 19 7.275V9.375C19 9.66495 18.7649 9.9 18.475 9.9C18.1851 9.9 17.95 9.66495 17.95 9.375V7.275ZM16.725 17.95C17.4015 17.95 17.95 17.4015 17.95 16.725V14.625C17.95 14.3351 18.1851 14.1 18.475 14.1C18.7649 14.1 19 14.3351 19 14.625V16.725C19 17.9814 17.9814 19 16.725 19H14.625C14.3351 19 14.1 18.7649 14.1 18.475C14.1 18.3971 14.1169 18.3231 14.1474 18.2567C14.2303 18.0757 14.413 17.95 14.625 17.95H16.725ZM8.15 16.6308C8.15 16.8474 8.21038 17.0548 8.33042 17.25H7.275C7.24425 17.25 7.21411 17.2473 7.18481 17.2423C7.12997 17.0517 7.1 16.848 7.1 16.6308V16.375C7.1 15.5052 7.80515 14.8 8.675 14.8H15.325C16.1948 14.8 16.9 15.5052 16.9 16.375V16.6308C16.9 16.8479 16.8672 17.0521 16.8077 17.2435C16.7808 17.2478 16.7531 17.25 16.725 17.25H15.6446C15.782 17.0485 15.85 16.8399 15.85 16.6308V16.375C15.85 16.0851 15.6149 15.85 15.325 15.85H8.675C8.38505 15.85 8.15 16.0851 8.15 16.375V16.6308ZM13.925 10.425C13.925 9.36185 13.0632 8.5 12 8.5C10.9368 8.5 10.075 9.36185 10.075 10.425C10.075 11.4882 10.9368 12.35 12 12.35C13.0632 12.35 13.925 11.4882 13.925 10.425ZM14.975 10.425C14.975 12.068 13.643 13.4 12 13.4C10.357 13.4 9.025 12.068 9.025 10.425C9.025 8.78195 10.357 7.45 12 7.45C13.643 7.45 14.975 8.78195 14.975 10.425Z"/></g>
+<g id="i-web" fill="currentColor" stroke="none"><path d="M12.0032 15.8181C11.3007 15.8181 10.6405 15.6869 10.0227 15.4246C9.40487 15.158 8.86108 14.7919 8.39136 14.3264C7.92586 13.8567 7.55981 13.3129 7.29321 12.6951C7.03084 12.0772 6.89966 11.415 6.89966 10.7083C6.89966 10.0058 7.03084 9.34562 7.29321 8.72778C7.55981 8.10994 7.92586 7.56828 8.39136 7.10278C8.86108 6.63306 9.40487 6.26701 10.0227 6.00464C10.6405 5.73804 11.3007 5.60474 12.0032 5.60474C12.7056 5.60474 13.3637 5.73804 13.9773 6.00464C14.5951 6.26701 15.1368 6.63306 15.6023 7.10278C16.072 7.56828 16.4381 8.10994 16.7004 8.72778C16.967 9.34562 17.1003 10.0058 17.1003 10.7083C17.1003 11.415 16.967 12.0772 16.7004 12.6951C16.4381 13.3129 16.072 13.8567 15.6023 14.3264C15.1368 14.7919 14.5951 15.158 13.9773 15.4246C13.3637 15.6869 12.7056 15.8181 12.0032 15.8181ZM12.0032 13.7678C12.5702 13.7678 13.0844 13.6324 13.5457 13.3616C14.0069 13.0865 14.373 12.7183 14.6438 12.2571C14.9146 11.7958 15.05 11.2795 15.05 10.7083C15.05 10.1412 14.9146 9.62703 14.6438 9.16577C14.373 8.70451 14.0069 8.33846 13.5457 8.06763C13.0844 7.79256 12.5702 7.65503 12.0032 7.65503C11.4361 7.65503 10.922 7.79256 10.4607 8.06763C9.99943 8.33846 9.63127 8.70451 9.3562 9.16577C9.08537 9.62703 8.94995 10.1412 8.94995 10.7083C8.94995 11.2795 9.08537 11.7958 9.3562 12.2571C9.63127 12.7183 9.99943 13.0865 10.4607 13.3616C10.922 13.6324 11.4361 13.7678 12.0032 13.7678ZM11.4954 17.8875V15.3484H12.5173V17.8875H11.4954ZM9.78149 18.3953C9.64185 18.3953 9.52124 18.3445 9.41968 18.2429C9.32235 18.1456 9.27368 18.0271 9.27368 17.8875C9.27368 17.7478 9.32446 17.6272 9.42603 17.5256C9.52759 17.4241 9.64819 17.3733 9.78784 17.3733H14.2249C14.3645 17.3733 14.483 17.4241 14.5803 17.5256C14.6819 17.6272 14.7327 17.7478 14.7327 17.8875C14.7327 18.0271 14.6819 18.1456 14.5803 18.2429C14.483 18.3445 14.3645 18.3953 14.2249 18.3953H9.78149Z"/><path d="M10.6642 12.0483C11.0294 12.4135 11.4761 12.5961 12.0042 12.5961C12.5324 12.5961 12.9762 12.4135 13.3358 12.0483C13.7011 11.6831 13.8837 11.2364 13.8837 10.7083C13.8837 10.1801 13.7011 9.73341 13.3358 9.36819C12.9762 9.00298 12.5324 8.82037 12.0042 8.82037C11.4761 8.82037 11.0294 9.00298 10.6642 9.36819C10.2989 9.73341 10.1163 10.1801 10.1163 10.7083C10.1163 11.2364 10.2989 11.6831 10.6642 12.0483Z"/></g>
+<g id="i-4k" fill="currentColor" stroke="none"><path d="M5.69678 16.1958C5.18896 16.1958 4.78906 16.0519 4.49707 15.7642C4.20931 15.4722 4.06543 15.0723 4.06543 14.5645V7.28369C4.06543 6.77588 4.20931 6.37809 4.49707 6.09033C4.78906 5.79834 5.18896 5.65234 5.69678 5.65234H18.3032C18.811 5.65234 19.2088 5.79834 19.4966 6.09033C19.7886 6.37809 19.9346 6.77588 19.9346 7.28369V14.5645C19.9346 15.0723 19.7886 15.4722 19.4966 15.7642C19.2088 16.0519 18.811 16.1958 18.3032 16.1958H5.69678ZM5.71582 15.1738H18.2842C18.4831 15.1738 18.6375 15.1188 18.7476 15.0088C18.8576 14.8988 18.9126 14.7464 18.9126 14.5518V7.29639C18.9126 7.10173 18.8576 6.94938 18.7476 6.83936C18.6375 6.72933 18.4831 6.67432 18.2842 6.67432H5.71582C5.51693 6.67432 5.36247 6.72933 5.25244 6.83936C5.14242 6.94938 5.0874 7.10173 5.0874 7.29639V14.5518C5.0874 14.7464 5.14242 14.8988 5.25244 15.0088C5.36247 15.1188 5.51693 15.1738 5.71582 15.1738Z"/><path d="M12.2618 13.9241C12.2388 13.9241 12.2273 13.9097 12.2273 13.881L12.2445 7.96718C12.2445 7.93844 12.256 7.92407 12.279 7.92407H13.2445C13.2675 7.92407 13.279 7.93844 13.279 7.96718V10.0103L14.6324 7.95856C14.6497 7.93557 14.6698 7.92407 14.6928 7.92407H15.6842C15.7072 7.92407 15.7129 7.93557 15.7014 7.95856L14.21 10.3379L15.8824 13.8896C15.8939 13.9126 15.8796 13.9241 15.8393 13.9241H14.7876C14.7589 13.9241 14.7416 13.9126 14.7359 13.8896L13.5721 11.3551L13.2704 11.8292V13.881C13.2704 13.9097 13.2589 13.9241 13.2359 13.9241H12.2618Z"/><path d="M10.0448 13.9241C10.0218 13.9241 10.0103 13.9097 10.0103 13.881V12.8723H8.1482C8.12522 12.8723 8.11372 12.858 8.11372 12.8292V11.881L9.99303 7.95856C10.0045 7.93557 10.0218 7.92407 10.0448 7.92407H11.0189C11.0361 7.92407 11.0448 7.93557 11.0448 7.95856L11.0534 11.8465H11.6568C11.6856 11.8465 11.6999 11.8609 11.6999 11.8896V12.8292C11.6999 12.858 11.6884 12.8723 11.6654 12.8723H11.0534V13.881C11.0534 13.9097 11.0419 13.9241 11.0189 13.9241H10.0448ZM9.13096 11.8465H10.0103V9.96718L9.13096 11.8465Z"/></g>
+<g id="i-grid" fill="currentColor" stroke="none"><path d="M10.6573 6.0168C11.0623 6.10359 11.3203 6.50228 11.2335 6.90728L10.7851 8.99992H14.5L15.0154 6.59307C15.1022 6.18805 15.5008 5.93004 15.9059 6.01679C16.3109 6.10353 16.5689 6.50219 16.4822 6.90721L16.0338 8.99992H17.2499C17.664 8.99992 17.9998 9.3357 17.9998 9.7499C17.9998 10.1641 17.664 10.4999 17.2499 10.4999H15.7127L15.0701 13.4998H16.4999C16.914 13.4998 17.2499 13.8356 17.2499 14.2498C17.2499 14.6639 16.914 14.9998 16.4999 14.9998H14.7488L14.2334 17.4061C14.1467 17.8113 13.748 18.0693 13.3431 17.9824C12.9381 17.8957 12.6801 17.497 12.7668 17.0921L13.2148 14.9998H9.49942L8.98358 17.407C8.89679 17.812 8.49812 18.07 8.09311 17.9832C7.68811 17.8963 7.43013 17.4978 7.51692 17.0927L7.96541 14.9998H6.75014C6.33594 14.9998 6.00016 14.6639 6.00016 14.2498C6.00016 13.8356 6.33594 13.4998 6.75014 13.4998H8.28683L8.92967 10.4999H7.50012C7.08592 10.4999 6.75014 10.1641 6.75014 9.7499C6.75014 9.3357 7.08592 8.99992 7.50012 8.99992H9.2511L9.76686 6.593C9.85365 6.18799 10.2523 5.93001 10.6573 6.0168ZM9.82084 13.4998H13.5361L14.1787 10.4999H10.4637L9.82084 13.4998Z"/></g>
+<g id="i-lut" fill="currentColor" stroke="none"><path d="M11.0633 6.55407L13.1166 8.60727C13.307 8.79765 13.6156 8.79765 13.806 8.60727C13.9964 8.41689 13.9964 8.10822 13.806 7.91784L12.3758 6.48758C12.9196 6.52409 13.4418 6.63931 13.9312 6.82191L15.5541 8.44477C15.7419 8.63258 16.0448 8.63512 16.2357 8.45238C17.0404 9.41217 17.525 10.6495 17.525 12C17.525 15.0514 15.0514 17.525 12 17.525C10.6495 17.525 9.41214 17.0404 8.45235 16.2357C8.63384 16.0447 8.63089 15.7427 8.44351 15.5554L6.82343 13.9352C6.64025 13.4455 6.52458 12.9228 6.48776 12.3784L7.91658 13.8073C8.10696 13.9976 8.41562 13.9976 8.60601 13.8073C8.79638 13.6169 8.79638 13.3083 8.60601 13.1179L6.5537 11.0656C6.61036 10.7329 6.69677 10.4103 6.81009 10.1008L8.56658 11.8573C8.75695 12.0476 9.06562 12.0476 9.25601 11.8573C9.44638 11.6669 9.44638 11.3583 9.25601 11.1679L7.25545 9.16729C7.40593 8.9158 7.57583 8.67728 7.76309 8.45378L9.54158 10.2323C9.73195 10.4227 10.0406 10.4227 10.231 10.2323C10.4214 10.0419 10.4214 9.73322 10.231 9.54284L8.4524 7.76424C8.67582 7.57693 8.91428 7.40695 9.16571 7.2564L11.1666 9.25727C11.357 9.44765 11.6656 9.44765 11.856 9.25727C12.0464 9.06689 12.0464 8.75822 11.856 8.56784L10.0989 6.81076C10.4084 6.69737 10.7308 6.61086 11.0633 6.55407ZM12 5.5C8.41015 5.5 5.5 8.41015 5.5 12C5.5 15.5898 8.41015 18.5 12 18.5C15.5898 18.5 18.5 15.5898 18.5 12C18.5 8.41015 15.5898 5.5 12 5.5Z"/></g>
+<g id="i-expand" fill="currentColor" stroke="none"><path d="M8.52174 4C8.90593 4 9.21739 4.31146 9.21739 4.69565V7.13043C9.21739 8.28303 8.28303 9.21739 7.13043 9.21739H4.69565C4.31146 9.21739 4 8.90593 4 8.52174C4 8.13754 4.31146 7.82609 4.69565 7.82609H7.13043C7.51463 7.82609 7.82609 7.51463 7.82609 7.13043V4.69565C7.82609 4.31146 8.13754 4 8.52174 4ZM15.4783 4C15.8625 4 16.1739 4.31146 16.1739 4.69565V7.13043C16.1739 7.51463 16.4854 7.82609 16.8696 7.82609H19.3043C19.6886 7.82609 20 8.13754 20 8.52174C20 8.90593 19.6886 9.21739 19.3043 9.21739H16.8696C15.7169 9.21739 14.7826 8.28303 14.7826 7.13043V4.69565C14.7826 4.31146 15.0941 4 15.4783 4ZM4 15.4783C4 15.0941 4.31146 14.7826 4.69565 14.7826H7.13043C8.28303 14.7826 9.21739 15.7169 9.21739 16.8696V19.3043C9.21739 19.6886 8.90593 20 8.52174 20C8.13754 20 7.82609 19.6886 7.82609 19.3043V16.8696C7.82609 16.4854 7.51463 16.1739 7.13043 16.1739H4.69565C4.31146 16.1739 4 15.8625 4 15.4783ZM14.7826 16.8696C14.7826 15.7169 15.7169 14.7826 16.8696 14.7826H19.3043C19.6886 14.7826 20 15.0941 20 15.4783C20 15.8625 19.6886 16.1739 19.3043 16.1739H16.8696C16.4854 16.1739 16.1739 16.4854 16.1739 16.8696V19.3043C16.1739 19.6886 15.8625 20 15.4783 20C15.0941 20 14.7826 19.6886 14.7826 19.3043V16.8696Z"/></g>
+<g id="i-meter" fill="currentColor" stroke="none"><path d="M12.0029 9.90234C12.3879 9.90234 12.7393 9.99719 13.0566 10.1875C13.374 10.3779 13.6263 10.6319 13.8125 10.9492C14.0029 11.2665 14.0976 11.6179 14.0977 12.0029C14.0977 12.3879 14.0028 12.7393 13.8125 13.0566C13.6263 13.374 13.374 13.6279 13.0566 13.8184C12.7393 14.0045 12.388 14.0977 12.0029 14.0977C11.6137 14.0976 11.2607 14.0045 10.9434 13.8184C10.626 13.6279 10.3721 13.374 10.1816 13.0566C9.99547 12.7393 9.90234 12.388 9.90234 12.0029C9.90238 11.6179 9.99548 11.2665 10.1816 10.9492C10.3721 10.632 10.6261 10.3779 10.9434 10.1875C11.2606 9.99723 11.6138 9.90238 12.0029 9.90234Z"/><path d="M17.5 6.5C18.6046 6.5 19.5 7.39543 19.5 8.5V15.5C19.5 16.6046 18.6046 17.5 17.5 17.5H6.5C5.39543 17.5 4.5 16.6046 4.5 15.5V8.5C4.5 7.39543 5.39543 6.5 6.5 6.5H17.5ZM6.5 7.5C5.94772 7.5 5.5 7.94772 5.5 8.5V15.5C5.5 16.0523 5.94772 16.5 6.5 16.5H17.5C18.0523 16.5 18.5 16.0523 18.5 15.5V8.5C18.5 7.94772 18.0523 7.5 17.5 7.5H6.5Z" fill-rule="evenodd" clip-rule="evenodd"/></g>
+<g id="i-rot" fill="currentColor" stroke="none"><path d="M13.385 4.62856C13.2017 4.45228 12.9101 4.45799 12.7339 4.64133C12.5576 4.82467 12.5633 5.1162 12.7466 5.29249L14.2236 6.71267C14.1756 6.71124 14.1273 6.71054 14.079 6.71054H8.92106C6.27591 6.71054 4.13159 8.85486 4.13159 11.5C4.13159 12.7107 4.58078 13.8164 5.32159 14.6597V14.658C5.40601 14.7547 5.53017 14.8158 5.6686 14.8158C5.92294 14.8158 6.12913 14.6096 6.12913 14.3553C6.12913 14.2516 6.09487 14.1559 6.03705 14.079L6.03355 14.0744C6.02145 14.0587 6.00838 14.0438 5.99441 14.0298C5.40762 13.3515 5.05264 12.4672 5.05264 11.5C5.05264 9.36354 6.78459 7.63159 8.92106 7.63159H14.079C14.1868 7.63159 14.2937 7.63601 14.3993 7.64467L12.7466 9.23382C12.5633 9.41011 12.5576 9.70164 12.7339 9.885C12.9101 10.0683 13.2017 10.074 13.385 9.89775L15.7797 7.59512C15.87 7.50832 15.9211 7.38843 15.9211 7.26317C15.9211 7.13791 15.87 7.01802 15.7797 6.93122L13.385 4.62856ZM10.615 19.3714C10.7983 19.5477 11.0899 19.542 11.2662 19.3587C11.4425 19.1754 11.4367 18.8838 11.2534 18.7075L9.77642 17.2873C9.82446 17.2887 9.87269 17.2895 9.92106 17.2895H15.079C17.7241 17.2895 19.8684 15.1452 19.8684 12.5C19.8684 12.4783 19.8683 12.4566 19.868 12.4349C19.8522 11.2497 19.406 10.1685 18.6784 9.34036V9.34198C18.594 9.24531 18.4698 9.18422 18.3314 9.18422C18.0771 9.18422 17.8709 9.39039 17.8709 9.64475C17.8709 9.74842 17.9052 9.8441 17.963 9.92106L17.9665 9.92567C17.9786 9.94136 17.9917 9.95625 18.0056 9.97021C18.5924 10.6485 18.9474 11.5328 18.9474 12.5C18.9474 14.6365 17.2154 16.3684 15.079 16.3684H9.92106C9.81319 16.3684 9.70635 16.364 9.60069 16.3554L11.2534 14.7662C11.4367 14.5899 11.4425 14.2983 11.2662 14.115C11.0899 13.9317 10.7983 13.926 10.615 14.1023L8.22029 16.4049C8.12999 16.4917 8.07896 16.6116 8.07896 16.7369C8.07896 16.8621 8.12999 16.982 8.22029 17.0688L10.615 19.3714Z"/></g>
+</defs></svg><style>/* /demo/: compact Pocket+ penceresi, tiklanabilir Pro demosu. Tasarim genisligi 960px, JS olcekler */
+:root{--nhp:1;--nhw:15px}
+.dm{position:relative;padding:150px 20px 20px;margin-bottom:-95px;background:radial-gradient(ellipse closest-side at 50% 42%,#0f061f 50%,#080310 75%,#000 100%);color:#fff;font-family:"Archivo","Helvetica Neue",Arial,sans-serif;overflow:clip}
+.dm-in{max-width:1040px;margin:0 auto;text-align:center}
+.dm-eyebrow{margin:0 0 14px;font:500 15px/1 "Archivo",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#f9d235}
+.dm-h{margin:0;font:500 56px/1.05 "Archivo",sans-serif;letter-spacing:0}
+.dm-sub{margin:18px auto 48px;max-width:620px;font:300 19px/1.5 "Archivo",sans-serif;color:rgba(255,255,255,.85)}
+.dm-holder{position:relative;width:100%;max-width:1007px;margin:0 auto;height:704px}
+.dm-scale{width:915px;transform-origin:0 0}
+
+.dm-holder .nh-win{margin:0}
+.dm-scale{--nhv:1}
+.dm-scale .nh-vw{background:transparent}
+.dm-live .dm-hot{cursor:pointer}
+.dm-hot:is(svg){box-sizing:content-box;padding:5px;margin:-5px;border-radius:50%}
+.dm-win-glow .dm-hot{animation:dmglow 1.8s ease-in-out 3}
+@keyframes dmglow{0%,100%{box-shadow:inset 0 0 0 1px rgba(255,255,255,.14),inset 0 1px 0 rgba(255,255,255,.28)}50%{box-shadow:inset 0 0 0 1px rgba(255,255,255,.14),inset 0 1px 0 rgba(255,255,255,.28),0 0 0 2px rgba(249,210,53,.95),0 0 16px 3px rgba(249,210,53,.55)}}
+.dm-live .dm-hot:hover{box-shadow:inset 0 0 0 1px rgba(255,255,255,.14),inset 0 1px 0 rgba(255,255,255,.28),0 0 0 2px rgba(249,210,53,.9),0 0 14px 2px rgba(249,210,53,.5)}
+/* acilis: fade in */
+.dm-off .nh-vid>*{opacity:0}
+.dm-crt .nh-vid>.nh-loop{animation:dmfade .9s ease both}
+.dm-crt .nh-vid>[class^=nh-]:not(.nh-loop):not(.nh-vw):not(.nh-fbw){animation:dmfade .6s ease .5s both}
+@keyframes dmfade{from{opacity:0}to{opacity:1}}
+.dm-cap{position:absolute;left:50%;top:62px;transform:translateX(-50%);padding:6px 14px;border-radius:999px;background:rgba(0,0,0,.6);color:#fff;font:400 14px/1 -apple-system,system-ui,sans-serif;opacity:0;transition:opacity .3s;pointer-events:none;z-index:4}
+.dm-cap.on{opacity:1}
+/* ozellik seridi */
+.dm-feat{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;max-width:960px;margin:34px auto 0}
+.dm-feat button{display:flex;align-items:center;gap:8px;height:42px;padding:0 16px 0 14px;border:0;border-radius:999px;color:#e8e6f0;font:400 15px/1 "Archivo",sans-serif;cursor:pointer;background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,.03) 55%,rgba(255,255,255,0)),rgba(0,0,0,.5);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14),inset 0 1px 0 rgba(255,255,255,.24);transition:color .2s,box-shadow .2s}
+.dm-feat svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.dm-feat em{font:700 9px/1 "Archivo",sans-serif;font-style:normal;letter-spacing:.06em;color:#000;background:linear-gradient(90deg,#f9d235,#f9e935);border-radius:4px;padding:3px 4px}
+.dm-feat button:hover{color:#fff}
+.dm-feat button.on,.dm-feat button:focus-visible{color:#fff;box-shadow:inset 0 0 0 1.5px #f9d235,0 0 18px rgba(249,210,53,.2)}
+.dm-hint{min-height:26px;margin:22px 0 0;font:300 17px/1.5 "Archivo",sans-serif;color:rgba(255,255,255,.8)}
+.dm-cta{display:flex;justify-content:center;gap:16px;margin-top:34px}
+.dm-cta .btn{height:48px;padding:0 26px;border:0;border-radius:999px;font:600 18px/normal "Archivo",sans-serif;display:inline-flex;align-items:center}
+.dm-cta .btn:not(.btn-gold){background:rgba(255,255,255,.1);color:#fff}
+.dm-cta .btn-gold{background:linear-gradient(180deg,#fbce5c,#eeae26);color:#000}
+
+@media (max-width:900px){
+  .dm{padding:120px 14px 70px}
+  .dm-h{font-size:38px}.dm-sub{font-size:17px;margin-bottom:32px}
+  .dm-feat button{height:38px;font-size:14px;padding:0 12px 0 10px}
+}
+@media (prefers-reduced-motion:reduce){.dm-vw,.dm-pframe,.dm-k{transition:none}.dm-rect i{animation:none}}
+
+.dm-scale .nh-win{position:relative}
+.dm-camrow{display:flex;flex-direction:column;align-items:center;gap:12px;margin-top:30px}
+.dm-camb{display:flex;align-items:center;gap:9px;height:44px;padding:0 20px 0 16px;border:0;border-radius:999px;color:#fff;font:500 16px/1 "Archivo",sans-serif;cursor:pointer;background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,.03) 55%,rgba(255,255,255,0)),rgba(0,0,0,.55);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18),inset 0 1px 0 rgba(255,255,255,.28)}
+.dm-camb svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.dm-camb.on{box-shadow:inset 0 0 0 1.5px #f9d235}
+.dm-note{font:300 15px/1.5 "Archivo",sans-serif;color:rgba(255,255,255,.7);max-width:560px}
+.dm-nocam{position:relative;top:10px;font:400 15px/1.2 "Archivo",sans-serif;color:rgba(255,255,255,.85);text-decoration:none}
+.dm-nocam:hover{color:#fff}
+/* canli kamera */
+.dm-camw{position:absolute;inset:0;transform-origin:50% 50%;transition:transform .6s cubic-bezier(.3,.7,.2,1);background:#000}
+.dm-cam{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:filter .4s}
+.dm-fbx{position:absolute;opacity:0;transition:opacity .3s;pointer-events:none;--c:#f9d235;--bk:1;
+ background:linear-gradient(var(--c),var(--c)) 0 0/20px 2px no-repeat,linear-gradient(var(--c),var(--c)) 0 0/2px 20px no-repeat,linear-gradient(var(--c),var(--c)) 100% 0/20px 2px no-repeat,linear-gradient(var(--c),var(--c)) 100% 0/2px 20px no-repeat,linear-gradient(var(--c),var(--c)) 0 100%/20px 2px no-repeat,linear-gradient(var(--c),var(--c)) 0 100%/2px 20px no-repeat,linear-gradient(var(--c),var(--c)) 100% 100%/20px 2px no-repeat,linear-gradient(var(--c),var(--c)) 100% 100%/2px 20px no-repeat;filter:drop-shadow(0 0 4px rgba(249,210,53,.5))}
+.dm-live .nh-vid>.nh-loop,.dm-live .nh-vid>.nh-vw{visibility:hidden}
+.dm-lg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+.dm-lg g{opacity:0;transition:opacity .3s;fill:none;stroke:rgba(255,255,255,.8);stroke-width:2;filter:drop-shadow(0 0 1px rgba(0,0,0,.5))}
+.dm-lg .hz2{stroke:#f9d235;stroke-width:3.5}.dm-lg .g9{stroke-dasharray:6 5}
+.dm-vid-g1 .gg,.dm-vid-g2 .gh,.dm-vid-g3 .g9g{opacity:1}
+.dm-pf{position:absolute;top:0;bottom:0;left:50%;width:100%;transform:translateX(-50%);box-shadow:0 0 0 1200px rgba(0,0,0,.9);transition:width .6s cubic-bezier(.3,.7,.2,1);pointer-events:none;z-index:2}
+.dm-vid-g3 .dm-pf{width:calc(100% * 9 / 16 * 675 / 1200);box-shadow:0 0 0 1200px rgba(0,0,0,.4)}
+.dm-vid-port .dm-pf{width:calc(100% * 9 / 16 * 675 / 1200)}
+.dm-vid-port.dm-vid-g3 .dm-pf{box-shadow:0 0 0 1200px rgba(0,0,0,.9)}
+.dm-hc{position:absolute;left:20.9px;top:92px;width:150px;height:60px;border-radius:12px;background:rgba(0,0,0,.55);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16);opacity:0;transition:opacity .3s;pointer-events:none;z-index:3}
+.dm-vid-hist .dm-hc{opacity:1}
+.dm-flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:4}
+.dm-flash.on{animation:dmfl .5s ease-out}
+@keyframes dmfl{0%{opacity:.85}100%{opacity:0}}
+.dm-live .nh-vid>.nh-chip,.dm-live .nh-vid>.nh-mic,.dm-live .nh-vid>.nh-hist,.dm-live .nh-vid>.nh-tc,.dm-live .nh-vid>.nh-scn,.dm-live .nh-vid>.nh-nums,.dm-live .nh-vid>.nh-bl,.dm-live .nh-vid>.nh-bl2{z-index:5}
+.dm-st{color:#f9d235!important}
+
+.dm-camrow{margin:-18px 0 34px}
+.dm-camb{height:52px;padding:0 28px;justify-content:center;font-size:18px;font-weight:600;color:#000;background:linear-gradient(180deg,#fbce5c,#eeae26);box-shadow:0 0 0 0 rgba(249,210,53,.6);animation:dmcb 2.2s ease-out infinite}
+.dm-camb.on{color:#fff;background:rgba(0,0,0,.55);animation:none;box-shadow:inset 0 0 0 1.5px #f9d235}
+@keyframes dmcb{0%{box-shadow:0 0 0 0 rgba(249,210,53,.55)}70%,100%{box-shadow:0 0 0 16px rgba(249,210,53,0)}}
+.dm-camb svg{width:22px;height:22px}
+
+/* tooltip + paneller */
+.dm-tip{position:absolute;z-index:30;max-width:250px;padding:8px 11px;border-radius:10px;background:rgba(22,22,24,.97);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16),0 10px 30px rgba(0,0,0,.55);color:#cfcfd4;font:300 12.5px/1.4 -apple-system,"SF Pro Text",system-ui,sans-serif;pointer-events:none;opacity:0;transition:opacity .15s;text-align:left}
+.dm-tip.on{opacity:1}
+.dm-tip b{display:block;font-weight:600;color:#fff;margin-bottom:2px}
+.dm-na{cursor:help}.dm-ptr{cursor:pointer}
+.dm-gon{color:#f9d235!important}
+.dm-st{color:#f9d235!important}
+.dm-panel{position:absolute;z-index:26;width:262px;padding:14px;border-radius:16px;background:rgba(24,24,26,.95);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14),0 18px 50px rgba(0,0,0,.65);color:#d7d7d7;font:400 13px/1.3 -apple-system,"SF Pro Text",system-ui,sans-serif;text-align:left}
+.dm-panel p{margin:2px 0 10px;font-weight:300;color:#a8a8ae;font-size:12.5px}
+.dm-ph{display:flex;justify-content:space-between;align-items:center}.dm-ph b{font-weight:600;color:#fff;font-size:13.5px}
+.dm-imp{font-size:13px;color:#d7d7d7;cursor:default}
+.dm-g3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.dm-t{display:flex;flex-direction:column;align-items:center;gap:5px;padding:0;background:none;border:0;color:#d7d7d7;font:inherit;font-size:12px;cursor:pointer;opacity:.5;transition:opacity .2s}
+.dm-t:hover,.dm-t.on{opacity:1}
+.dm-t canvas{width:100%;aspect-ratio:1;border-radius:10px;object-fit:cover;box-shadow:0 0 0 1px rgba(255,255,255,.12)}
+.dm-t.on canvas,.dm-t.on .dm-gt{box-shadow:0 0 0 2px #f9d235}
+.dm-gt{position:relative;width:100%;border-radius:10px;overflow:hidden;line-height:0}.dm-gt canvas{aspect-ratio:75/56;border-radius:0;box-shadow:none}
+.dm-gt svg{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:rgba(255,255,255,.85);stroke-width:1}
+.dm-int{display:flex;align-items:center;gap:10px;margin-top:14px;font-size:12.5px}
+.dm-int input{flex:1;accent-color:#0a84ff;height:3px}
+.dm-tog{display:flex;justify-content:space-between;align-items:center;margin-top:14px;font-size:12.5px;cursor:pointer}
+.dm-sw{position:relative;width:34px;height:20px;border-radius:99px;background:rgba(255,255,255,.2);transition:background .2s}
+.dm-sw::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .2s}
+.dm-sw.on{background:#0a84ff}.dm-sw.on::after{transform:translateX(14px)}
+.dm-cl{display:flex;flex-direction:column;gap:2px;margin-top:8px}
+.dm-cl button{text-align:left;padding:8px 10px;border-radius:8px;background:none;border:0;color:#d7d7d7;font:inherit;cursor:pointer}
+.dm-cl button:hover{background:rgba(255,255,255,.08)}.dm-cl button.on{color:#f9d235}.dm-cl button.on::after{content:" ✓"}
+.dm-ph2{margin:10px 0 0!important;font-size:12px!important}
+
+/* siyah dikey maske kontrollerin altinda kalir */
+.dm-live .nh-vid>.nh-zoom,.dm-live .nh-vid>.nh-rt,.dm-live .nh-vid>.nh-rec,.dm-live .nh-vid>.nh-joy,.dm-live .nh-vid>.nh-tr,.dm-live .nh-vid>.nh-hist,.dm-live .nh-vid>.nh-top{z-index:5}
+.dm-live.dm-joy .dm-camw{transition:transform .08s linear}
+
+/* Adjust paneli (uygulamadaki Light/Color) */
+.dm-p-adjust{width:300px}
+.dm-ah{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.dm-seg{display:flex;flex:1;gap:4px;padding:3px;border-radius:99px;background:rgba(255,255,255,.08)}
+.dm-seg button{flex:1;display:flex;align-items:center;justify-content:center;gap:5px;padding:5px 0;border:0;border-radius:99px;background:transparent;color:#a8a8ae;font:500 12.5px/1 inherit;font-family:inherit;cursor:pointer}
+.dm-seg button.on{background:rgba(255,255,255,.18);color:#fff}
+.dm-seg button.mod::after{content:"";width:5px;height:5px;border-radius:50%;background:#f9d235}
+.dm-auto{display:flex;align-items:center;gap:4px;padding:7px 10px;border:0;border-radius:99px;background:rgba(255,255,255,.12);color:#fff;font:500 12.5px/1 inherit;font-family:inherit;cursor:pointer}
+.dm-auto svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.dm-rows{display:flex;flex-direction:column;gap:9px}
+.dm-ar{display:flex;align-items:center;gap:6px;color:#a8a8ae;font-size:12px}
+.dm-ar svg{width:15px;height:15px;flex:none;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.dm-al{width:72px;flex:none;cursor:default;white-space:nowrap}
+.dm-ar input{flex:1;min-width:0;accent-color:#0a84ff;height:3px}
+.dm-ar b{width:32px;flex:none;text-align:right;font-weight:400;font-variant-numeric:tabular-nums}
+.dm-ar b.z{opacity:.5}
+.dm-af{display:flex;justify-content:space-between;align-items:center;margin-top:12px}
+.dm-cmp,.dm-rst{padding:4px 9px;border-radius:99px;background:rgba(255,255,255,.1);color:#a8a8ae;font-size:12px;cursor:pointer;user-select:none;-webkit-user-select:none;touch-action:none}
+.dm-cmp.on{background:rgba(255,255,255,.25);color:#fff}
+.dm-live .nh-bar{z-index:6}
+.dm-camw.dm-trk{transition:transform .22s ease-out}
+
+/* canli modda hareketi JS yumusatir; yuz kutusu donusumsuz ust katmanda */
+.dm-live .dm-camw{transition:none!important}
+.dm-fo{position:absolute;inset:0;pointer-events:none;z-index:3;overflow:hidden}
+.dm-dbg{position:absolute;left:50%;top:60px;transform:translateX(-50%);z-index:9;margin:0;padding:8px 10px;border-radius:8px;background:rgba(0,0,0,.75);color:#7fff7f;font:11px/1.35 ui-monospace,Menlo,monospace;white-space:pre;pointer-events:none}
+.dm-dbgb{position:absolute;border:2px solid #3f3;display:none}
+.dm-dbgd{position:absolute;width:6px;height:6px;border-radius:50%;background:#f33}
+
+/* kayit: geri sayim, genisleyen cubuk, duraklat ve yeniden baslat */
+.dm-cdn{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:30;font:600 120px/1 -apple-system,"SF Pro Display",system-ui,sans-serif;color:#fff;text-shadow:0 4px 30px rgba(0,0,0,.55);pointer-events:none;animation:dmcdn 1s ease-out infinite}
+@keyframes dmcdn{0%{transform:translate(-50%,-50%) scale(1.25);opacity:0}25%{opacity:1}100%{transform:translate(-50%,-50%) scale(.9);opacity:.2}}
+.nh-win .nh-timer.dm-cd img{animation:dmcdp .5s ease-in-out infinite alternate}
+@keyframes dmcdp{to{opacity:.35}}
+.nh-win .nh-timer{transition:padding .6s cubic-bezier(.3,.7,.2,1),gap .6s}
+.nh-win .nh-timer .dm-rb{display:grid;place-items:center;width:0;height:34px;border-radius:50%;background:rgba(255,255,255,.14);overflow:hidden;opacity:0;margin-right:-9px;color:#fff;cursor:pointer;transition:width .6s cubic-bezier(.3,.7,.2,1),opacity .5s,margin .6s;flex:none}
+.nh-win .nh-timer.dm-recing .dm-rb{width:34px;opacity:1;margin-right:0}
+.nh-win .nh-timer .dm-rb svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.nh-win .nh-timer .dm-rb:hover{background:rgba(255,255,255,.28)}
+.nh-win .nh-timer.dm-recing{padding:0 18px 0 14px;box-shadow:inset 0 0 0 1.5px #f34648}
+.nh-win .nh-timer.dm-recing:not(.dm-paused) img{animation:dmcdp 1.2s ease-in-out infinite alternate}
+
+/* bildirim: kayit dugmesinin ustunde, pencere icinde */
+.nh-win .nh-bar .dm-toast{position:absolute;left:50%;top:-46px;transform:translate(-50%,-100%) translateY(6px);z-index:7;max-width:70%;padding:9px 16px;border-radius:999px;background:rgba(20,20,22,.78);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14),0 6px 24px rgba(0,0,0,.35);color:#fff;font:400 13.5px/1.3 -apple-system,"SF Pro Text",system-ui,sans-serif;text-align:center;opacity:0;transition:opacity .5s,transform .5s;pointer-events:none;white-space:nowrap}
+.nh-win .nh-bar .dm-toast.on{opacity:1;transform:translate(-50%,-100%)}
+/* iPhone tarzi durdur dugmesi */
+.nh-win .nh-timer .dm-stopi{display:none;width:33px;height:33px;border-radius:50%;box-shadow:inset 0 0 0 3px #fff;place-items:center;flex:none}
+.nh-win .nh-timer .dm-stopi i{display:block;width:14px;height:14px;border-radius:4px;background:#f34648}
+.nh-win .nh-timer.dm-recing .dm-stopi{display:grid}
+.nh-win .nh-timer.dm-recing>img{display:none}
+.nh-win .nh-timer.dm-recing:not(.dm-paused) .dm-stopi i{animation:dmcdp 1.2s ease-in-out infinite alternate}
+.nh-win .nh-timer.dm-cd{box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.4)}
+
+/* pencere icinde hicbir sey secilmez (secili metin tarayici eklentilerini cikarir) */
+.dm-scale .nh-win,.dm-scale .nh-win *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-user-drag:none}
+.dm-scale .nh-win input[type=text],.dm-scale .nh-win input[type=search]{-webkit-user-select:text;user-select:text}
+.dm-camb,.dm-nocam{-webkit-user-select:none;user-select:none}
+
+.dm-vm{position:absolute;inset:0;z-index:50;background:#000;border-radius:18px;overflow:hidden;animation:dmfade .4s ease both;box-shadow:0 20px 80px rgba(0,0,0,.6)}
+.dm-vm iframe{width:100%;height:100%;border:0;display:block}
+.dm-vx{position:absolute;top:12px;right:14px;z-index:2;width:36px;height:36px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;font:300 26px/1 sans-serif;cursor:pointer}
+.dm-vx:hover{background:rgba(0,0,0,.8)}
+
+.dm-scale .nh-win .nh-meter{width:66px}
+/* yeni dolu ikonlar 24px'lik cerceve icin cizildi: eski cizgi ikonlardan buyuk gosterilir */
+.dm-scale .nh-win .nh-chip svg:not(.nh-cd),.dm-scale .nh-win .nh-pill svg:not(.nh-cd){width:20px;height:20px;margin:-3px}
+.dm-scale .nh-win .nh-mic .nh-chip svg{width:18px;height:18px;margin:-2px}
+.dm-scale .nh-win .nh-tc .nh-rnd svg{width:24px;height:24px}
+.dm-scale .nh-win .nh-nums svg{width:22px;height:22px}
+.dm-scale .nh-win .nh-bar .nh-zoom svg{width:22px;height:22px}
+.dm-scale .nh-win .nh-joy svg{width:28px;height:28px}
+.dm-scale .nh-win .nh-rt .nh-rnd svg{width:26px;height:26px}
+.dm-scale .nh-win .nh-rec .nh-rnd svg{width:26px;height:26px}
+.dm-scale .nh-win .nh-tr svg{width:24px;height:24px}
+.dm-scale .nh-win .nh-tr>span svg{width:22px;height:22px}
+
+/* telefon: demo yalnizca masaustunde; yalnizca logo + Download ve bilgi karti */
+.dm-mob{display:none}
+@media (max-width:700px){
+  .dm{padding:130px 20px 60px;margin:0 0 -120px;display:flex;align-items:flex-start;justify-content:center;background:radial-gradient(ellipse closest-side at 50% 30%,#1a0a33 0%,#080310 70%,#000 100%)}
+  .dm-h,.dm-sub:not(.dm-mob),.dm-camrow,.dm-holder{display:none}
+  .dm-in{width:100%}
+  .dm-mob{display:flex;flex-direction:column;align-items:center;text-align:center;gap:22px;margin:0 auto;max-width:280px}
+  .dm-mi{width:88px;height:88px;border-radius:50%;background:rgba(249,210,53,.14);display:flex;align-items:center;justify-content:center}
+  .dm-mi svg{width:46px;height:46px;fill:#f9d235}
+  .dm-mob .btn{height:44px;padding:0 24px;font-size:16px;margin-top:6px}
+  .dm-mob p{margin:0;font:300 17px/1.45 "Archivo",sans-serif;color:rgba(255,255,255,.92)}
+}
+
+/* 16:10 ekranlar ve kisa pencereler: ana sayfa hero'su gibi yazi solda, pencere sagda (ayni kosul demo.js fit() icinde) */
+.dm-br{display:none}
+@media (min-width:1001px) and (max-height:900px),(min-width:1001px) and (min-aspect-ratio:145/100) and (max-aspect-ratio:190/100){
+  .dm{--dh:clamp(34px,min(5.5vw - 28px,max(70px,6.16vh)),110px);box-sizing:border-box;min-height:100vh;margin-bottom:-40px;padding:120px 20px 65px;display:flex}
+  .dm-in{flex:1;max-width:none;margin:0;padding:0 20px;display:grid;grid-template-columns:calc(var(--dh)*8.2) minmax(0,1fr);grid-template-rows:1fr auto auto auto 1fr;column-gap:max(36px,4vw);text-align:left}
+  .dm-br{display:inline}
+  .dm-h{grid-area:2/1;font-size:var(--dh);line-height:1.12;white-space:nowrap}
+  .dm-sub{grid-area:3/1;margin:14px 0 28px;max-width:none;font-size:max(15px,var(--dh)*.357)}
+  .dm-sub br{display:none}
+  .dm-camrow{grid-area:4/1;margin:0;align-items:flex-start}
+  .dm-holder{grid-area:1/2/-1/3;place-self:center;max-width:none;width:min(100%,(100vh - 195px)*1.37)}
+}
+</style><section class="dm" id="demo">
+  <div class="dm-in">
+    <h1 class="dm-h">Try <span translate="no">Pocket+</span> Pro. <br class="dm-br">Right here.</h1>
+    <p class="dm-sub">Explore Pro features with your own camera. <br>Start the demo, then click any highlighted control.</p>
+
+    <div class="dm-mob"><span class="dm-mi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 5h11A2.5 2.5 0 0 1 20 7.5v7a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 14.5v-7A2.5 2.5 0 0 1 6.5 5Zm0 1.4a1.1 1.1 0 0 0-1.1 1.1v7a1.1 1.1 0 0 0 1.1 1.1h11a1.1 1.1 0 0 0 1.1-1.1v-7a1.1 1.1 0 0 0-1.1-1.1h-11ZM9 18.2h6a.7.7 0 0 1 0 1.4H9a.7.7 0 0 1 0-1.4Z"/></svg></span><p>Please use a desktop computer to see the interactive demo.</p><a class="btn btn-glass btn-sm" href="/">Go to homepage</a></div>
+    <div class="dm-camrow"><button type="button" class="dm-camb" id="dmcb"><span>Start the interactive demo</span></button><a class="dm-nocam" href="#">Don't have a camera? Watch the video</a><span class="dm-note" id="dmhint" hidden>Demo ended. Your camera is off.</span></div>
+
+    <div class="dm-holder" id="dmholder"><div class="dm-scale" id="dmscale"><div class="nh-win" aria-hidden="true">
+    <div class="nh-tb">
+      <div class="nh-tl"><div class="nh-dots"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i></div>
+        <div class="nh-ttl"><span translate="no">Pocket+</span><span class="nh-pro">PRO</span></div></div>
+      <div class="nh-tr"><span><svg viewBox="0 0 24 24"><use href="#i-battery"/></svg>100%</span><span><svg viewBox="0 0 24 24"><use href="#i-drive"/></svg>59,84/128 GB is available</span><svg viewBox="0 0 24 24"><use href="#i-refresh"/></svg><svg viewBox="0 0 24 24"><use href="#i-folder"/></svg><svg viewBox="0 0 24 24"><use href="#i-gear"/></svg></div>
+    </div>
+    <div class="nh-vid">
+      <video class="nh-loop" id="nhloop" src="/assets/hero/loop-hero.mp4" poster="/assets/hero/app-view.webp" autoplay loop muted playsinline preload="auto" tabindex="-1" aria-hidden="true"></video>
+      <div class="nh-vw"><video class="nh-videl" id="nhvid" poster="/assets/hero/app-view.webp" muted playsinline preload="none" tabindex="-1" aria-hidden="true"></video><video class="nh-videl" id="nhvid2" muted playsinline preload="none" tabindex="-1" aria-hidden="true"></video></div>
+      <div class="nh-fbw"><div class="nh-fb" id="nhface"></div></div>
+      <div class="nh-mic"><div class="nh-chip" style="position:static"><svg viewBox="0 0 24 24"><use href="#i-mic"/></svg>DJI Mic<svg class="nh-cd" viewBox="0 0 12 12"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></div>
+        <div class="nh-meter"><b style="--w:54.7px;--r:10.5px"></b><b style="--w:44.3px;--r:12.6px"></b></div></div>
+      <div class="nh-hist">Histogram<svg class="nh-cd" viewBox="0 0 12 12"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></div>
+      <div class="nh-tc"><span class="nh-rnd" style="opacity:.5"><svg viewBox="0 0 24 24"><use href="#i-rect"/></svg></span><span class="nh-rnd"><svg viewBox="0 0 24 24"><use href="#i-port"/></svg></span></div>
+      <div class="nh-scn">Scenes</div>
+      <div class="nh-nums"><span class="nh-dim">1</span><span>2</span><span class="nh-dim">3</span><span class="nh-pl"><svg viewBox="0 0 24 24"><use href="#i-plus"/></svg></span></div>
+      <div class="nh-bl"><div class="nh-chip"><svg viewBox="0 0 24 24"><use href="#i-sliders"/></svg>Adjust</div><div class="nh-chip"><svg viewBox="0 0 24 24"><use href="#i-pano"/></svg>Wide Angle</div></div>
+    </div>
+    <div class="nh-bar">
+      <div class="nh-zoom"><i><svg viewBox="0 0 24 24"><use href="#i-minus"/></svg></i>1.0x<i><svg viewBox="0 0 24 24"><use href="#i-plus"/></svg></i></div>
+      <div class="nh-joy"><svg style="left:51.7px;top:8px" viewBox="0 0 24 24"><use href="#i-up"/></svg><svg style="left:51.7px;top:95px" viewBox="0 0 24 24"><use href="#i-down"/></svg><svg style="right:8px;top:51.7px" viewBox="0 0 24 24"><use href="#i-right"/></svg><svg style="left:8px;top:51.7px" viewBox="0 0 24 24"><use href="#i-left"/></svg><i class="nh-k" style="position:absolute"></i></div>
+      <div class="nh-rt"><span class="nh-rnd" style="margin-top:-10px"><svg viewBox="0 0 24 24"><use href="#i-expand"/></svg></span><span class="nh-rnd"><svg viewBox="0 0 24 24"><use href="#i-meter"/></svg></span><span class="nh-rnd" style="margin-top:-10px"><svg viewBox="0 0 24 24"><use href="#i-rot"/></svg></span></div>
+      <div class="nh-rec"><span class="nh-rnd"><svg viewBox="0 0 24 24"><use href="#i-camera"/></svg></span><div class="nh-timer"><img src="/assets/ui/record.svg" width="33" height="33" alt="">00:00</div><span class="nh-rnd"><svg viewBox="0 0 24 24"><use href="#i-face"/></svg></span></div>
+      <div class="nh-mid"><div class="nh-pill"><svg viewBox="0 0 24 24"><use href="#i-web"/></svg><span translate="no">Osmo Pocket 3</span><svg class="nh-cd" viewBox="0 0 12 12"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></div><div class="nh-pill"><svg viewBox="0 0 24 24"><use href="#i-4k"/></svg>4K 30 FPS<svg class="nh-cd" viewBox="0 0 12 12"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></div></div>
+      <div class="nh-bl2"><div class="nh-pill"><svg viewBox="0 0 24 24"><use href="#i-grid"/></svg>Guide<svg class="nh-cd" viewBox="0 0 12 12"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></div><div class="nh-pill"><svg viewBox="0 0 24 24"><use href="#i-lut"/></svg>LUT<svg class="nh-cd" viewBox="0 0 12 12"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></div></div>
+    </div>
+    <div class="nh-wp" id="nhwp" aria-hidden="true"><img src="/assets/hero/panel-wide.webp" width="214" height="62" alt=""><i class="nh-wsw" id="nhwsw"><b></b></i><span class="nh-wtr"></span><span class="nh-wfi" id="nhwfi"></span><span class="nh-wkn" id="nhwkn"></span></div>
+  </div></div>
+</div></div></div>
+  </div>
+</section>
+<script>(function(){
+var $=function(i){return document.getElementById(i)},holder=$('dmholder'),sc=$('dmscale'),win=document.querySelector('.dm-scale .nh-win');
+if(!win)return;
+win.removeAttribute('aria-hidden');
+['selectstart','dragstart','mousedown'].forEach(function(t){win.addEventListener(t,function(e){if(t==='mousedown'&&e.detail<2)return;if(e.target.closest&&e.target.closest('input,textarea'))return;e.preventDefault()})});
+var W=915;
+function fit(){var s=Math.min(matchMedia('(min-width:1001px) and (max-height:900px),(min-width:1001px) and (min-aspect-ratio:145/100) and (max-aspect-ratio:190/100)').matches?1.7:1.1,holder.clientWidth/W);sc.style.transform='scale('+s+')';holder.style.height=(sc.offsetHeight*s)+'px'}
+fit();addEventListener('resize',fit);addEventListener('load',fit);
+
+var FACE=[[0.022,0.3214,0.3138,0.1513,0.2691],[0.067,0.328,0.3215,0.1525,0.2711],[0.111,0.3429,0.3373,0.1499,0.2666],[0.155,0.3547,0.346,0.1491,0.2651],[0.2,0.3645,0.3493,0.1493,0.2654],[0.245,0.3751,0.3508,0.1484,0.2638],[0.289,0.3839,0.3612,0.1482,0.2635],[0.333,0.39,0.3663,0.1484,0.2638],[0.378,0.396,0.3692,0.1486,0.2642],[0.422,0.4014,0.3702,0.1481,0.2632],[0.467,0.4088,0.3727,0.1461,0.2597],[0.511,0.413,0.3723,0.1455,0.2586],[0.555,0.4162,0.3725,0.147,0.2612],[0.6,0.4252,0.3738,0.1462,0.2598],[0.645,0.4292,0.3746,0.1467,0.2608],[0.689,0.4295,0.3751,0.1458,0.2593],[0.733,0.4279,0.3732,0.1485,0.2639],[0.778,0.4273,0.3759,0.1463,0.26],[0.822,0.4242,0.372,0.1466,0.2606],[0.867,0.4216,0.3722,0.1485,0.264],[0.911,0.4203,0.3722,0.1488,0.2645],[0.955,0.4219,0.3741,0.1467,0.2608],[1.0,0.4242,0.3734,0.1475,0.2622],[1.045,0.4232,0.3721,0.1498,0.2663],[1.089,0.4245,0.3727,0.1492,0.2652],[1.133,0.4261,0.372,0.1479,0.263],[1.178,0.4271,0.3722,0.1491,0.265],[1.222,0.4288,0.3712,0.149,0.2649],[1.267,0.4308,0.371,0.1497,0.2662],[1.311,0.4366,0.3678,0.1515,0.2693],[1.355,0.4439,0.365,0.152,0.2702],[1.4,0.4552,0.3631,0.152,0.2702],[1.445,0.4704,0.3611,0.1529,0.2718],[1.489,0.4855,0.3603,0.1562,0.2777],[1.533,0.5035,0.3614,0.1563,0.2778],[1.578,0.5162,0.3632,0.1585,0.2818],[1.622,0.5268,0.3677,0.1593,0.2832],[1.667,0.5379,0.3737,0.1604,0.2851],[1.711,0.5412,0.3797,0.161,0.2861],[1.755,0.5422,0.3811,0.1589,0.2826],[1.8,0.5374,0.3789,0.1615,0.2872],[1.845,0.5321,0.3787,0.1601,0.2846],[1.889,0.5296,0.3824,0.1552,0.276],[1.933,0.525,0.3852,0.1539,0.2736],[1.978,0.5206,0.3854,0.1534,0.2726],[2.022,0.5135,0.383,0.1521,0.2704],[2.067,0.5058,0.3737,0.1514,0.2691],[2.111,0.4926,0.3694,0.1544,0.2744],[2.155,0.4855,0.3685,0.1502,0.267],[2.2,0.4725,0.3677,0.1496,0.2659],[2.245,0.4564,0.3644,0.1513,0.2689],[2.289,0.4422,0.3594,0.1503,0.2671],[2.333,0.422,0.3475,0.1516,0.2695],[2.378,0.4021,0.3368,0.1533,0.2725],[2.422,0.3753,0.3213,0.1579,0.2807],[2.467,0.3421,0.3083,0.1634,0.2905],[2.511,0.3119,0.294,0.1688,0.3],[2.555,0.2772,0.2821,0.1762,0.3133],[2.6,0.249,0.2816,0.1805,0.3209],[2.645,0.2125,0.2771,0.1874,0.3331],[2.689,0.1853,0.2814,0.1964,0.3492],[2.733,0.1707,0.2969,0.194,0.3449],[2.778,0.1649,0.3162,0.1958,0.348],[2.822,0.1661,0.3359,0.195,0.3466],[2.867,0.1735,0.3573,0.1924,0.342],[2.911,0.1849,0.3788,0.1925,0.3423],[2.955,0.1999,0.4016,0.1883,0.3347],[3.0,0.2198,0.4174,0.188,0.3342],[3.045,0.2467,0.4242,0.1825,0.3245],[3.089,0.2693,0.4247,0.1824,0.3242],[3.133,0.2919,0.4289,0.1797,0.3195],[3.178,0.3105,0.4337,0.1768,0.3142],[3.222,0.3288,0.4291,0.1773,0.3153],[3.267,0.3458,0.4323,0.1748,0.3107],[3.311,0.3624,0.4211,0.1761,0.3132],[3.355,0.3803,0.4127,0.1754,0.3118],[3.4,0.3989,0.3956,0.1774,0.3154],[3.445,0.4166,0.3867,0.1769,0.3146],[3.489,0.432,0.3768,0.1783,0.3169],[3.533,0.45,0.3651,0.1785,0.3174],[3.578,0.4652,0.3476,0.1827,0.3248],[3.622,0.4878,0.3301,0.1824,0.3242],[3.667,0.5139,0.3107,0.1847,0.3284],[3.711,0.5416,0.2946,0.1876,0.3334],[3.755,0.5664,0.282,0.1882,0.3345],[3.8,0.5863,0.2808,0.1854,0.3297],[3.845,0.5995,0.2884,0.1867,0.3319],[3.889,0.6036,0.3042,0.1874,0.3332],[3.933,0.6057,0.3203,0.1858,0.3304],[3.978,0.6019,0.3371,0.1838,0.3268],[4.022,0.5925,0.3503,0.1814,0.3225],[4.067,0.5841,0.3694,0.1786,0.3174],[4.111,0.5735,0.3847,0.1754,0.3119],[4.155,0.5554,0.3951,0.1735,0.3085],[4.2,0.5334,0.4047,0.1723,0.3064],[4.245,0.5153,0.4077,0.1722,0.3061],[4.289,0.5,0.4165,0.1703,0.3027],[4.333,0.4874,0.4238,0.1672,0.2973],[4.378,0.4803,0.4315,0.1654,0.2941],[4.422,0.4707,0.4362,0.1643,0.2922],[4.467,0.4617,0.43,0.165,0.2933],[4.511,0.4527,0.423,0.1645,0.2924],[4.555,0.4379,0.4096,0.1646,0.2926],[4.6,0.425,0.3994,0.1653,0.2939],[4.645,0.406,0.3873,0.1666,0.2961],[4.689,0.3884,0.3782,0.1673,0.2974],[4.733,0.3682,0.3728,0.1682,0.299],[4.778,0.3458,0.3655,0.1696,0.3015],[4.822,0.3244,0.3569,0.172,0.3058],[4.867,0.3034,0.3536,0.1708,0.3036],[4.911,0.2914,0.3449,0.1685,0.2996],[4.955,0.2842,0.3397,0.168,0.2986],[5.0,0.2833,0.3382,0.1651,0.2935],[5.045,0.292,0.3358,0.158,0.2808],[5.089,0.3009,0.345,0.1529,0.2719],[5.133,0.3091,0.3475,0.1486,0.2642],[5.178,0.3234,0.3454,0.1438,0.2556],[5.222,0.3359,0.3401,0.1378,0.245],[5.267,0.3513,0.3351,0.1318,0.2344],[5.311,0.3625,0.3302,0.1312,0.2332],[5.355,0.3804,0.3455,0.1244,0.2212],[5.4,0.3925,0.3548,0.1273,0.2264],[5.445,0.4068,0.3606,0.1295,0.2303],[5.489,0.4185,0.3673,0.1256,0.2233],[5.533,0.4272,0.37,0.1287,0.2288],[5.578,0.4336,0.3749,0.1306,0.2322],[5.622,0.4415,0.3786,0.1352,0.2404],[5.667,0.4496,0.3823,0.1404,0.2496],[5.711,0.4522,0.3893,0.1436,0.2553],[5.755,0.4562,0.3981,0.1444,0.2568],[5.8,0.4603,0.4042,0.1455,0.2586],[5.845,0.4633,0.4099,0.1478,0.2628],[5.889,0.4659,0.4133,0.15,0.2666],[5.933,0.4685,0.4143,0.1507,0.2679],[5.978,0.4685,0.4175,0.152,0.2702],[6.022,0.4645,0.4209,0.1512,0.2689],[6.067,0.4602,0.4216,0.1517,0.2696],[6.111,0.4553,0.4168,0.1505,0.2675],[6.155,0.4519,0.4123,0.1488,0.2646],[6.2,0.4458,0.4069,0.1466,0.2606],[6.245,0.443,0.3958,0.1459,0.2594],[6.289,0.4356,0.3856,0.1453,0.2584],[6.333,0.4326,0.3843,0.1462,0.2599],[6.378,0.4284,0.3866,0.1446,0.2572],[6.422,0.4282,0.3863,0.1449,0.2576],[6.467,0.4255,0.3896,0.1434,0.2549],[6.511,0.4249,0.3907,0.1432,0.2545],[6.555,0.4234,0.3905,0.1437,0.2555],[6.6,0.4232,0.3912,0.1428,0.2539],[6.645,0.4216,0.3932,0.1428,0.2538],[6.689,0.4209,0.3909,0.1447,0.2573],[6.733,0.4225,0.3911,0.1432,0.2546],[6.778,0.4222,0.3887,0.1446,0.257],[6.822,0.422,0.3865,0.1439,0.2558],[6.867,0.4212,0.3868,0.1445,0.2568],[6.911,0.4194,0.3855,0.1461,0.2597],[6.955,0.42,0.3867,0.1439,0.2558],[7.0,0.4207,0.3848,0.1444,0.2568],[7.045,0.4197,0.3859,0.144,0.256],[7.089,0.4196,0.3852,0.1444,0.2567],[7.133,0.4201,0.3855,0.1441,0.2561],[7.178,0.4184,0.3864,0.1441,0.2562],[7.222,0.4205,0.3882,0.1421,0.2527],[7.267,0.4213,0.3858,0.1448,0.2574],[7.311,0.4208,0.388,0.144,0.2561],[7.355,0.419,0.3877,0.1448,0.2575],[7.4,0.4216,0.3885,0.1432,0.2545]];
+var Q=function(s,i){return win.querySelectorAll(s)[i||0]},
+ vid=Q('.nh-vid'),loop=$('nhloop'),tm=Q('.nh-timer'),tx=tm&&tm.lastChild,nums=[].slice.call(win.querySelectorAll('.nh-nums span')),
+ faceB=Q('.nh-rt .nh-rnd'),autoB=Q('.nh-rec .nh-rnd',1),zoomEl=Q('.nh-zoom'),hint=$('dmhint'),cbtn=$('dmcb'),
+ HINT0=hint.textContent,live=0;
+/* ikonlar yer degistirir: yuz ikonu Face tracking'de, cerceve ikonu Auto framing'de */
+(function(){var a=faceB.innerHTML;faceB.innerHTML=autoB.innerHTML;autoB.innerHTML=a})();
+
+/* kontroller: anahtar, ad, oge, eski klip adi (dolu olanlar canli modda vurgulanir; klipler artik oynatilmaz) */
+var CTL=[['face','Face tracking',faceB,'face-tracking'],['auto','Auto framing',autoB,'auto-frame'],['wide','Wide angle',Q('.nh-bl .nh-chip',1),'wide-angle'],['rec','4K recording',tm,'record'],
+  ['d1','Scenes',nums[0],'scenes'],['d2','Scenes',nums[1],'scenes'],['d3','Scenes',nums[2],'scenes'],['addscene','Add scene',nums[3],'scenes'],
+  ['mic','Microphone',Q('.nh-mic .nh-chip'),null],['hist','Histogram',Q('.nh-hist'),null],
+  ['land','Landscape',Q('.nh-tc .nh-rnd',0),'vertical'],['port','Portrait',Q('.nh-tc .nh-rnd',1),'vertical'],
+  ['adjust','Adjust',Q('.nh-bl .nh-chip',0),'adjust'],['zoomm','Zoom out',Q('.nh-zoom i',0),'gimbal'],['zoomp','Zoom in',Q('.nh-zoom i',1),'gimbal'],['joy','Gimbal control',Q('.nh-joy'),'gimbal'],
+  ['guide','Framing guides',Q('.nh-bl2 .nh-pill',0),'guides'],['lut','Color LUTs',Q('.nh-bl2 .nh-pill',1),'lut'],
+  ['photo','Photo',Q('.nh-rec .nh-rnd',0),'photo'],['cam','Camera',Q('.nh-mid .nh-pill',0),null],['res','Resolution',Q('.nh-mid .nh-pill',1),null],
+  ['last','Return to last position',Q('.nh-rt .nh-rnd',1),'orientation'],['rot','Switch orientation',Q('.nh-rt .nh-rnd',2),'orientation'],
+  ['refresh','Refresh',Q('.nh-tr>svg',0),null],['folder','Recordings folder',Q('.nh-tr>svg',1),null],['gear','Compact view',Q('.nh-tr>svg',2),null],
+  ['batt','Battery',Q('.nh-tr>span',0),null],['disk','Storage',Q('.nh-tr>span',1),null]],
+ FILE={},LBL={},LIVE={},EL={};
+CTL.forEach(function(c){FILE[c[0]]=c[3];LBL[c[0]]=c[1];EL[c[0]]=c[2]});
+
+function resumeLoop(){var p=loop.play();if(p&&p.catch)p.catch(function(){})}
+
+/* tiklama: yalnizca canli kamera modunda calisir; kamera yokken kisa not cikar */
+var NA={refresh:1,folder:1,gear:1,res:1,batt:1,disk:1},NOP={rot:1,last:1},
+ TIP={face:'Keeps your face in the frame. The gimbal follows you as you move.',auto:'Zooms and reframes by itself for a clean head-and-shoulders shot.',wide:'Opens the full wide view. Adjust the strength with the slider.',rec:'Start and stop recording in up to 4K 30 FPS.',
+  d1:'Scene 1. Jump to a saved camera view.',d2:'Scene 2. Jump to a saved camera view.',d3:'Scene 3. Jump to a saved camera view.',addscene:'Save the current camera view as a new scene.',
+  mic:'Choose the microphone. Auto mic switch picks the DJI Mic or the built-in mic for you.',hist:'Shows the exposure histogram over the preview.',land:'Landscape (16:9) shot.',port:'Vertical (9:16) shot for Reels and Shorts.',
+  adjust:'Exposure, contrast, saturation and white balance.',zoomm:'Zoom out.',zoomp:'Zoom in.',joy:'Moves the gimbal: pan and tilt. Hold and drag.',guide:'Framing guides: grid, horizon and 9:16. Only in the preview.',lut:'Color LUTs. Import your own .cube or .png.',
+  photo:'Take a photo.',cam:'Choose which camera Pocket+ uses.',res:'Resolution and frame rate: 4K, 1080p, 30 or 60 FPS. Available in the app.',last:'Returns the gimbal to its last position.',rot:'Switches between landscape and vertical orientation.',
+  refresh:'Reset camera. Reconnects the camera if the preview freezes. Available in the app.',folder:'Recordings folder. Opens the folder where your videos and photos are saved. Available in the app.',gear:'Compact view. Shrinks Pocket+ into a small floating window that stays on top. Available in the app.',
+  batt:'Camera battery level. Shown when your Pocket is connected.',disk:'Free space on the camera memory card. Shown when your Pocket is connected.'};
+var tip=document.createElement('div');tip.className='dm-tip';win.appendChild(tip);
+function showTip(e,k){var s=sc.getBoundingClientRect().width/W,er=e.getBoundingClientRect(),wr=win.getBoundingClientRect(),x=(er.left+er.width/2-wr.left)/s,y=(er.top-wr.top)/s,below=y<120;
+  var t=TIP[k]||'';tip.innerHTML='<b>'+LBL[k]+'</b>'+(t?'<span>'+t+'</span>':'');tip.style.transform=below?'translate(0,0)':'translate(0,-100%)';
+  var tw=tip.offsetWidth,l=x-tw/2;if(l+tw>W-8)l=(er.right-wr.left)/s+6-tw;if(l<8)l=8;
+  tip.style.left=l+'px';tip.style.top=(below?(er.bottom-wr.top)/s+10:y-10)+'px';tip.classList.add('on')}
+function hideTip(){tip.classList.remove('on')}
+CTL.forEach(function(c){var e=c[2],k=c[0];if(!e)return;if(FILE[k]&&!NA[k]&&!NOP[k])e.classList.add('dm-hot');if(NA[k])e.classList.add('dm-na');e.setAttribute('role','button');e.setAttribute('tabindex','0');e.setAttribute('aria-label',c[1]);
+  var go=function(ev){ev.preventDefault();hideTip();if(NA[k]||NOP[k])return;if(live&&LIVE[k])LIVE[k]();else if(!live)note('Start the demo with your camera to try this.')};
+  e.addEventListener('click',go);e.addEventListener('keydown',function(ev){if(ev.key==='Enter'||ev.key===' ')go(ev)});
+  e.addEventListener('pointerenter',function(){showTip(e,k)});e.addEventListener('pointerleave',hideTip);e.addEventListener('focus',function(){showTip(e,k)});e.addEventListener('blur',hideTip)});
+
+/* ---------------- canli kamera ---------------- */
+var fbo,DEF=1.3,S,stream=null,camw,cam,cam2,fbx,devs=[],curDev='',pnl=null,pnlK='',lg,pf,hc,fl,fd=null,fdP=null,FP=null,FS=0,tmr={},mr=null,rt0=0,ac=null,micS=null,
+ SCN=[{z:1,x:.5,y:.5},{z:1,x:.32,y:.5},{z:1,x:.68,y:.5}],
+ LUTS=[['LUT','none'],['Cinematic','contrast(1.18) saturate(.82) sepia(.18) hue-rotate(-12deg)'],['Warm','sepia(.38) saturate(1.3) brightness(1.06)'],['Mono','grayscale(1) contrast(1.2)'],['Cool','hue-rotate(14deg) saturate(1.2) brightness(.96)'],['Vivid','saturate(1.6) contrast(1.1)']],
+ GDS=['Guide','Grid','Horizon','9:16'];
+function lab(el,t){var n=el.firstChild;[].forEach.call(el.childNodes,function(x){if(x.nodeType===3&&x.nodeValue.trim())n=x});if(n&&n.nodeType===3)n.nodeValue=t}
+function zlab(t){[].forEach.call(zoomEl.childNodes,function(x){if(x.nodeType===3&&x.nodeValue.trim())x.nodeValue=t})}
+function cl(v,a,b){return Math.max(a,Math.min(b,v))}
+var LK=null,stab=0,nof=0,CUR=null,TGT=null,raf=0,DBG=/[?&]debug/.test(location.search),DC=null,DK=null,dbgEl=null,dbgBox=null,dbgDots=[];
+function view(){
+  if(!camw)return;
+  var sc0=SCN[S.scn]||{z:1,x:.5,y:.5},z=S.z*sc0.z,fx=sc0.x,fy=sc0.y;
+  if((S.face||S.auto)&&FP){
+    if(!LK||Math.hypot(FP.x-LK.x,FP.y-LK.y)>.035||Math.abs(FS-LK.s)/LK.s>.18){LK={x:FP.x,y:FP.y,s:FS};stab=0}
+    fx=LK.x;fy=S.auto?LK.y+.07:LK.y;
+    if(S.auto&&LK.s)z=S.z*sc0.z*cl(.2/LK.s,1,2)}
+  var w=vid.clientWidth,h=vid.clientHeight,tx=-z*(fx-.5)*w+S.px*(z-1)*w/2,ty=-z*(fy-.5)*h+S.py*(z-1)*h/2;
+  tx=cl(tx,-(z-1)*w/2,(z-1)*w/2);ty=cl(ty,-(z-1)*h/2,(z-1)*h/2);
+  TGT={tx:tx,ty:ty,z:z};if(!CUR){CUR={tx:tx,ty:ty,z:z};paintCam()}
+  zlab((z/DEF).toFixed(1)+'x')}
+function freezeView(){if(!TGT||!vid)return;var z=TGT.z,w=vid.clientWidth,h=vid.clientHeight;S.z=z;S.scn=-1;
+  S.px=z>1.001?cl(TGT.tx/((z-1)*w/2),-1,1):0;S.py=z>1.001?cl(TGT.ty/((z-1)*h/2),-1,1):0}
+function trackOff(){S.face=S.auto=0;faceB.classList.remove('nh-yl');autoB.classList.remove('nh-yl');clearInterval(tmr.fd);if(fbx)fbx.style.opacity=0;FP=null;FS=0;DC=null;LK=null;stab=0;nof=0}
+function paintCam(){camw.style.transform='translate('+CUR.tx.toFixed(1)+'px,'+CUR.ty.toFixed(1)+'px) scale('+CUR.z.toFixed(4)+')'}
+/* hareket: CSS gecisi yerine her karede yumusak yaklasma (takipte titreme ve gecikme olmaz) */
+function tick(){
+  raf=0;if(!live||!camw)return;
+  var now=performance.now(),dt=Math.min(now-(tick.t||now),500);tick.t=now;
+  if(TGT&&CUR){var f=1-Math.exp(-dt/110),d=Math.abs(TGT.tx-CUR.tx)+Math.abs(TGT.ty-CUR.ty)+Math.abs(TGT.z-CUR.z)*300;
+    if(d>.05){CUR.tx+=(TGT.tx-CUR.tx)*f;CUR.ty+=(TGT.ty-CUR.ty)*f;CUR.z+=(TGT.z-CUR.z)*f;paintCam()}else if(d>0){CUR.tx=TGT.tx;CUR.ty=TGT.ty;CUR.z=TGT.z;paintCam()}}
+  boxUpdate();raf=requestAnimationFrame(tick)}
+/* kare koordinati (0..1) -> ekranda gercekte cizilen video kutusu (donusum dahil) -> pencere ici px */
+function mapPt(x,y){
+  var vw=cam.videoWidth,vh=cam.videoHeight,rc=cam.getBoundingClientRect(),vr=vid.getBoundingClientRect(),sf=vid.clientWidth/vr.width,k=Math.max(rc.width/vw,rc.height/vh);
+  return {x:(rc.left+rc.width/2+(x-.5)*vw*k-vr.left)*sf,y:(rc.top+rc.height/2+(y-.5)*vh*k-vr.top)*sf,k:k*sf}}
+function boxUpdate(){
+  if(!fbx)return;
+  if(!DC||!(S.face||S.auto)){fbx.style.opacity=0;if(dbgEl)dbgBox.style.display='none';return}
+  var p=mapPt(DC.x,DC.y),sz=DC.s*cam.videoHeight*p.k;
+  var bw=sz*1.3,bh=sz*1.3;
+  fbx.style.left=(p.x-bw/2)+'px';fbx.style.top=(p.y-bh/2)+'px';fbx.style.width=bw+'px';fbx.style.height=bh+'px';fbx.style.opacity=1;
+  fbx.style.setProperty('--bk',vid.clientWidth/712.8);
+  if(dbgEl){dbgBox.style.display='block';var rw=DC.s*cam.videoHeight*p.k;dbgBox.style.left=(p.x-rw/2)+'px';dbgBox.style.top=(p.y-rw/2)+'px';dbgBox.style.width=rw+'px';dbgBox.style.height=rw+'px';
+    (DK||[]).forEach(function(k,i){var q=mapPt(k.x,k.y),d=dbgDots[i];if(d){d.style.left=(q.x-3)+'px';d.style.top=(q.y-3)+'px'}})}}
+function dl(blob,name){var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},1500)}
+function el(t,c,p){var e=document.createElement(t);e.className=c;if(p)p.appendChild(e);return e}
+var toast=null,toastT=0;
+function note(t){var bar=Q('.nh-bar');if(!bar){hint.textContent=t;hint.hidden=false;return}
+  if(!toast){toast=el('div','dm-toast',bar)}
+  toast.textContent=t;toast.classList.add('on');clearTimeout(toastT);toastT=setTimeout(function(){toast.classList.remove('on')},4500)}
+var nc=document.querySelector('.dm-nocam'),vidClose=null;
+if(nc)nc.addEventListener('click',function(e){e.preventDefault();
+  if(holder.querySelector('.dm-vm'))return;
+  if(live)leaveLive();
+  var m=document.createElement('div');m.className='dm-vm';
+  m.innerHTML='<button type="button" class="dm-vx" aria-label="Close video">&times;</button><iframe src="https://www.youtube-nocookie.com/embed/H9D5u8wYTI8?autoplay=1&rel=0" title="Pocket+ video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';
+  function close(){m.remove();document.removeEventListener('keydown',esc);vidClose=null}
+  vidClose=close;
+  function esc(ev){if(ev.key==='Escape')close()}
+  m.querySelector('.dm-vx').addEventListener('click',close);
+  document.addEventListener('keydown',esc);holder.appendChild(m)});
+
+function enterLive(st){
+  stream=st;live=1;S={z:DEF,px:0,py:0,scn:-1,face:0,auto:0,lut:0,gs:{},li:1,lr:1,port:0,hist:0,rec:0,adj:{exposure:0,contrast:0,highlights:0,shadows:0,temperature:0,tint:0,saturation:0,vibrance:0},ag:'light',bp:0,sn:0};FP=null;
+  win.classList.remove('dm-off');loop.pause();win.classList.add('dm-live');setTimeout(function(){if(live)win.classList.add('dm-win-glow')},1300);
+  camw=el('div','dm-camw');cam=el('video','dm-cam',camw);cam.muted=true;cam.setAttribute('playsinline','');cam.srcObject=st;cam.play();
+  camw.classList.add('dm-wait');
+  (function(w){var d=0;function go(){if(d)return;d=1;w.classList.remove('dm-wait');w.classList.add('dm-fadein')}cam.addEventListener('playing',go,{once:true});setTimeout(go,2500)})(camw);
+  cam2=el('video','dm-cam',camw);cam2.muted=true;cam2.setAttribute('playsinline','');cam2.srcObject=st;cam2.play();cam2.style.opacity=0;
+  fbo=el('div','dm-fo');fbx=el('i','dm-fbx',fbo);fbx.style.transition='opacity .25s';
+  vid.insertBefore(camw,loop.nextSibling);vid.insertBefore(fbo,camw.nextSibling);CUR=TGT=null;DC=DK=null;
+  lg=document.createElementNS('http://www.w3.org/2000/svg','svg');lg.setAttribute('class','dm-lg');lg.setAttribute('viewBox','0 0 1200 675');lg.setAttribute('preserveAspectRatio','none');
+  lg.innerHTML='<g class="gg"><path d="M400 0V675M800 0V675M0 225H1200M0 450H1200"/></g><g class="gh"><path d="M0 337.5H1200"/><path class="hz2" d="M550 337.5H650"/></g><g class="g9g"><path class="g9" d="M410.16 0V675M789.84 0V675"/></g>';
+  vid.insertBefore(lg,camw.nextSibling);
+  pf=el('div','dm-pf');vid.insertBefore(pf,lg.nextSibling);
+  hc=document.createElement('canvas');hc.className='dm-hc';hc.width=150;hc.height=60;vid.insertBefore(hc,pf.nextSibling);
+  fl=el('div','dm-flash');vid.insertBefore(fl,hc.nextSibling);
+  if(DBG){dbgEl=el('pre','dm-dbg',vid);dbgBox=el('div','dm-dbgb',fbo);dbgDots=[];for(var i=0;i<6;i++)dbgDots.push(el('b','dm-dbgd',fbo))}
+  cbtn.classList.add('on');cbtn.lastChild.textContent='End demo';
+  note('Live. Nothing leaves your device.');
+  if(st.getAudioTracks().length)micInit(st,0);
+  view();raf=requestAnimationFrame(tick);
+  [faceB,autoB].forEach(function(e){e.classList.remove('nh-yl')});nums.slice(0,3).forEach(function(e,j){e.classList.toggle('nh-dim',j!==1)});
+  nums.slice(0,3).forEach(function(e){e.classList.add('nh-dim')});
+  ['mic','hist','cam','guide','lut','adjust'].forEach(function(k){EL[k].classList.add('dm-ptr')});
+  devList()}
+function leaveLive(){
+  if(!live)return;live=0;
+  cdStop();if(mr&&mr.state!=='inactive'){try{mr._discard=1;mr.stop()}catch(e){}}S.rec=0;recUI(0);if(tx)tx.nodeValue='00:00';
+  Object.keys(tmr).forEach(function(k){clearInterval(tmr[k])});tmr={};
+  if(stream)stream.getTracks().forEach(function(t){t.stop()});stream=null;
+  if(ac){try{ac.close()}catch(e){}ac=null}micS=null;
+  closePnl();['mic','hist','cam','guide','lut','adjust'].forEach(function(k){EL[k].classList.remove('dm-ptr','dm-gon')});lab(EL.cam,'Osmo Pocket 3');vid.classList.remove('dm-vid-g1','dm-vid-g2','dm-vid-g3','dm-vid-port','dm-vid-hist');
+  [camw,fbo,lg,pf,hc,fl,dbgEl].forEach(function(e){e&&e.parentNode&&e.parentNode.removeChild(e)});camw=null;fbx=null;fbo=null;dbgEl=null;CUR=TGT=null;DC=DK=null;cancelAnimationFrame(raf);raf=0;
+  win.classList.remove('dm-live','dm-win-glow');
+  lab(Q('.nh-bl2 .nh-pill',1),'LUT');lab(Q('.nh-bl2 .nh-pill',0),'Guide');zlab('1.0x');
+  [faceB,autoB].forEach(function(e){e.classList.remove('nh-yl')});nums.slice(0,3).forEach(function(e,j){e.classList.toggle('nh-dim',j!==1)});
+  var tc=win.querySelectorAll('.nh-tc .nh-rnd');tc[0].style.opacity=.5;tc[1].style.opacity='';
+  if(tx)tx.nodeValue='00:00';Q('.nh-hist').classList.remove('dm-st');
+  [].forEach.call(win.querySelectorAll('.nh-meter b'),function(b){b.style.removeProperty('--w')});
+  cbtn.classList.remove('on');cbtn.lastChild.textContent='Start the interactive demo';note(HINT0);resumeLoop()}
+
+cbtn.addEventListener('click',function(){
+  if(vidClose){vidClose();if(live)return}
+  if(live){leaveLive();return}
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){note('Your browser cannot open a camera here. You can watch the video instead.');return}
+  note('Waiting for camera permission…');
+  navigator.mediaDevices.getUserMedia({video:{width:{ideal:1280},height:{ideal:720}},audio:true}).then(enterLive,function(){
+    navigator.mediaDevices.getUserMedia({video:{width:{ideal:1280},height:{ideal:720}},audio:false}).then(function(st){enterLive(st);note('Live. No microphone access.')},function(){note('No camera access. You can watch the video instead.')})})});
+
+/* yuz bulma (MediaPipe, tarayicida calisir; goruntu hicbir yere gonderilmez) */
+function loadFD(){
+  if(fdP)return fdP;
+  var B='https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14';
+  fdP=import(B+'/vision_bundle.mjs').then(function(m){return m.FilesetResolver.forVisionTasks(B+'/wasm').then(function(f){
+    return m.FaceDetector.createFromOptions(f,{baseOptions:{modelAssetPath:'https://storage.googleapis.com/mediapipe-models/face_detector/blaze_face_short_range/float16/1/blaze_face_short_range.tflite'},runningMode:'VIDEO'})})}).then(function(d){fd=d;return d});
+  fdP.catch(function(){fdP=null});return fdP}
+var miss=0,hasF=0,detErr=0,dcv=null,dcx=null;
+function detect(){
+  if(!live||!fd||!(S.face||S.auto)||cam.readyState<2)return;
+  var vw=cam.videoWidth,vh=cam.videoHeight;if(!vw||!vh)return;
+  var DW=640,DH=Math.round(DW*vh/vw);if(!dcv){dcv=document.createElement('canvas');dcx=dcv.getContext('2d')}
+  if(dcv.width!==DW||dcv.height!==DH){dcv.width=DW;dcv.height=DH}
+  dcx.drawImage(cam,0,0,DW,DH);
+  var r;try{r=fd.detectForVideo(dcv,performance.now())}catch(e){if(!detErr){detErr=1;note('Face detection error: '+(e&&e.message||e))}return}
+  var d=r&&r.detections||[],best=null,bs=-1e9,SX=vw/DW,SY=vh/DH;
+  /* onceki yuze en yakin olan; ilk seferde en buyuk. Cok kucuk bulgular (ornegin desen) elenir */
+  d.forEach(function(x){var bb=x.boundingBox;if(bb.height<DH*.06)return;var cx=(bb.originX+bb.width/2)/DW,cy=(bb.originY+bb.height/2)/DH,sc=DC?-Math.hypot(cx-DC.x,cy-DC.y)*3+bb.height/DH*.5:bb.height/DH;if(sc>bs){bs=sc;best=x}});
+  if(DBG&&dbgEl){var t=cam.srcObject&&cam.srcObject.getVideoTracks()[0],st=t&&t.getSettings?t.getSettings():{},bb0=best&&best.boundingBox;
+    dbgEl.textContent='video '+vw+'x'+vh+'\ntrack '+(st.width||'?')+'x'+(st.height||'?')+' '+(st.frameRate||'?')+'fps\nvid box '+vid.clientWidth+'x'+vid.clientHeight+'\ncamw '+(camw.style.transform||'')+'\nfaces '+d.length+(bb0?'\nbbox '+[bb0.originX,bb0.originY,bb0.width,bb0.height].map(Math.round).join(', '):'')+(best&&best.keypoints[0]?'\nkp0 '+best.keypoints[0].x.toFixed(3)+', '+best.keypoints[0].y.toFixed(3):'')+'\nmode '+(S.auto?'auto':'face')}
+  if(!best){if(++miss===14){hasF=0;DC=null;LK=null;note(S.auto?'Finding face…':'Looking for a face…')}if(S.auto&&!hasF&&++nof>60){trackOff();view();note('No one found to frame.')}return}
+  var b=best.boundingBox;miss=0;nof=0;if(!hasF){hasF=1;note(S.auto?'Face found. Framing…':'Face found. Tracking.')}
+  var nx=(b.originX+b.width/2)/DW,ny=(b.originY+b.height/2)/DH,ns=b.height/DH;
+  DC=DC?{x:DC.x+(nx-DC.x)*.5,y:DC.y+(ny-DC.y)*.5,s:DC.s+(ns-DC.s)*.3}:{x:nx,y:ny,s:ns};DK=best.keypoints||null;
+  /* gorunumun hedefi: kare koordinatini object-fit:cover ile kutu oranina cevir (donusumsuz) */
+  var cw=camw.offsetWidth,ch=camw.offsetHeight,k=Math.max(cw/vw,ch/vh),ox=(cw-vw*k)/2,oy=(ch-vh*k)/2;
+  FP={x:(ox+DC.x*vw*k)/cw,y:(oy+DC.y*vh*k)/ch};FS=DC.s*vh*k/ch;var l0=LK;view();
+  if(S.auto&&LK===l0&&TGT&&CUR&&Math.abs(TGT.tx-CUR.tx)+Math.abs(TGT.ty-CUR.ty)+Math.abs(TGT.z-CUR.z)*300<3){if(++stab>=14){freezeView();trackOff();view();note('Framed. Press auto framing to reframe.')}}else if(LK!==l0)stab=0}
+function track(mode){
+  var other=mode==='face'?'auto':'face';
+  if(S[mode]){freezeView();trackOff();note('Tracking off.');view();return}
+  freezeView();S[mode]=1;S[other]=0;LK=null;stab=0;nof=0;
+  faceB.classList.toggle('nh-yl',!!S.face);autoB.classList.toggle('nh-yl',!!S.auto);
+  FP=null;FS=0;
+  if(S.face||S.auto){
+    DC=null;hasF=0;miss=0;detErr=0;note(S.auto?'Finding face…':'Loading face detection…');
+    loadFD().then(function(){if(!live)return;note(S.auto?'Finding face…':'Looking for a face…');clearInterval(tmr.fd);tmr.fd=setInterval(detect,70)},
+      function(){trackOff();note('Face detection could not load. Check your connection and try again.')})}
+  else{clearInterval(tmr.fd);fbx.style.opacity=0;FP=null;FS=0;DC=null;note('Live. Everything you click now works on your camera.')}
+  view()}
+
+LIVE.face=function(){track('face')};LIVE.auto=function(){track('auto')};
+LIVE.wide=function(){trackOff();S.z=DEF;S.scn=-1;S.px=S.py=0;nums.slice(0,3).forEach(function(e){e.classList.add('nh-dim')});view()};
+LIVE.zoomm=function(){S.z=DEF*cl(Math.round((S.z/DEF-.5)*10)/10,1,3);view()};
+LIVE.zoomp=function(){S.z=DEF*cl(Math.round((S.z/DEF+.5)*10)/10,1,3);view()};
+[0,1,2].forEach(function(i){LIVE['d'+(i+1)]=function(){S.scn=i;S.px=S.py=0;nums.slice(0,3).forEach(function(e,j){e.classList.toggle('nh-dim',j!==i)});view()}});
+LIVE.land=function(){S.port=0;vid.classList.remove('dm-vid-port');var t=win.querySelectorAll('.nh-tc .nh-rnd');t[0].style.opacity=.5;t[1].style.opacity=''};
+LIVE.port=function(){S.port=1;vid.classList.add('dm-vid-port');var t=win.querySelectorAll('.nh-tc .nh-rnd');t[0].style.opacity='';t[1].style.opacity=.5};
+/* paneller (gercek uygulamadaki Guides, Select LUT ve kamera listesi) */
+var LP=[['Cinematic','contrast(1.18) saturate(.82) sepia(.18) hue-rotate(-12deg)'],['Cool','hue-rotate(14deg) saturate(1.2) brightness(.96)'],['Faded','contrast(.85) saturate(.7) brightness(1.1)'],['Vivid','saturate(1.6) contrast(1.1)'],['Warm','sepia(.38) saturate(1.3) brightness(1.06)'],['Mono','grayscale(1) contrast(1.2)']],
+ GP=[['Grid','g1'],['Horizon','g2'],['9:16','g3']];
+function closePnl(){if(pnl){pnl.remove();pnl=null}pnlK='';[EL.guide,EL.lut,EL.cam,EL.adjust].forEach(function(e){e.classList.remove('dm-st')})}
+function snap(cv){var x=cv.getContext('2d'),vw=cam.videoWidth||1280,vh=cam.videoHeight||720,r=cv.width/cv.height,sw=vh*r,sx=(vw-sw)/2;try{x.drawImage(cam,sx,0,sw,vh,0,0,cv.width,cv.height)}catch(e){}}
+function openPnl(k,anchor){
+  if(pnlK===k){closePnl();return}closePnl();pnlK=k;anchor.classList.add('dm-st');
+  var p=document.createElement('div');p.className='dm-panel dm-p-'+k;var h='';
+  if(k==='lut'){h='<div class="dm-ph"><b>Select LUT</b><span class="dm-imp">Import</span></div><p>Supports .cube and .png.</p><div class="dm-g3">'+LP.map(function(l,i){return '<button type="button" class="dm-t" data-i="'+i+'"><canvas width="75" height="75"></canvas><span>'+l[0]+'</span></button>'}).join('')+'</div>'+
+    '<label class="dm-int"><span>Intensity</span><input type="range" min="0" max="100" value="'+Math.round(S.li*100)+'"></label><div class="dm-tog"><span>Apply LUT to recordings</span><i class="dm-sw'+(S.lr?' on':'')+'"></i></div>'}
+  else if(k==='adjust'){h='<div class="dm-ah"><div class="dm-seg"><button type="button" data-g="light">Light</button><button type="button" data-g="color">Color</button></div><button type="button" class="dm-auto"><svg viewBox="0 0 24 24"><path d="M5 19L15 9M14 4l1 2 2 1-2 1-1 2-1-2-2-1 2-1zM19 12l.7 1.3L21 14l-1.3.7L19 16l-.7-1.3L17 14l1.3-.7z"/></svg>Auto</button></div><div class="dm-rows"></div><div class="dm-af"><span class="dm-cmp">Hold to compare</span><span class="dm-rst">Reset</span></div>'}
+  else if(k==='guide'){h='<div class="dm-ph"><b>Guides</b></div><p>Shown only in the preview.</p><div class="dm-g3">'+GP.map(function(g,i){return '<button type="button" class="dm-t dm-tg" data-g="'+g[1]+'"><div class="dm-gt"><canvas width="75" height="56"></canvas><svg viewBox="0 0 75 56"><path d="'+['M25 0V56M50 0V56M0 19V19M0 19H75M0 37H75','M0 28H75','M23 0V56M52 0V56'][i]+'"/></svg></div><span>'+g[0]+'</span></button>'}).join('')+'</div>'}
+  else{h='<div class="dm-ph"><b>Camera</b></div><div class="dm-cl">'+(devs.length?devs.map(function(d,i){return '<button type="button" data-d="'+i+'"'+(d.deviceId===curDev?' class="on"':'')+'>'+(d.label||'Camera '+(i+1)).replace(/\s*\([0-9a-f]{4}:[0-9a-f]{4}\)/,'')+'</button>'}).join(''):'<p>No other cameras found.</p>')+'</div><p class="dm-ph2">A phone shows up here too when it works as a webcam.</p>'}
+  p.innerHTML=h;win.appendChild(p);pnl=p;
+  var s=sc.getBoundingClientRect().width/W,er=anchor.getBoundingClientRect(),wr=win.getBoundingClientRect();
+  p.style.left=Math.max(12,Math.min(W-p.offsetWidth-12,(er.left-wr.left)/s))+'px';p.style.bottom=((wr.bottom-er.top)/s+12)+'px';
+  [].forEach.call(p.querySelectorAll('canvas'),function(c){snap(c)});
+  if(k==='lut'){
+    var ts=p.querySelectorAll('.dm-t');ts.forEach(function(t,i){t.firstChild.style.filter=LP[i][1];t.classList.toggle('on',S.lut===i+1);
+      t.addEventListener('click',function(){S.lut=S.lut===i+1?0:i+1;lutApply();ts.forEach(function(x,j){x.classList.toggle('on',S.lut===j+1)})})});
+    p.querySelector('input').addEventListener('input',function(e){S.li=e.target.value/100;lutApply()});
+    p.querySelector('.dm-tog').addEventListener('click',function(){S.lr=S.lr?0:1;this.lastChild.classList.toggle('on',!!S.lr)})}
+  else if(k==='adjust'){adjBuild(p)}
+  else if(k==='guide'){
+    var gts=[].slice.call(p.querySelectorAll('.dm-t'));
+    gts.forEach(function(t){var g=t.getAttribute('data-g');t.classList.toggle('on',!!S.gs[g]);
+      t.addEventListener('click',function(){var was=S.gs[g];
+        gts.forEach(function(u){var h=u.getAttribute('data-g');S.gs[h]=0;u.classList.remove('on');vid.classList.remove('dm-vid-'+h)});
+        if(!was){S.gs[g]=1;t.classList.add('on');vid.classList.add('dm-vid-'+g)}
+        anchor.classList.toggle('dm-gon',!!(S.gs.g1||S.gs.g2||S.gs.g3))})})}
+  else p.querySelectorAll('.dm-cl button').forEach(function(b){b.addEventListener('click',function(){useDev(devs[+b.getAttribute('data-d')])})})}
+var AROWS={light:[['exposure','Exposure','M12 4v2M12 18v2M4 12h2M18 12h2M6.3 6.3l1.4 1.4M16.3 16.3l1.4 1.4M6.3 17.7l1.4-1.4M16.3 7.7l1.4-1.4M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z'],['contrast','Contrast','M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16zM12 4v16'],['highlights','Highlights','M4 17h16M7 13a5 5 0 0 1 10 0M12 5v2M5.5 8l1.3 1.3M18.5 8l-1.3 1.3'],['shadows','Shadows','M19 14.5A7.5 7.5 0 0 1 9.5 5 7.5 7.5 0 1 0 19 14.5z']],
+ color:[['temperature','Temperature','M10 5a2 2 0 0 1 4 0v8.2a4 4 0 1 1-4 0z'],['tint','Tint','M12 4c3 4 5 6.5 5 9.5a5 5 0 0 1-10 0C7 10.5 9 8 12 4z'],['saturation','Saturation','M12 4a8 8 0 0 0 0 16 2 2 0 0 0 1.5-3.3 1.8 1.8 0 0 1 1.400-3H17a3 3 0 0 0 3-3C20 6.5 16.5 4 12 4z'],['vibrance','Vibrance','M12 4l1.5 4.500L18 10l-4.500 1.5L12 16l-1.5-4.500L6 10l4.500-1.5z']]};
+function adjOn(){if(S.bp)return 0;var a=S.adj;for(var k in a)if(a[k])return 1;return 0}
+function adjF(){var a=S.adj;return 'url(#dmadj) brightness('+Math.pow(2,a.exposure*1.5/2.2).toFixed(3)+') contrast('+(1+a.contrast*.5).toFixed(3)+') saturate('+((1+a.saturation)*(1+a.vibrance*.45)).toFixed(3)+')'}
+function adjSvg(){
+  if(document.getElementById('dmadjsvg'))return;
+  var d=document.createElement('div');d.id='dmadjsvg';d.style.cssText='position:absolute;width:0;height:0;overflow:hidden';
+  d.innerHTML='<svg width="0" height="0"><filter id="dmadj" color-interpolation-filters="sRGB" x="0" y="0" width="100%" height="100%"><feColorMatrix id="dmadjm" type="matrix" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 1 0"/><feComponentTransfer><feFuncR id="dmadjr" type="table" tableValues="0 1"/><feFuncG id="dmadjg" type="table" tableValues="0 1"/><feFuncB id="dmadjb" type="table" tableValues="0 1"/></feComponentTransfer></filter></svg>';
+  document.body.appendChild(d)}
+function adjApply(){
+  adjSvg();var a=S.adj,m=document.getElementById('dmadjm'),t=[];
+  m.setAttribute('values',(1+a.temperature*.2)+' 0 0 0 0 0 '+(1-a.tint*.12)+' 0 0 0 0 0 '+(1-a.temperature*.2)+' 0 0 0 0 0 1 0');
+  for(var i=0;i<=8;i++){var x=i/8,bl=4*x*(1-x)*(1-x),bh=4*x*x*(1-x);t.push(cl(x+.28*(a.shadows*bl+a.highlights*bh),0,1).toFixed(4))}
+  ['r','g','b'].forEach(function(c){document.getElementById('dmadj'+c).setAttribute('tableValues',t.join(' '))});
+  camw.style.filter=adjOn()?adjF():'';
+  var any=0;for(var k in a)if(a[k])any=1;EL.adjust.classList.toggle('dm-gon',!!any)}
+function adjBuild(p){
+  var rows=p.querySelector('.dm-rows'),segs=p.querySelectorAll('.dm-seg button');
+  function draw(){
+    segs.forEach(function(b){var g=b.getAttribute('data-g');b.classList.toggle('on',g===S.ag);var dot=g==='light'?['exposure','contrast','highlights','shadows']:['temperature','tint','saturation','vibrance'];b.classList.toggle('mod',dot.some(function(k){return S.adj[k]!==0}))});
+    rows.innerHTML=AROWS[S.ag].map(function(r){var v=Math.round(S.adj[r[0]]*100);return '<div class="dm-ar" data-k="'+r[0]+'"><svg viewBox="0 0 24 24"><path d="'+r[2]+'"/></svg><span class="dm-al">'+r[1]+'</span><input type="range" min="-100" max="100" value="'+v+'"><b class="'+(v?'':'z')+'">'+(v>0?'+':'')+v+'</b></div>'}).join('');
+    [].forEach.call(rows.querySelectorAll('.dm-ar'),function(row){var k=row.getAttribute('data-k'),inp=row.querySelector('input'),out=row.querySelector('b');
+      inp.addEventListener('input',function(){var v=+inp.value;S.adj[k]=v/100;out.textContent=(v>0?'+':'')+v;out.className=v?'':'z';adjApply();segsMod()});
+      row.querySelector('.dm-al').addEventListener('dblclick',function(){S.adj[k]=0;inp.value=0;out.textContent='0';out.className='z';adjApply();segsMod()})})}
+  function segsMod(){segs.forEach(function(b){var g=b.getAttribute('data-g'),ks=g==='light'?['exposure','contrast','highlights','shadows']:['temperature','tint','saturation','vibrance'];b.classList.toggle('mod',ks.some(function(k){return S.adj[k]!==0}))})}
+  segs.forEach(function(b){b.addEventListener('click',function(){S.ag=b.getAttribute('data-g');draw()})});
+  p.querySelector('.dm-rst').addEventListener('click',function(){AROWS[S.ag].forEach(function(r){S.adj[r[0]]=0});adjApply();draw()});
+  var cmp=p.querySelector('.dm-cmp'),off=function(){if(S.bp){S.bp=0;cmp.classList.remove('on');adjApply()}};
+  cmp.addEventListener('pointerdown',function(e){S.bp=1;cmp.classList.add('on');cmp.setPointerCapture(e.pointerId);adjApply()});cmp.addEventListener('pointerup',off);cmp.addEventListener('pointercancel',off);
+  p.querySelector('.dm-auto').addEventListener('click',function(){
+    var c=document.createElement('canvas');c.width=64;c.height=36;var x=c.getContext('2d',{willReadFrequently:true});x.drawImage(cam,0,0,64,36);var d=x.getImageData(0,0,64,36).data,n=d.length/4,sm=0,sq=0;
+    for(var i=0;i<d.length;i+=4){var y=(d[i]*.299+d[i+1]*.587+d[i+2]*.114)/255;sm+=y;sq+=y*y}var mean=sm/n,sd=Math.sqrt(Math.max(0,sq/n-mean*mean));
+    S.adj.exposure=cl(Math.log(.46/Math.max(mean,.04))/Math.LN2/.68,-1,1);S.adj.contrast=sd<.2?cl((.2-sd)*2.5,0,.5):0;S.adj.saturation=.1;S.adj.vibrance=.15;
+    S.adj.exposure=Math.round(S.adj.exposure*100)/100;S.adj.contrast=Math.round(S.adj.contrast*100)/100;adjApply();draw()});
+  draw()}
+function lutApply(){var f=S.lut?LP[S.lut-1][1]:'none';cam2.style.filter=f;cam2.style.opacity=S.lut?S.li:0;lab(EL.lut,S.lut?LP[S.lut-1][0]:'LUT');EL.lut.classList.toggle('dm-gon',!!S.lut)}
+document.addEventListener('pointerdown',function(e){if(pnl&&!pnl.contains(e.target)&&!EL.guide.contains(e.target)&&!EL.lut.contains(e.target)&&!EL.cam.contains(e.target)&&!EL.adjust.contains(e.target))closePnl()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closePnl()});
+function devList(){if(!navigator.mediaDevices.enumerateDevices)return;navigator.mediaDevices.enumerateDevices().then(function(l){devs=l.filter(function(d){return d.kind==='videoinput'});
+  var t=stream&&stream.getVideoTracks()[0],id=t&&t.getSettings&&t.getSettings().deviceId;curDev=id||'';var d=devs.filter(function(x){return x.deviceId===id})[0],nm=(d&&d.label)||(t&&t.label);if(nm)lab(EL.cam,nm.replace(/\s*\([0-9a-f]{4}:[0-9a-f]{4}\)/,'').slice(0,22))})}
+function useDev(d){
+  closePnl();if(!d)return;if(mr&&mr.state!=='inactive'){try{mr.stop()}catch(e){}}
+  navigator.mediaDevices.getUserMedia({video:{deviceId:{exact:d.deviceId},width:{ideal:1280},height:{ideal:720}},audio:false}).then(function(st){
+    if(!live){st.getTracks().forEach(function(t){t.stop()});return}
+    var au=micS&&micS.getAudioTracks()[0];stream.getVideoTracks().forEach(function(t){t.stop()});
+    if(au)st.addTrack(au);stream=st;cam.srcObject=st;cam2.srcObject=st;FP=null;S.ptz=undefined;view();devList()},function(){note('Could not open that camera.')})}
+LIVE.adjust=function(){openPnl('adjust',EL.adjust)};
+LIVE.last=function(){S.z=DEF;S.px=S.py=0;S.scn=-1;nums.slice(0,3).forEach(function(e){e.classList.add('nh-dim')});view();note('Back to the last position.')};
+LIVE.rot=function(){if(S.port)LIVE.land();else LIVE.port()};
+LIVE.addscene=function(){var sc0=SCN[S.scn]||{z:1,x:.5,y:.5},Z=S.z*sc0.z,i=S.sn%3;S.sn++;SCN[i]={z:1,x:cl(sc0.x-S.px*(Z-1)/(2*Z),0,1),y:cl(sc0.y-S.py*(Z-1)/(2*Z),0,1)};LIVE['d'+(i+1)]();note('Saved as Scene '+(i+1)+'.')};
+LIVE.cam=function(){openPnl('cam',EL.cam)};
+LIVE.guide=function(){openPnl('guide',EL.guide)};
+LIVE.lut=function(){openPnl('lut',EL.lut)};
+LIVE.hist=function(){S.hist=S.hist?0:1;vid.classList.toggle('dm-vid-hist',!!S.hist);Q('.nh-hist').classList.toggle('dm-st',!!S.hist);clearInterval(tmr.h);
+  if(S.hist){var sm=document.createElement('canvas');sm.width=64;sm.height=36;var sx=sm.getContext('2d',{willReadFrequently:true}),hx=hc.getContext('2d');
+    tmr.h=setInterval(function(){if(cam.readyState<2)return;sx.drawImage(cam,0,0,64,36);var d=sx.getImageData(0,0,64,36).data,b=new Array(32).fill(0),m=1;
+      for(var i=0;i<d.length;i+=4){var y=(d[i]*.299+d[i+1]*.587+d[i+2]*.114)>>3;b[y]++}b.forEach(function(v){if(v>m)m=v});
+      hx.clearRect(0,0,150,60);hx.fillStyle='rgba(255,255,255,.75)';b.forEach(function(v,i){var h=Math.sqrt(v/m)*48;hx.fillRect(10+i*4,54-h,3,h)})},160)}};
+var CANF=window.CanvasRenderingContext2D&&('filter' in CanvasRenderingContext2D.prototype);
+function paint(x,w,h){var af=adjOn()&&CANF?adjF():'';x.filter=af||'none';x.globalAlpha=1;x.drawImage(cam,0,0,w,h);
+  if(S.lut&&CANF){x.filter=LP[S.lut-1][1]+(af?' '+af:'');x.globalAlpha=S.li;x.drawImage(cam,0,0,w,h)}x.filter='none';x.globalAlpha=1}
+LIVE.photo=function(){var c=document.createElement('canvas');c.width=cam.videoWidth;c.height=cam.videoHeight;var x=c.getContext('2d');paint(x,c.width,c.height);
+  fl.classList.remove('on');void fl.offsetWidth;fl.classList.add('on');c.toBlob(function(b){if(b)dl(b,'pocketplus-demo-photo.png')},'image/png')};
+var cdT=0,cdEl=null,recAcc=0,recSeg=0,recPaused=0,rbP=null,rbR=null,rbT=null;
+function recFmt(){var ms=recAcc+(recPaused?0:Date.now()-recSeg),s=Math.floor(ms/1000);return ('0'+Math.floor(s/60)).slice(-2)+':'+('0'+s%60).slice(-2)}
+function recUI(on){tm.classList.toggle('dm-recing',!!on);if(!on){tm.classList.remove('dm-paused');if(rbP)rbP.innerHTML=ICP}}
+var ICP='<svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg>',ICPL='<svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z" fill="currentColor"/></svg>',ICR='<svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.4-5.7M20 4v5h-5"/></svg>',ICT='<svg viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>';
+function recBtns(){
+  if(rbP)return;
+  rbP=el('span','dm-rb');rbP.innerHTML=ICP;rbP.title='Pause';rbR=el('span','dm-rb');rbR.innerHTML=ICR;rbR.title='Start over';
+  rbT=el('span','dm-rb');rbT.innerHTML=ICT;rbT.title='Delete recording';
+  var im=tm.querySelector('img'),sp=el('span','dm-stopi');sp.innerHTML='<i></i>';tm.insertBefore(rbT,im);tm.insertBefore(rbR,im);tm.insertBefore(rbP,im);tm.insertBefore(sp,im);
+  [rbP,rbR,rbT].forEach(function(b){b.setAttribute('role','button');b.addEventListener('keydown',function(e){e.stopPropagation()})});
+  rbP.addEventListener('click',function(e){e.stopPropagation();if(!mr||mr.state==='inactive')return;
+    if(recPaused){mr.resume();recPaused=0;recSeg=Date.now();rbP.innerHTML=ICP;tm.classList.remove('dm-paused');note('Recording…')}
+    else{mr.pause();recAcc+=Date.now()-recSeg;recPaused=1;rbP.innerHTML=ICPL;tm.classList.add('dm-paused');note('Paused. Press play to continue.')}});
+  rbT.addEventListener('click',function(e){e.stopPropagation();if(!mr||mr.state==='inactive')return;mr._discard=1;mr.stop();S.rec=0;clearInterval(tmr.r);recUI(0);if(tx)tx.nodeValue='00:00';note('Recording deleted.')});
+  rbR.addEventListener('click',function(e){e.stopPropagation();if(!mr||mr.state==='inactive')return;mr._discard=1;mr.stop();note('Starting over.');setTimeout(startRec,150)})}
+function cdStop(){clearInterval(cdT);cdT=0;if(cdEl){cdEl.remove();cdEl=null}tm.classList.remove('dm-cd');if(tx&&!S.rec)tx.nodeValue='00:00'}
+function startRec(){
+  var types=['video/mp4','video/webm;codecs=vp9,opus','video/webm'],mt=types.filter(function(t){return window.MediaRecorder&&MediaRecorder.isTypeSupported(t)})[0];
+  if(!mt){note('Recording is not supported in this browser.');return}
+  var ch=[],src=stream,raf=0;
+  if(((S.lut&&S.lr)||adjOn())&&CANF){var rc=document.createElement('canvas');rc.width=cam.videoWidth;rc.height=cam.videoHeight;var rx=rc.getContext('2d');
+    (function dr(){paint(rx,rc.width,rc.height);raf=requestAnimationFrame(dr)})();src=rc.captureStream(30);stream.getAudioTracks().forEach(function(t){src.addTrack(t)})}
+  var m=new MediaRecorder(src,{mimeType:mt});mr=m;m.ondataavailable=function(e){if(e.data.size)ch.push(e.data)};
+  m.onstop=function(){cancelAnimationFrame(raf);if(mr!==m)return;
+    var drop=m._discard;if(!drop){S.rec=0;clearInterval(tmr.r);recUI(0);if(tx)tx.nodeValue='00:00'}
+    if(ch.length&&!drop)dl(new Blob(ch,{type:mt}),'pocketplus-demo-recording.'+(mt.indexOf('mp4')>0?'mp4':'webm'));if(!drop)note('Saved to your downloads. The recording never left your device.')};
+  recBtns();recAcc=0;recPaused=0;recSeg=Date.now();rbP.innerHTML=ICP;tm.classList.remove('dm-paused');recUI(1);
+  m.start();S.rec=1;clearInterval(tmr.r);tmr.r=setInterval(function(){if(tx)tx.nodeValue=recFmt()},250);if(tx)tx.nodeValue='00:00';note('Recording… click the red button again to stop and save.')}
+LIVE.rec=function(){
+  if(cdT){cdStop();note('Countdown cancelled.');return}
+  if(S.rec){if(mr&&mr.state!=='inactive'){if(recPaused){mr.resume();recPaused=0}mr.stop()}return}
+  var n=3;tm.classList.add('dm-cd');if(tx)tx.nodeValue='Cancel';cdEl=el('div','dm-cdn',vid);cdEl.textContent=n;note('Recording starts in 3… press the button again to cancel.');
+  cdT=setInterval(function(){n--;if(n<=0){cdStop();startRec()}else cdEl.textContent=n},1000)};
+function micInit(a,add){
+    micS=a;if(add)stream.addTrack(a.getAudioTracks()[0]);ac=new (window.AudioContext||window.webkitAudioContext)();var an=ac.createAnalyser();an.fftSize=256;ac.createMediaStreamSource(a).connect(an);
+    lab(Q('.nh-mic .nh-chip'),(a.getAudioTracks()[0].label||'Microphone').replace(/\s*\(.*\)/,'').slice(0,26));
+    var bs=win.querySelectorAll('.nh-meter b'),buf=new Uint8Array(an.fftSize);
+    tmr.m=setInterval(function(){an.getByteTimeDomainData(buf);var m=0;for(var i=0;i<buf.length;i++)m=Math.max(m,Math.abs(buf[i]-128));var l=Math.min(1,m/70);bs[0].style.setProperty('--w',(l*66)+'px');bs[1].style.setProperty('--w',(l*62)+'px')},60)
+}
+LIVE.mic=function(){
+  if(micS){return}
+  navigator.mediaDevices.getUserMedia({audio:true}).then(function(a){micInit(a,1)},function(){note('No microphone access. The level meter needs it.')})};
+
+/* joystick: basili tutunca gorunum kayar (dijital gimbal) */
+var joy=Q('.nh-joy'),knob=Q('.nh-joy .nh-k'),jd=0,jx=0,jy=0;
+/* gercek gimbal: kamera UVC pan/tilt destekliyorsa (Pocket gibi) tarayicidan gercekten doner; yoksa yalnizca zoom varken goruntu kayar */
+function ptzInit(){
+  if(S.ptz!==undefined)return Promise.resolve(S.ptz);
+  S.ptz=0;var t0=stream.getVideoTracks()[0],id=t0&&t0.getSettings&&t0.getSettings().deviceId,vc={width:{ideal:1280},height:{ideal:720},pan:true,tilt:true,zoom:true};
+  if(id)vc.deviceId={exact:id};
+  return navigator.mediaDevices.getUserMedia({video:vc,audio:false}).then(function(st){
+    if(!live){st.getTracks().forEach(function(t){t.stop()});return 0}
+    var t=st.getVideoTracks()[0],c=t.getCapabilities?t.getCapabilities():{};
+    if(c.pan&&c.tilt){var au=micS&&micS.getAudioTracks()[0];stream.getVideoTracks().forEach(function(x){x.stop()});if(au)st.addTrack(au);stream=st;cam.srcObject=st;cam2.srcObject=st;S.ptz=1}
+    else st.getTracks().forEach(function(x){x.stop()});
+    return S.ptz},function(){return 0})}
+function ptzMove(){
+  var t=stream.getVideoTracks()[0],c=t.getCapabilities(),st=t.getSettings(),pn=(st.pan||0)+jx*(c.pan.max-c.pan.min)*.012,tl=(st.tilt||0)-jy*(c.tilt.max-c.tilt.min)*.012;
+  if(ptzBusy)return;ptzBusy=1;
+  t.applyConstraints({advanced:[{pan:cl(pn,c.pan.min,c.pan.max),tilt:cl(tl,c.tilt.min,c.tilt.max)}]}).then(function(){ptzBusy=0},function(){ptzBusy=0})}
+var ptzBusy=0;
+joy.addEventListener('pointerdown',function(e){if(!live)return;jd=1;win.classList.add('dm-joy');joy.setPointerCapture(e.pointerId);jm(e);
+  ptzInit().then(function(ok){
+    if(!ok)note('This camera has no motor. The joystick pans the view. You can also drag the picture.');
+    if(!jd)return;
+    tmr.j=setInterval(function(){if(S.ptz){ptzMove()}else{S.px=cl(S.px-jx*.07,-1,1);S.py=cl(S.py-jy*.07,-1,1);view()}},30)})});
+function jm(e){var r=joy.getBoundingClientRect(),s=r.width/125.5,dx=(e.clientX-r.left-r.width/2)/s,dy=(e.clientY-r.top-r.height/2)/s,m=Math.hypot(dx,dy),R=38;if(m>R){dx*=R/m;dy*=R/m}jx=dx/R;jy=dy/R;knob.style.transform='translate('+dx+'px,'+dy+'px)'}
+joy.addEventListener('pointermove',function(e){if(jd)jm(e)});
+function jend(){if(!jd)return;jd=0;win.classList.remove('dm-joy');clearInterval(tmr.j);tmr.j=0;jx=jy=0;knob.style.transform=''}
+joy.addEventListener('pointerup',jend);joy.addEventListener('pointercancel',jend);
+LIVE.joy=function(){};
+/* goruntuyu surukleyerek pan */
+(function(){var dg=null;
+  vid.addEventListener('pointerdown',function(e){
+    if(!live||S.ptz||S.face||S.auto||e.button||e.target.closest('button,a,[role=button],[class*="nh-bar"],[class*="nh-joy"],[class*="dm-p"],.nh-nums,.nh-zoom,.nh-tc,.nh-rt,.nh-rec,.nh-tr,.nh-hist,.nh-top,.nh-mic'))return;
+    dg={x:e.clientX,y:e.clientY,px:S.px,py:S.py,id:e.pointerId,on:0}});
+  vid.addEventListener('pointermove',function(e){
+    if(!dg||e.pointerId!==dg.id||!TGT)return;
+    if(!dg.on){if(Math.hypot(e.clientX-dg.x,e.clientY-dg.y)<5)return;dg.on=1;try{vid.setPointerCapture(e.pointerId)}catch(_){}vid.style.cursor='grabbing'}
+    var z=TGT.z,sf=vid.clientWidth/vid.getBoundingClientRect().width,rw=(z-1)*vid.clientWidth/2,rh=(z-1)*vid.clientHeight/2;
+    if(rw>1)S.px=cl(dg.px+(e.clientX-dg.x)*sf/rw,-1,1);if(rh>1)S.py=cl(dg.py+(e.clientY-dg.y)*sf/rh,-1,1);view()});
+  function up(e){if(dg&&e.pointerId===dg.id){dg=null;vid.style.cursor=''}}
+  vid.addEventListener('pointerup',up);vid.addEventListener('pointercancel',up)})();
+
+/* acilis: pencere ilk gorununce fade in, tiklanabilir yerler kamera acilinca parlar */
+win.classList.add('dm-off');
+var started=0;
+function start(){if(started)return;started=1;win.classList.remove('dm-off');win.classList.add('dm-crt');resumeLoop()}
+if('IntersectionObserver'in window)new IntersectionObserver(function(e){
+  if(live)return;
+  if(e[0].isIntersecting){if(!started)start();else resumeLoop()}else loop.pause()},{threshold:.2}).observe(win);
+else start();
+})();
+</script></main>
+<!-- ================= Pricing (yeni, 4 kart + ortak ozellik panelleri) ================= -->
+<section class="sec sec-pp" id="pricing">
+  <div class="pz-wrap">
+    <div class="pz-head">
+      <h2>Start free. Unlock more with Pro.</h2>
+      <p>Essential tools, always free. Unlock the complete <span translate="no">Pocket+</span> experience with Pro. Every Pro plan includes the same powerful features, with the flexibility to choose how you pay.</p>
+      <a class="pz-cmp" href="/free-vs-pro/">Compare Free vs Pro</a>
+    </div>
+    <div class="pz-banner" id="pp-banner">
+      <div class="pz-bt">
+        <p class="pz-bh">Go Pro. Save up to $50.</p>
+        <p class="pz-bp">Unlock <span translate="no">Pocket+</span> Pro at exclusive introductory prices before January 1, 2027.</p>
+      </div>
+      <div class="pz-count" id="pp-count" role="timer" aria-label="Time left for introductory prices">
+        <div><b data-u="d">00</b><span>Days</span></div>
+        <div><b data-u="h">00</b><span>Hrs</span></div>
+        <div><b data-u="m">00</b><span>Mins</span></div>
+        <div><b data-u="s">00</b><span>Secs</span></div>
+      </div>
+    </div>
+    <div class="pp-grid">
+      <article class="pp-card pp-free"><div class="pz-top">
+        <div class="pz-name"><h3>Essential</h3></div>
+        <p class="pz-desc">Everything you need to get started, free forever.</p>
+        <div class="pz-price"><b>$0.00</b></div>
+        <p class="pz-promo" aria-hidden="true">&nbsp;</p>
+        <p class="pz-bill pz-bill-free">Free forever</p>
+        <details class="dl-dd"><summary class="btn pz-btn pz-btn-free"><span>Download Free</span><svg class="dl-chev" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="dl-menu"><a class="dl-opt os" href="https://github.com/FerdiCildiz/pocket-plus/releases/latest/download/PocketPlus.zip"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg><span>macOS</span></a><a class="dl-opt" href="https://apps.microsoft.com/detail/9pf95668ftwf" target="_blank" rel="noopener" data-umami-event="download-windows"><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M0 3.449 9.75 2.1v9.451H0m10.949-9.602L24 0v11.4H10.949M0 12.6h9.75v9.451L0 20.699M10.949 12.6H24V24l-12.9-1.801"/></svg><span>Windows</span></a></div></details>
+      </div></article>
+      <article class="pp-card pp-monthly"><div class="pz-top">
+        <div class="pz-name"><h3>Pro Monthly</h3></div>
+        <p class="pz-desc">Full Pro access with the flexibility to stop any time.</p>
+        <div class="pz-price"><b>$9.99</b><span class="pz-unit">/mo</span></div>
+        <p class="pz-promo">New plan</p>
+        <p class="pz-bill">billed monthly, cancel anytime</p>
+        <a class="btn pz-btn pp-out" href="https://buy.polar.sh/polar_cl_mcq1lmZFqgyfJyPfkMeBMGwJwu9tJHq89MBFt1IH6cd" target="_blank" rel="noopener" data-plan-buy="monthly">Get Pro Monthly</a>
+      </div></article>
+      <article class="pp-card pp-annual"><div class="pz-top">
+        <div class="pz-name"><h3>Pro Annual</h3></div>
+        <p class="pz-desc">Full Pro access at a lower price, billed once a year.</p>
+        <div class="pz-price"><b>$49.99</b><span class="pz-unit">/yr</span></div>
+        <p class="pz-promo">Save 58% · $59.99/yr from Jan 1</p>
+        <p class="pz-bill">billed yearly</p>
+        <a class="btn pz-btn pp-out" href="https://buy.polar.sh/polar_cl_7UIIpusC0pUrd4onyC9Xx62QJQMqfLnKbafLk2B0dMf" target="_blank" rel="noopener">Get Pro Annual</a>
+      </div></article>
+      <article class="pp-card pp-lifetime"><div class="pz-top">
+        <div class="pz-name"><h3>Pro Lifetime</h3><span class="pz-badge">Most popular</span></div>
+        <p class="pz-desc">Pay once and keep <span translate="no">Pocket+</span> Pro for the long run.</p>
+        <div class="pz-price"><b>$79.99</b></div>
+        <p class="pz-promo">$129.99 from Jan 1</p>
+        <p class="pz-bill">one-time payment</p>
+        <a class="btn btn-gold pz-btn" href="https://buy.polar.sh/polar_cl_LyXuhX1YGJwRFNRyzz33PPwTUGBbne2B1VNHk4Fpuer" target="_blank" rel="noopener">Get Pro Lifetime</a>
+      </div></article>
+      <section class="pp-panel pp-basic" aria-labelledby="pp-basic-h">
+        <h3 id="pp-basic-h">Essential includes</h3>
+        <ul>
+<li><span class="pz-t"><img src="/assets/img/pricing/9fe2f6f28530567c.svg" width="20" height="20" alt=""><span>Record up to 1080p</span></span></li>
+          <li><span class="pz-t"><img src="/assets/img/pricing/9fe2f6f28530567c.svg" width="20" height="20" alt=""><span>Real-time Live Preview</span></span></li>
+          <li><span class="pz-t"><img src="/assets/img/pricing/9fe2f6f28530567c.svg" width="20" height="20" alt=""><span>Photo Capture</span></span></li>
+          <li><span class="pz-t"><img src="/assets/img/pricing/9fe2f6f28530567c.svg" width="20" height="20" alt=""><span>Joystick Gimbal Control</span></span></li>
+          <li><span class="pz-t"><img src="/assets/img/pricing/9fe2f6f28530567c.svg" width="20" height="20" alt=""><span>Camera Zoom Control</span></span></li>
+          <li><span class="pz-t"><img src="/assets/img/pricing/9fe2f6f28530567c.svg" width="20" height="20" alt=""><span>Keyboard Shortcuts</span></span></li>
+          <li><span class="pz-t"><img src="/assets/img/pricing/9fe2f6f28530567c.svg" width="20" height="20" alt=""><span>Intelligent Face Tracking</span></span></li>
+          <li><span class="pz-t"><img src="/assets/img/pricing/9fe2f6f28530567c.svg" width="20" height="20" alt=""><span>Grid &amp; Horizon Guides</span></span></li>
+          <li><span class="pz-t"><img src="/assets/img/pricing/9fe2f6f28530567c.svg" width="20" height="20" alt=""><span>Automatic DJI Mic Detection</span></span></li>
+          <li><span class="pz-t"><img src="/assets/img/pricing/9fe2f6f28530567c.svg" width="20" height="20" alt=""><span>Live Battery &amp; Storage Status</span></span></li>
+        </ul>
+      </section>
+      <section class="pp-panel pp-pro" aria-labelledby="pp-pro-h">
+        <h3 id="pp-pro-h">Everything in Essential, plus</h3>
+        <ul>
+<li><span class="pz-t"><img src="/assets/img/pricing/5f313ca10bbede17.svg" width="20" height="20" alt=""><span>Up to 4K recording to computer</span></span><span class="pz-iw"><button type="button" class="pz-i" aria-label="More info" aria-describedby="tip-pp-0"><img src="/assets/img/pricing/ecc8b9e5b35f4b6d.svg" width="20" height="20" alt=""></button><span class="pz-tip" role="tooltip" id="tip-pp-0">Record directly to your Mac or Windows PC in up to 4K.</span></span></li>
+<li><span class="pz-t"><img src="/assets/img/pricing/5f313ca10bbede17.svg" width="20" height="20" alt=""><span>Simultaneous Camera &amp; Computer Recording</span></span><span class="pz-iw"><button type="button" class="pz-i" aria-label="More info" aria-describedby="tip-pp-1"><img src="/assets/img/pricing/ecc8b9e5b35f4b6d.svg" width="20" height="20" alt=""></button><span class="pz-tip" role="tooltip" id="tip-pp-1">Record to your camera and computer at the same time.</span></span></li>
+<li><span class="pz-t"><img src="/assets/img/pricing/5f313ca10bbede17.svg" width="20" height="20" alt=""><span>Custom Scenes w/ shortcuts</span></span><span class="pz-i pz-i-off" aria-hidden="true"></span></li>
+<li><span class="pz-t"><img src="/assets/img/pricing/5f313ca10bbede17.svg" width="20" height="20" alt=""><span>Intelligent Auto Framing</span></span><span class="pz-i pz-i-off" aria-hidden="true"></span></li>
+<li><span class="pz-t"><img src="/assets/img/pricing/5f313ca10bbede17.svg" width="20" height="20" alt=""><span>Precision Mouse-Drag Control</span></span><span class="pz-i pz-i-off" aria-hidden="true"></span></li>
+<li><span class="pz-t"><img src="/assets/img/pricing/5f313ca10bbede17.svg" width="20" height="20" alt=""><span>2.7K Vertical Recording</span></span><span class="pz-iw"><button type="button" class="pz-i" aria-label="More info" aria-describedby="tip-pp-5"><img src="/assets/img/pricing/ecc8b9e5b35f4b6d.svg" width="20" height="20" alt=""></button><span class="pz-tip" role="tooltip" id="tip-pp-5">Record vertical video without rotating your camera.</span></span></li>
+<li><span class="pz-t"><img src="/assets/img/pricing/5f313ca10bbede17.svg" width="20" height="20" alt=""><span>One License for Mac &amp; Windows</span></span><span class="pz-iw"><button type="button" class="pz-i" aria-label="More info" aria-describedby="tip-pp-6"><img src="/assets/img/pricing/ecc8b9e5b35f4b6d.svg" width="20" height="20" alt=""></button><span class="pz-tip" role="tooltip" id="tip-pp-6">One license covers one Mac and one Windows PC.</span></span></li>
+<li class="pz-more"><span class="pz-t"><img src="/assets/img/pricing/5f313ca10bbede17.svg" width="20" height="20" alt=""><span>Up to 4K Live Monitoring</span></span><span class="pz-i pz-i-off" aria-hidden="true"></span></li>
+<li class="pz-more"><span class="pz-t"><img src="/assets/img/pricing/5f313ca10bbede17.svg" width="20" height="20" alt=""><span>Virtual Camera Support</span></span><span class="pz-iw"><button type="button" class="pz-i" aria-label="More info" aria-describedby="tip-pp-8"><img src="/assets/img/pricing/ecc8b9e5b35f4b6d.svg" width="20" height="20" alt=""></button><span class="pz-tip" role="tooltip" id="tip-pp-8">Use <span translate="no">Pocket+</span> as a webcam in compatible apps.</span></span></li>
+<li class="pz-more"><span class="pz-t"><img src="/assets/img/pricing/5f313ca10bbede17.svg" width="20" height="20" alt=""><span>Zoom, Meet, OBS &amp; Teams, Streamyard Compatibility</span></span><span class="pz-i pz-i-off" aria-hidden="true"></span></li>
+<li class="pz-more"><span class="pz-t"><img src="/assets/img/pricing/5f313ca10bbede17.svg" width="20" height="20" alt=""><span>Built-in &amp; Custom LUTs</span></span><span class="pz-i pz-i-off" aria-hidden="true"></span></li>
+<li class="pz-more"><span class="pz-t"><img src="/assets/img/pricing/5f313ca10bbede17.svg" width="20" height="20" alt=""><span>Scroll-to-Zoom Control</span></span><span class="pz-iw"><button type="button" class="pz-i" aria-label="More info" aria-describedby="tip-pp-11"><img src="/assets/img/pricing/ecc8b9e5b35f4b6d.svg" width="20" height="20" alt=""></button><span class="pz-tip" role="tooltip" id="tip-pp-11">Zoom using your mouse scroll wheel.</span></span></li>
+<li class="pz-more"><span class="pz-t"><img src="/assets/img/pricing/5f313ca10bbede17.svg" width="20" height="20" alt=""><span>Vertical Framing Guide</span></span><span class="pz-i pz-i-off" aria-hidden="true"></span></li>
+<li class="pz-more"><span class="pz-t"><img src="/assets/img/pricing/5f313ca10bbede17.svg" width="20" height="20" alt=""><span>Wide-Angle Lens Correction</span></span><span class="pz-iw"><button type="button" class="pz-i" aria-label="More info" aria-describedby="tip-pp-13"><img src="/assets/img/pricing/ecc8b9e5b35f4b6d.svg" width="20" height="20" alt=""></button><span class="pz-tip" role="tooltip" id="tip-pp-13">Reduce wide-angle lens distortion.</span></span></li>
+<li class="pz-more"><span class="pz-t"><img src="/assets/img/pricing/5f313ca10bbede17.svg" width="20" height="20" alt=""><span>Compact Mode</span></span><span class="pz-iw"><button type="button" class="pz-i" aria-label="More info" aria-describedby="tip-pp-14"><img src="/assets/img/pricing/ecc8b9e5b35f4b6d.svg" width="20" height="20" alt=""></button><span class="pz-tip" role="tooltip" id="tip-pp-14">Access essential controls with less screen space.</span></span></li>
+<li class="pz-more"><span class="pz-t"><img src="/assets/img/pricing/5f313ca10bbede17.svg" width="20" height="20" alt=""><span>Automatic Recall Camera&rsquo;s Latest Position on Startup</span></span><span class="pz-iw"><button type="button" class="pz-i" aria-label="More info" aria-describedby="tip-pp-15"><img src="/assets/img/pricing/ecc8b9e5b35f4b6d.svg" width="20" height="20" alt=""></button><span class="pz-tip" role="tooltip" id="tip-pp-15">Restore your last camera position on startup.</span></span></li>
+<li class="pz-more"><span class="pz-t"><img src="/assets/img/pricing/5f313ca10bbede17.svg" width="20" height="20" alt=""><span>All Updates, Including Major Releases</span></span><span class="pz-iw"><button type="button" class="pz-i" aria-label="More info" aria-describedby="tip-pp-16"><img src="/assets/img/pricing/ecc8b9e5b35f4b6d.svg" width="20" height="20" alt=""></button><span class="pz-tip" role="tooltip" id="tip-pp-16">All updates included at no extra cost while your Pro license is active.</span></span></li>
+        </ul>
+        <button type="button" class="pz-all" aria-expanded="false"><span class="l-all">See all Pro features</span><span class="l-less">Show less</span></button>
+      </section>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var end = new Date(2027, 0, 1, 0, 0, 0).getTime(), box = document.getElementById('pp-count'), ban = document.getElementById('pp-banner');
+      function pad(n) { return (n < 10 ? '0' : '') + n; }
+      function tick() {
+        var t = Math.max(0, end - Date.now());
+        if (t === 0 && ban) { ban.hidden = true; return; }
+        var v = { d: Math.floor(t / 864e5), h: Math.floor(t / 36e5) % 24, m: Math.floor(t / 6e4) % 60, s: Math.floor(t / 1e3) % 60 };
+        for (var k in v) { var el = box.querySelector('[data-u="' + k + '"]'); if (el) el.textContent = pad(v[k]); }
+        setTimeout(tick, 1000);
+      }
+      if (box) tick();
+      var sec = document.getElementById('pricing');
+      var all = sec.querySelector('.pz-all'), pan = sec.querySelector('.pp-pro');
+      all.addEventListener('click', function () {
+        var on = !pan.hasAttribute('data-all');
+        if (on) pan.setAttribute('data-all', ''); else pan.removeAttribute('data-all');
+        all.setAttribute('aria-expanded', on ? 'true' : 'false');
+      });
+      // ipucu: hover, klavye odagi, dokunma (eski bolumle ayni davranis; fixed konum, ekrana sigdirilir)
+      var open = null, M = 8;
+      function place(btn) {
+        var tip = btn.parentNode.querySelector('.pz-tip'), r = btn.getBoundingClientRect(), vw = document.documentElement.clientWidth, vh = window.innerHeight;
+        tip.style.left = '0px'; tip.style.top = '0px';
+        var tw = tip.offsetWidth, th = tip.offsetHeight;
+        var left = Math.min(Math.max(M, r.left + r.width / 2 - tw / 2), vw - tw - M);
+        var top = r.top - th - M, flip = top < M;
+        if (flip) top = Math.min(r.bottom + M, vh - th - M);
+        tip.style.left = Math.round(left) + 'px'; tip.style.top = Math.round(Math.max(M, top)) + 'px';
+        tip.style.setProperty('--ax', Math.round(Math.min(Math.max(14, r.left + r.width / 2 - left), tw - 14)) + 'px');
+        tip.classList.toggle('below', flip);
+      }
+      function show(btn) { if (open && open !== btn) hide(open); open = btn; var tip = btn.parentNode.querySelector('.pz-tip'); place(btn); tip.classList.add('on'); btn.setAttribute('aria-expanded', 'true'); }
+      function hide(btn) { if (!btn) return; btn.parentNode.querySelector('.pz-tip').classList.remove('on'); btn.removeAttribute('aria-expanded'); if (open === btn) open = null; }
+      sec.querySelectorAll('.pz-iw').forEach(function (w) {
+        var b = w.querySelector('.pz-i');
+        w.addEventListener('mouseenter', function () { show(b); });
+        w.addEventListener('mouseleave', function () { if (document.activeElement !== b) hide(b); });
+        b.addEventListener('focus', function () { show(b); });
+        b.addEventListener('blur', function () { hide(b); });
+        b.addEventListener('click', function (e) { e.stopPropagation(); (open === b && b.getAttribute('aria-expanded') === 'true' && w.classList.contains('tapped')) ? (w.classList.remove('tapped'), hide(b)) : (w.classList.add('tapped'), show(b)); });
+      });
+      document.addEventListener('click', function () { sec.querySelectorAll('.pz-iw.tapped').forEach(function (w) { w.classList.remove('tapped'); }); hide(open); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && open) { var b = open; hide(b); b.blur(); } });
+      window.addEventListener('scroll', function () { if (open) place(open); }, { passive: true });
+      window.addEventListener('resize', function () { if (open) place(open); });
+    })();
+  </script>
+</section>
+<ul class="pp-trust"><li><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4" width="12" height="9" rx="1.5"/><path d="M5.5 16.5h6M8.5 13v3.5"/><rect x="15.5" y="8" width="6" height="11" rx="1.5"/><path d="M18.5 16.5h.01"/></svg><span>One Mac + one Windows PC</span></li><li><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5M12 15v2"/></svg><span>Secure checkout</span></li><li><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9M20 4v4.5h-4.5"/><path d="M9 12.5l2.2 2.2L15.5 10"/></svg><span>All updates included with Pro</span></li></ul>
+
+<!-- ================= Download CTA ================= -->
+<section class="sec sec-cta" id="download">
+  <div class="cta-card">
+    <div class="cta-copy">
+      <h2>Download Pocket+ Now!</h2>
+      <p>Take full control of your DJI Osmo Pocket from your Mac or PC. Download for free and start creating in minutes.</p>
+      <div class="cta-btns">
+        <div class="cta-col">
+          <details class="dl-dd"><summary class="btn btn-glass btn-lg"><span>Free Download</span><svg class="dl-chev" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="dl-menu"><a class="dl-opt os" href="https://github.com/FerdiCildiz/pocket-plus/releases/latest/download/PocketPlus.zip"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg><span>macOS</span></a><a class="dl-opt" href="https://apps.microsoft.com/detail/9pf95668ftwf" target="_blank" rel="noopener" data-umami-event="download-windows"><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M0 3.449 9.75 2.1v9.451H0m10.949-9.602L24 0v11.4H10.949M0 12.6h9.75v9.451L0 20.699M10.949 12.6H24V24l-12.9-1.801"/></svg><span>Windows</span></a></div></details>
+          <p class="avail"><span>Available on</span>
+            <a class="os" href="https://github.com/FerdiCildiz/pocket-plus/releases/latest/download/PocketPlus.zip" aria-label="macOS" title="macOS 15 or later, Apple Silicon"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg></a>
+            <a class="os" href="https://apps.microsoft.com/detail/9pf95668ftwf" target="_blank" rel="noopener" data-umami-event="download-windows" aria-label="Windows" title="Microsoft Store"><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M0 3.449 9.75 2.1v9.451H0m10.949-9.602L24 0v11.4H10.949M0 12.6h9.75v9.451L0 20.699M10.949 12.6H24V24l-12.9-1.801"/></svg></a>
+          </p>
+        </div>
+        <div class="cta-col">
+          <a class="btn btn-gold btn-lg" href="#pricing">Get Pro Version</a>
+          <p class="avail"><span>One license: 1 Mac + 1 Windows PC</span></p>
+        </div>
+      </div>
+      <div class="cta-links">
+        <a href="https://github.com/FerdiCildiz/pocket-plus" target="_blank" rel="noopener">Star on GitHub</a>
+        <a href="https://www.reddit.com/r/PocketPlus/" target="_blank" rel="noopener">Official Subreddit</a>
+      </div>
+    </div>
+    <img class="cta-cam" src="/assets/img/pocket-cta.png" width="253" height="460" alt="">
+    <img class="pl p1" src="/assets/img/plus1.svg" alt=""><img class="pl p2" src="/assets/img/plus2.svg" alt=""><img class="pl p3" src="/assets/img/plus3.svg" alt=""><img class="pl p4" src="/assets/img/plus4.svg" alt=""><img class="pl p5" src="/assets/img/plus5.svg" alt="">
+  </div>
+</section>
+
+<!-- ================= Footer ================= -->
+<footer class="foot">
+  <div class="foot-in">
+    <div class="foot-top">
+      <a class="foot-brand" href="/"><span class="fb-icon"><img src="/assets/logo-icon.svg" width="60" height="60" alt=""></span><span>Pocket+</span></a>
+      <nav class="foot-cols" aria-label="Footer">
+        <div class="foot-col"><p class="foot-h">Pocket+</p><a href="#pricing">Pricing</a><a href="/features/">Features</a><a href="/use-cases/">Use Cases</a><a href="/blog/">Blog</a><a href="/faq/">FAQ</a></div>
+        <div class="foot-col"><p class="foot-h">Links</p><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></div>
+        <div class="foot-col"><p class="foot-h">Social</p><a class="ig" href="https://instagram.com/pocketplus.app" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#fff" stroke-width="1.5"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".9" fill="#fff" stroke="none"/></svg><span>Instagram</span></a><a class="ig" href="https://youtube.com/@pocketplusapp" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#fff" stroke-width="1.5"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10 9.2v5.6l4.8-2.8z" fill="#fff" stroke="none"/></svg><span>YouTube</span></a><a class="ig" href="https://tiktok.com/@pocketplus.app" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 3.5v10.2a3.7 3.7 0 1 1-3.7-3.7"/><path d="M14.5 3.5c.3 2.4 1.9 4 4.3 4.2"/></svg><span>TikTok</span></a><a class="ig" href="https://www.reddit.com/r/PocketPlus/" target="_blank" rel="noopener" aria-label="Reddit"><svg viewBox="0 0 24 24" width="24" height="24" fill="#fff" aria-hidden="true"><path fill-rule="evenodd" d="M17.01 4.744c.688 0 1.25.561 1.25 1.249a1.25 1.25 0 0 1-2.498.056l-2.597-.547-.8 3.747c1.824.07 3.48.632 4.674 1.488.308-.309.73-.491 1.207-.491.968 0 1.754.786 1.754 1.754 0 .716-.435 1.333-1.01 1.614a3.111 3.111 0 0 1 .042.52c0 2.694-3.13 4.87-7.004 4.87-3.874 0-7.004-2.176-7.004-4.87 0-.183.015-.366.043-.534A1.748 1.748 0 0 1 4.028 12c0-.968.786-1.754 1.754-1.754.463 0 .898.196 1.207.49 1.207-.883 2.878-1.43 4.744-1.487l.885-4.182a.342.342 0 0 1 .14-.197.35.35 0 0 1 .238-.042l2.906.617a1.214 1.214 0 0 1 1.108-.701zM9.25 12C8.561 12 8 12.562 8 13.25c0 .687.561 1.248 1.25 1.248.687 0 1.248-.561 1.248-1.249 0-.688-.561-1.249-1.249-1.249zm5.5 0c-.687 0-1.248.561-1.248 1.25 0 .687.561 1.248 1.249 1.248.688 0 1.249-.561 1.249-1.249 0-.687-.562-1.249-1.25-1.249zm-5.466 3.99a.327.327 0 0 0-.231.094.33.33 0 0 0 0 .463c.842.842 2.484.913 2.961.913.477 0 2.105-.056 2.961-.913a.361.361 0 0 0 .029-.463.33.33 0 0 0-.464 0c-.547.533-1.684.73-2.512.73-.828 0-1.979-.196-2.512-.73a.326.326 0 0 0-.232-.095z"/></svg><span>Reddit</span></a></div>
+        <div class="foot-col"><p class="foot-h">Developer</p><a href="/about/">About</a><a href="https://www.linkedin.com/in/ferdicildiz" target="_blank" rel="noopener">LinkedIn</a></div>
+      </nav>
+    </div>
+    <div class="foot-mid">
+      <details class="lang"><summary aria-label="Language"><span>English</span><img src="/assets/icons/chevron.down.png" alt=""></summary><div class="menu"><a href="/demo/" lang="en" hreflang="en" aria-current="page">English</a><a href="/tr/" lang="tr" hreflang="tr">Türkçe</a><a href="/de/" lang="de" hreflang="de">Deutsch</a><a href="/fr/" lang="fr" hreflang="fr">Français</a><a href="/es/" lang="es" hreflang="es">Español</a><a href="/pt/" lang="pt-BR" hreflang="pt-BR">Português</a><a href="/ja/" lang="ja" hreflang="ja">日本語</a><a href="/zh/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a><a href="/vi/" lang="vi" hreflang="vi">Tiếng Việt</a></div></details>
+    </div>
+    <div class="foot-bot">
+      <div class="foot-copy"><span>Proudly Designed and Developed by <a href="https://www.red-dot.org/project/new-maya-extreme-simplification-of-an-enterprise-field-platform-92899" target="_blank" rel="noopener" style="white-space:nowrap">Red Dot Design Award</a> Winner Ferdi Çıldız ©2026</span><span>Crafted by <a href="https://affection.studio/?utm_source=pocketplus&utm_medium=footerlink" target="_blank" rel="noopener" translate="no">Affection Design Studio</a></span></div>
+    </div>
+  </div>
+</footer>
+
+<script src="/hero.js"></script>
+<script src="/sections.js"></script>
+
+</body>
+</html>

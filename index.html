@@ -1,0 +1,1294 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>Pocket+: Mac &amp; Windows App for DJI Osmo Pocket Gimbal, Tracking &amp; More</title>
+<meta name="description" content="The ultimate Mac and Windows app for your DJI Osmo Pocket 2, 3, 4 or 4P. Steer the gimbal, zoom, track your face and record, even live in Zoom or OBS. Free.">
+<link rel="canonical" href="https://pocketplus.app/">
+<link rel="me" href="https://mastodon.social/@pocketplus">
+<link rel="alternate" hreflang="en" href="https://pocketplus.app/">
+<link rel="alternate" hreflang="tr" href="https://pocketplus.app/tr/">
+<link rel="alternate" hreflang="de" href="https://pocketplus.app/de/">
+<link rel="alternate" hreflang="fr" href="https://pocketplus.app/fr/">
+<link rel="alternate" hreflang="es" href="https://pocketplus.app/es/">
+<link rel="alternate" hreflang="pt" href="https://pocketplus.app/pt/">
+<link rel="alternate" hreflang="ja" href="https://pocketplus.app/ja/">
+<link rel="alternate" hreflang="zh-Hans" href="https://pocketplus.app/zh/">
+<link rel="alternate" hreflang="vi" href="https://pocketplus.app/vi/">
+<link rel="alternate" hreflang="x-default" href="https://pocketplus.app/">
+<link rel="icon" href="/assets/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/assets/icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Pocket+: Mac &amp; Windows App for DJI Osmo Pocket Gimbal, Tracking &amp; More">
+<meta property="og:description" content="The ultimate Mac and Windows app for your DJI Osmo Pocket 2, 3, 4 or 4P. Steer the gimbal, zoom, track your face and record, even live in Zoom or OBS. Free.">
+<meta property="og:url" content="https://pocketplus.app/">
+<meta property="og:image" content="https://pocketplus.app/assets/og.jpg?v=377400e0">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Pocket+: control your DJI Osmo Pocket from your Mac or PC">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Pocket+: Mac &amp; Windows App for DJI Osmo Pocket Gimbal, Tracking &amp; More">
+<meta name="twitter:description" content="The ultimate Mac and Windows app for your DJI Osmo Pocket 2, 3, 4 or 4P. Steer the gimbal, zoom, track your face and record, even live in Zoom or OBS. Free.">
+<meta name="twitter:image" content="https://pocketplus.app/assets/og.jpg?v=377400e0">
+<meta name="twitter:image:alt" content="Pocket+: control your DJI Osmo Pocket from your Mac or PC">
+<meta name="msvalidate.01" content="C37CE93C5CEE85D6A2781B1A0F80D7F6">
+<script>
+  // İngilizce ana sayfaya ilk gelişte tarayıcı dili sitedeki bir dilse o sayfaya gider; altbilgiden seçilen dil hatırlanır ve kazanır.
+  (() => {
+    if (location.pathname !== '/') return;
+    let saved = null;
+    try { saved = localStorage.getItem('lang'); } catch (e) {}
+    const have = ['en', 'tr', 'de', 'fr', 'es', 'pt', 'ja', 'zh', 'vi'];
+    const want = saved || (navigator.languages || [navigator.language]).map(l => String(l).toLowerCase().split('-')[0]).find(l => have.includes(l));
+    if (want && want !== 'en' && have.includes(want)) location.replace(`/${want}/${location.search}${location.hash}`);
+  })();
+</script>
+<script>
+  // Cloudflare Web Analytics (çerezsiz). Kendi ziyaretin için her tarayıcıda bir kez ?notrack=1 aç (?track=1 geri alır).
+  (() => {
+    let off = false;
+    try {
+      const q = new URLSearchParams(location.search);
+      if (q.has('notrack')) localStorage.setItem('notrack', '1');
+      if (q.has('track')) localStorage.removeItem('notrack');
+      off = localStorage.getItem('notrack') === '1';
+    } catch (e) {}
+    if (off) return;
+    const s = document.createElement('script');
+    s.type = 'module';
+    s.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+    s.dataset.cfBeacon = '{"token": "16f12da5593d494e828fd44a928bdd1a"}';
+    document.head.appendChild(s);
+    // Umami Cloud (AB bölgesi, çerezsiz): olaylar için data-umami-event (sections.js satın al/indir bağlantılarına ekler)
+    const u = document.createElement('script');
+    u.defer = true;
+    u.src = 'https://cloud.umami.is/script.js';
+    u.dataset.websiteId = '388f8fe3-fb9c-4250-8e76-82636bcd8735';
+    document.head.appendChild(u);
+  })();
+</script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('consent', 'default', {ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'granted', wait_for_update: 500});
+  // Olay takibi (GTM/GA4'e dataLayer üzerinden gider): indirme tıklaması ve kampanya (utm_source) tıklaması.
+  document.addEventListener('click', function (e) {
+    const a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (!a) return;
+    let url; try { url = new URL(a.getAttribute('href'), location.href); } catch (err) { return; }
+    if (url.hostname === 'github.com' && url.pathname.indexOf('/releases/latest/download/') !== -1) {
+      window.dataLayer.push({event: 'download_click', download_file: url.pathname.split('/').pop(), link_text: (a.textContent || '').trim().slice(0, 60), page_path: location.pathname});
+    } else if (url.hostname === 'apps.microsoft.com') {
+      window.dataLayer.push({event: 'windows_download_click', download_file: 'windows-store', link_text: (a.textContent || '').trim().slice(0, 60), page_path: location.pathname});
+    } else if (url.hostname === 'buy.polar.sh' || url.hostname === 'polar.sh' || url.hostname.endsWith('.polar.sh')) {
+      const plan = ({'polar_cl_mcq1lm': 'monthly', 'polar_cl_7UIIpu': 'annual', 'polar_cl_LyXuhX': 'lifetime'})[url.pathname.split('/').pop().slice(0, 15)] || 'other';
+      window.dataLayer.push({event: 'buy_click', plan: plan, link_text: (a.textContent || '').trim().slice(0, 60), link_url: url.origin + url.pathname, page_path: location.pathname, lang: document.documentElement.lang || 'en'});
+      try { if (window.ym) window.ym(115150480, 'reachGoal', 'buy_click', {plan: plan}); } catch (err) {}
+    } else if (url.searchParams.get('utm_source')) {
+      window.dataLayer.push({event: 'campaign_click', utm_source: url.searchParams.get('utm_source'), utm_campaign: url.searchParams.get('utm_campaign') || '', page_path: location.pathname, link_url: url.origin + url.pathname});
+    }
+  }, true);
+  // Canlı sayaç: açık sekme 20 sn'de bir kendi worker'ımıza "buradayım" der (/realtime/ panelinde görünür). Çerez yok, rastgele oturum kimliği, kişisel veri yok; notrack bayrağı ve botlar sayılmaz.
+  (function () {
+    try { var q = new URLSearchParams(location.search).get('notrack'); if (q === '1') localStorage.setItem('notrack', '1'); else if (q === '0') localStorage.removeItem('notrack'); } catch (e) {}
+    try { if (localStorage.getItem('notrack') === '1') return; } catch (e) {}
+    if (/bot|crawl|spider|headless|lighthouse|preview/i.test(navigator.userAgent)) return;
+    var id, ref = '';
+    try { id = sessionStorage.getItem('pp_id'); if (!id) { id = Math.random().toString(36).slice(2, 12) + Date.now().toString(36).slice(-4); sessionStorage.setItem('pp_id', id); } } catch (e) { id = Math.random().toString(36).slice(2, 14); }
+    try {
+      ref = sessionStorage.getItem('pp_ref');
+      if (ref === null) {
+        var u = new URLSearchParams(location.search).get('utm_source') || '';
+        if (!u && document.referrer) { var h = new URL(document.referrer).hostname.replace(/^www\./, ''); if (h !== location.hostname.replace(/^www\./, '')) u = h; }
+        ref = u.slice(0, 40); sessionStorage.setItem('pp_ref', ref);
+      }
+    } catch (e) { ref = ''; }
+    var hb = 'https://pocketplus-live.ferdicildiz.workers.dev/hb', timer = null;
+    function send(bye) { try { fetch(hb, {method: 'POST', body: JSON.stringify({id: id, p: location.pathname, r: ref, d: innerWidth < 760 ? 'mobile' : 'desktop', l: document.documentElement.lang || 'en', bye: bye ? 1 : 0}), headers: {'Content-Type': 'text/plain'}, keepalive: true, mode: 'cors'}).catch(function () {}); } catch (e) {} }
+    function start() { if (timer) return; send(false); timer = setInterval(function () { send(false); }, 20000); }
+    function stop() { if (timer) { clearInterval(timer); timer = null; } }
+    document.addEventListener('visibilitychange', function () { if (document.hidden) stop(); else start(); });
+    addEventListener('pagehide', function () { send(true); });
+    if (!document.hidden) start();
+  })();
+  (() => {
+    const T = {"en": {"body": "We use cookies for analytics.", "accept": "Accept", "reject": "Reject", "link": "Privacy"}, "tr": {"body": "Analiz için çerez kullanıyoruz.", "accept": "Kabul et", "reject": "Reddet", "link": "Gizlilik"}, "de": {"body": "Wir nutzen Cookies zur Analyse.", "accept": "Akzeptieren", "reject": "Ablehnen", "link": "Datenschutz"}, "fr": {"body": "Nous utilisons des cookies d'analyse.", "accept": "Accepter", "reject": "Refuser", "link": "Confidentialité"}, "es": {"body": "Usamos cookies de análisis.", "accept": "Aceptar", "reject": "Rechazar", "link": "Privacidad"}, "pt": {"body": "Usamos cookies de análise.", "accept": "Aceitar", "reject": "Recusar", "link": "Privacidade"}, "ja": {"body": "分析のためにCookieを使用します。", "accept": "同意する", "reject": "拒否する", "link": "プライバシー"}, "zh": {"body": "我们使用 Cookie 进行分析。", "accept": "接受", "reject": "拒绝", "link": "隐私"}, "vi": {"body": "Chúng tôi dùng cookie để phân tích.", "accept": "Chấp nhận", "reject": "Từ chối", "link": "Quyền riêng tư"}};
+    const lang = (document.documentElement.lang || 'en').toLowerCase().split('-')[0];
+    const t = T[lang] || T.en;
+    let off = false, saved = null;
+    try { off = localStorage.getItem('notrack') === '1'; saved = localStorage.getItem('consent'); } catch (e) {}
+    if (off) return;
+    const MP = '643482745790171', TP = 'DC489IBC77U6OQMIN160';
+    if (MP) {
+      !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+      fbq('init', MP); fbq('track', 'PageView');
+    }
+    if (TP) {
+      !function(w,d,t){w.TiktokAnalyticsObject=t;var ttq=w[t]=w[t]||[];ttq.methods=["page","track","identify","instances","debug","on","off","once","ready","alias","group","enableCookie","disableCookie","holdConsent","revokeConsent","grantConsent"],ttq.setAndDefer=function(t,e){t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}};for(var i=0;i<ttq.methods.length;i++)ttq.setAndDefer(ttq,ttq.methods[i]);ttq.instance=function(t){for(var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n]);return e},ttq.load=function(e,n){var i="https://analytics.tiktok.com/i18n/pixel/events.js";ttq._i=ttq._i||{},ttq._i[e]=[],ttq._i[e]._u=i,ttq._t=ttq._t||{},ttq._t[e]=+new Date,ttq._o=ttq._o||{},ttq._o[e]=n||{};var o=document.createElement("script");o.type="text/javascript",o.async=!0,o.src=i+"?sdkid="+e+"&lib="+t;var a=document.getElementsByTagName("script")[0];a.parentNode.insertBefore(o,a)};ttq.load(TP);ttq.page()}(window,document,'ttq');
+    }
+    const loadGtm = () => {
+      window.dataLayer.push({'gtm.start': Date.now(), event: 'gtm.js'});
+      const s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-KKDFBTWK';
+      document.head.appendChild(s);
+    };
+    // CONSENT_ALWAYS açıksa GTM herkes için yüklenir; reddedenlerde analytics_storage denied kalır (GA4 çerezsiz, anonim ölçüm yapar).
+    const load = () => { gtag('consent', 'update', {analytics_storage: 'granted'}); if (!true) loadGtm(); };
+    if (true) loadGtm();
+    if (saved === 'granted') { load(); return; }
+    if (saved === 'denied') return;
+    const FADE = 450;
+    const fadeIn = (...ns) => { ns.forEach((n) => { n.style.opacity = '0'; n.style.transition = 'opacity ' + FADE + 'ms ease'; }); setTimeout(() => ns.forEach((n) => { n.style.opacity = '1'; }), 50); };
+    const fadeOut = (nodes) => { const l = Array.from(nodes); l.forEach((n) => { n.removeAttribute('data-cc'); n.style.transition = 'opacity ' + FADE + 'ms ease'; n.style.opacity = '0'; n.style.pointerEvents = 'none'; }); setTimeout(() => l.forEach((n) => n.remove()), FADE); };
+    const choose = (grant) => {
+      try { localStorage.setItem('consent', grant ? 'granted' : 'denied'); } catch (e) {}
+      fadeOut(document.querySelectorAll('[data-cc]'));
+      if (grant) load();
+    };
+    const INK = '#0e1318', FONT = 'system-ui,-apple-system,"Segoe UI",sans-serif';
+    const BTN = 'padding:11px 20px;border-radius:12px;font:600 14px/1.25 ' + FONT + ';cursor:pointer;';
+    const mk = (label, css, fn) => { const x = document.createElement('button'); x.type = 'button'; x.textContent = label; x.style.cssText = BTN + css; x.onclick = fn; return x; };
+    const OUTLINE = 'border:1px solid rgba(14,19,24,.35);background:rgba(255,255,255,.55);color:' + INK + ';';
+    const style = document.createElement('style');
+    style.textContent = '[data-cc] button:focus-visible,[data-cc] a:focus-visible{outline:2px solid ' + INK + ';outline-offset:2px}[data-cc] button:hover{filter:brightness(.97)}';
+    document.head.appendChild(style);
+    const show = () => {
+      const st = document.createElement('style');
+      // ince serit: ekranin en altinda, tam genislik, icerik ortali
+      st.textContent = '.cc-card{position:fixed;left:0;right:0;bottom:0;z-index:2147483000;box-sizing:border-box;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 18px;padding:8px 16px calc(8px + env(safe-area-inset-bottom,0px));background:#0d0c08;color:#e9e7f3;border-top:1px solid rgba(255,255,255,.14);text-align:center}'
+        + '.cc-card p{margin:0;color:#d3d0dc;font:400 13px/1.35 ' + FONT + '}'
+        + '.cc-card p a{color:#f4c93e;text-decoration:underline;text-underline-offset:2px}'
+        + '.cc-row{display:flex;align-items:center;justify-content:center;gap:8px}.cc-row button{height:30px;padding:0 16px;border-radius:999px;font:600 13px/1 ' + FONT + ';white-space:nowrap;cursor:pointer}'
+        + '.cc-row .cc-ok{border:1px solid #f4c93e;background:linear-gradient(180deg,#fbd95c,#eebb26);color:#14130f}'
+        + '.cc-row .cc-no{border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.08);color:#fff}'
+        + '.cc-card button:focus-visible,.cc-card a:focus-visible{outline:2px solid #f4c93e;outline-offset:2px}'
+        + '.cc-card button:hover{filter:brightness(1.1)}'
+        + '@media (max-width:600px){.cc-row button{height:36px}}';
+      document.head.appendChild(st);
+      const b = document.createElement('div');
+      b.className = 'cc-card';
+      b.setAttribute('data-cc', 'banner');
+      b.setAttribute('role', 'dialog');
+      b.setAttribute('aria-label', 'Cookies');
+      const p = document.createElement('p');
+      p.append(t.body + ' ');
+      const a = document.createElement('a');
+      a.href = '/privacy/';
+      a.textContent = t.link;
+      p.appendChild(a);
+      const row = document.createElement('div');
+      row.className = 'cc-row';
+      const ok = mk(t.accept, '', () => choose(true)); ok.style.cssText = ''; ok.className = 'cc-ok';
+      const no = mk(t.reject, '', () => choose(false)); no.style.cssText = ''; no.className = 'cc-no';
+      row.append(ok, no);
+      b.append(p, row);
+      document.body.appendChild(b);
+      fadeIn(b);
+    };
+    if (document.body) show(); else document.addEventListener('DOMContentLoaded', show);
+  })();
+</script>
+<script defer data-website-id="dfid_wfY6mHzQfwolBjHXlVONV" data-domain="pocketplus.app" src="https://datafa.st/js/script.js"></script>
+<script>
+(function(){try{if(localStorage.getItem('notrack')==='1')return}catch(e){}
+(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r){return}}k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window,document,'script','https://mc.yandex.ru/metrika/tag.js?id=115150480','ym');
+ym(115150480,'init',{ssr:true,webvisor:true,clickmap:true,ecommerce:"dataLayer",referrer:document.referrer,url:location.href,accurateTrackBounce:true,trackLinks:true})})();
+</script>
+<script>
+  // Her indirme düğmesinde ortada isteğe bağlı %10 kod kartı açılır. E-posta girilirse kod e-postaya gider (aktivasyon yok), onay kutusu zorunlu: kod ve duyurular için iletişim izni. "Just download" e-postasız indirir ve kart 30 gün çıkmaz. × ya da Esc kartı kapatır ama indirmez.
+  // Abonelik başarılıysa pp_sub çerezi (1 yıl) konur ve o tarayıcıda kart bir daha çıkmaz. Abonelik hatası indirmeyi engellemez, ama çerez konmaz (kart yine çıkar).
+  // Olaylar yalnızca dataLayer'a gider, kişisel veri içermez.
+  (() => {
+    const T = {"en": {"off": "10% OFF", "ok": "Check your inbox!", "okd": "Your 10% OFF discount code is on its way to", "eh": "Oh, snap!", "ed": "We couldn't complete your subscription.\nBut you can still get Pocket+ Pro.", "ta": "Get Pocket+ Pro", "dl": "Download Pocket+", "title": "Unlock 10% off Pocket+ Lifetime Pro", "desc": "Drop your email to claim your exclusive 10% code\nfor Pocket+ Lifetime Pro license.", "label": "Email address", "ph": "Your email address", "go": "Get my 10% code", "skip": "No thanks, show pricing", "priv": "We use your email only to send your code and occasional Pocket+ news.", "link": "Privacy Policy", "bad": "Please enter a valid email address.", "err": "We couldn't complete your subscription. You can still get Pocket+ Pro.", "sent": "Check your inbox: your 10% code is on its way.", "cb": "I agree to be contacted about promotions and product updates.", "cbreq": "Please tick the box to get your code.", "ph2": "Confirm your email address", "mm": "The email addresses don't match.", "dt": "You're all set", "dd": "Use your 10% code at checkout.", "aq": "Download not started?", "ab": "See pricing", "close": "Close", "w": "Where did you hear about Pocket+?", "g": ["Social Media", "AI Assistant", "Search Engine"], "ot": "Other", "ch": "Choose"}, "tr": {"off": "%10 İNDİRİM", "ok": "Gelen kutunu kontrol et!", "okd": "%10 indirim kodun şu adrese yolda:", "eh": "Eyvah!", "ed": "Kaydını tamamlayamadık.\nAma Pocket+ Pro'yu yine de alabilirsin.", "ta": "Pocket+ Pro'yu al", "dl": "Pocket+'ı indir", "title": "Pocket+ Lifetime Pro'da sana özel %10 indirim", "desc": "E-postanı bırak, Pocket+ Lifetime Pro lisansı için sana özel %10 indirim kodunu kap.", "label": "E-posta adresi", "ph": "E-posta adresin", "go": "%10 kodumu al", "skip": "Hayır, fiyatları göster", "priv": "E-postanı yalnızca kodunu ve ara sıra Pocket+ haberlerini göndermek için kullanırız.", "link": "Gizlilik Politikası", "bad": "Geçerli bir e-posta adresi gir.", "err": "Kaydını tamamlayamadık. Pocket+ Pro'yu yine de alabilirsin.", "sent": "Gelen kutunu kontrol et: %10 kodun yolda.", "cb": "Kampanya ve ürün güncellemeleri için benimle iletişime geçilmesini kabul ediyorum.", "cbreq": "Kodunu almak için kutuyu işaretle.", "ph2": "E-posta adresini tekrar yaz", "mm": "E-posta adresleri eşleşmiyor.", "dt": "Hazırsın", "dd": "Kodunu ödeme sayfasında kullan.", "aq": "İndirme başlamadı mı?", "ab": "Fiyatları gör", "close": "Kapat", "w": "Pocket+'ı nereden duydun?", "g": ["Sosyal Medya", "Yapay Zeka Asistanı", "Arama Motoru"], "ot": "Diğer", "ch": "Seç"}, "de": {"off": "10 % RABATT", "ok": "Prüfe dein Postfach!", "okd": "Dein 10-%-Rabattcode ist unterwegs an", "eh": "Hoppla!", "ed": "Die Anmeldung hat nicht geklappt.\nDu kannst Pocket+ Pro aber trotzdem holen.", "ta": "Pocket+ Pro holen", "dl": "Pocket+ herunterladen", "title": "Dein exklusiver Rabatt: 10 % auf Pocket+ Lifetime Pro", "desc": "Trag deine E-Mail-Adresse ein und hol dir deinen persönlichen 10-%-Code für die Pocket+ Lifetime Pro Lizenz.", "label": "E-Mail-Adresse", "ph": "Deine E-Mail-Adresse", "go": "Meinen 10-%-Code holen", "skip": "Nein danke, Preise ansehen", "priv": "Wir verwenden deine E-Mail nur, um dir deinen Code und gelegentlich Pocket+-Neuigkeiten zu senden.", "link": "Datenschutzerklärung", "bad": "Gib eine gültige E-Mail-Adresse ein.", "err": "Wir konnten deine Anmeldung nicht abschließen. Du kannst Pocket+ Pro trotzdem holen.", "sent": "Prüfe dein Postfach: Dein 10-%-Code ist unterwegs.", "cb": "Ich bin damit einverstanden, dass ihr mich zu Aktionen und Produkt-Updates kontaktiert.", "cbreq": "Setze den Haken, um deinen Code zu erhalten.", "ph2": "E-Mail-Adresse bestätigen", "mm": "Die E-Mail-Adressen stimmen nicht überein.", "dt": "Alles bereit", "dd": "Nutze deinen 10-%-Code an der Kasse.", "aq": "Download nicht gestartet?", "ab": "Preise ansehen", "close": "Schließen", "w": "Wie hast du von Pocket+ erfahren?", "g": ["Soziale Medien", "KI-Assistent", "Suchmaschine"], "ot": "Andere", "ch": "Auswählen"}, "fr": {"off": "10 % DE RÉDUCTION", "ok": "Vérifiez votre boîte mail !", "okd": "Votre code de réduction de 10 % est en route vers", "eh": "Oups !", "ed": "L'inscription a échoué.\nMais vous pouvez quand même obtenir Pocket+ Pro.", "ta": "Obtenir Pocket+ Pro", "dl": "Télécharger Pocket+", "title": "Votre code exclusif : 10 % sur Pocket+ Lifetime Pro", "desc": "Laissez votre e-mail et recevez votre code de réduction de 10 % pour la licence Pocket+ Lifetime Pro.", "label": "Adresse e-mail", "ph": "Votre adresse e-mail", "go": "Recevoir mon code de 10 %", "skip": "Non merci, voir les tarifs", "priv": "Nous n'utilisons votre e-mail que pour envoyer votre code et, de temps en temps, des nouveautés Pocket+.", "link": "Politique de confidentialité", "bad": "Saisissez une adresse e-mail valide.", "err": "Nous n'avons pas pu finaliser votre inscription. Vous pouvez quand même obtenir Pocket+ Pro.", "sent": "Vérifiez votre boîte mail : votre code de 10 % est en route.", "cb": "J'accepte d'être contacté(e) au sujet des promotions et des mises à jour du produit.", "cbreq": "Cochez la case pour recevoir votre code.", "ph2": "Confirmez votre adresse e-mail", "mm": "Les adresses e-mail ne correspondent pas.", "dt": "Tout est prêt", "dd": "Utilisez votre code de 10 % au moment du paiement.", "aq": "Le téléchargement n'a pas démarré ?", "ab": "Voir les tarifs", "close": "Fermer", "w": "Comment avez-vous entendu parler de Pocket+ ?", "g": ["Réseaux sociaux", "Assistant IA", "Moteur de recherche"], "ot": "Autre", "ch": "Choisir"}, "es": {"off": "10 % DE DESCUENTO", "ok": "¡Revisa tu bandeja de entrada!", "okd": "Tu código de descuento del 10 % va de camino a", "eh": "¡Vaya!", "ed": "No pudimos completar tu suscripción.\nPero aún puedes conseguir Pocket+ Pro.", "ta": "Conseguir Pocket+ Pro", "dl": "Descargar Pocket+", "title": "Reclama tu 10 % de descuento en Pocket+ Lifetime Pro", "desc": "Deja tu correo y recibe tu código exclusivo del 10 % para la licencia Pocket+ Lifetime Pro.", "label": "Correo electrónico", "ph": "Tu correo electrónico", "go": "Recibir mi código del 10 %", "skip": "No, gracias, ver precios", "priv": "Solo usamos tu correo para enviarte tu código y, de vez en cuando, novedades de Pocket+.", "link": "Política de privacidad", "bad": "Introduce una dirección de correo válida.", "err": "No pudimos completar tu suscripción. Aun así puedes conseguir Pocket+ Pro.", "sent": "Revisa tu bandeja de entrada: tu código del 10 % va de camino.", "cb": "Acepto que se pongan en contacto conmigo para informarme de promociones y novedades del producto.", "cbreq": "Marca la casilla para recibir tu código.", "ph2": "Confirma tu correo electrónico", "mm": "Las direcciones de correo no coinciden.", "dt": "Todo listo", "dd": "Usa tu código del 10 % al pagar.", "aq": "¿No empezó la descarga?", "ab": "Ver precios", "close": "Cerrar", "w": "¿Cómo conociste Pocket+?", "g": ["Redes sociales", "Asistente de IA", "Buscador"], "ot": "Otro", "ch": "Elegir"}, "pt": {"off": "10% DE DESCONTO", "ok": "Verifique sua caixa de entrada!", "okd": "Seu código de desconto de 10% está a caminho de", "eh": "Opa!", "ed": "Não foi possível concluir sua inscrição.\nMas você ainda pode obter o Pocket+ Pro.", "ta": "Obter o Pocket+ Pro", "dl": "Baixar o Pocket+", "title": "Garanta 10% de desconto no Pocket+ Lifetime Pro", "desc": "Informe seu e-mail e receba seu código exclusivo de 10% para a licença Pocket+ Lifetime Pro.", "label": "Endereço de e-mail", "ph": "Seu endereço de e-mail", "go": "Receber meu código de 10%", "skip": "Não, obrigado, ver preços", "priv": "Usamos seu e-mail apenas para enviar seu código e, de vez em quando, novidades do Pocket+.", "link": "Política de Privacidade", "bad": "Digite um endereço de e-mail válido.", "err": "Não foi possível concluir sua inscrição. Você ainda pode adquirir o Pocket+ Pro.", "sent": "Verifique sua caixa de entrada: seu código de 10% está a caminho.", "cb": "Concordo em ser contatado sobre promoções e atualizações do produto.", "cbreq": "Marque a caixa para receber seu código.", "ph2": "Confirme seu endereço de e-mail", "mm": "Os endereços de e-mail não coincidem.", "dt": "Tudo pronto", "dd": "Use seu código de 10% na finalização da compra.", "aq": "O download não começou?", "ab": "Ver preços", "close": "Fechar", "w": "Como você conheceu o Pocket+?", "g": ["Redes sociais", "Assistente de IA", "Mecanismo de busca"], "ot": "Outro", "ch": "Escolher"}, "ja": {"off": "10%オフ", "ok": "受信トレイをご確認ください!", "okd": "10%割引コードを次のアドレスにお送りしました", "eh": "おっと!", "ed": "登録を完了できませんでした。\nそれでもPocket+ Proはご利用いただけます。", "ta": "Pocket+ Proを入手", "dl": "Pocket+をダウンロード", "title": "Pocket+ Lifetime Proが、あなただけ10%オフ", "desc": "メールアドレスを入力して、限定の10%割引コードを手に入れよう。Pocket+ Lifetime Proライセンスに使えます。", "label": "メールアドレス", "ph": "メールアドレスを入力", "go": "10%コードを受け取る", "skip": "いいえ、料金を見る", "priv": "メールアドレスは、コードの送信とPocket+のお知らせにのみ使用します。", "link": "プライバシーポリシー", "bad": "有効なメールアドレスを入力してください。", "err": "登録を完了できませんでした。Pocket+ Pro はそのままご購入いただけます。", "sent": "受信トレイをご確認ください。10%割引コードをお送りしました。", "cb": "キャンペーンや製品アップデートに関するご連絡を受け取ることに同意します。", "cbreq": "コードを受け取るには、チェックボックスをオンにしてください。", "ph2": "メールアドレスを再入力", "mm": "メールアドレスが一致しません。", "dt": "準備完了です", "dd": "10%コードはお支払い時にご利用ください。", "aq": "ダウンロードが始まりませんか?", "ab": "料金を見る", "close": "閉じる", "w": "Pocket+ をどこで知りましたか?", "g": ["SNS", "AIアシスタント", "検索エンジン"], "ot": "その他", "ch": "選択してください"}, "zh": {"off": "九折优惠", "ok": "请查收邮件!", "okd": "10% 折扣码已发送至", "eh": "哎呀!", "ed": "订阅未成功。\n你仍可获取 Pocket+ Pro。", "ta": "获取 Pocket+ Pro", "dl": "下载 Pocket+", "title": "立享 Pocket+ Lifetime Pro 九折专属优惠", "desc": "填写邮箱，即可领取专属 10% 折扣码，适用于 Pocket+ Lifetime Pro 许可。", "label": "电子邮箱", "ph": "输入电子邮箱地址", "go": "领取 10% 折扣码", "skip": "不用了，查看价格", "priv": "我们仅使用你的邮箱发送折扣码和不定期的 Pocket+ 动态。", "link": "隐私政策", "bad": "请输入有效的电子邮箱地址。", "err": "我们未能完成订阅。你仍然可以获取 Pocket+ Pro。", "sent": "请查收邮件:10% 折扣码已发送。", "cb": "我同意就促销活动和产品更新与我联系。", "cbreq": "请勾选复选框以获取折扣码。", "ph2": "再次输入电子邮箱", "mm": "两次输入的邮箱地址不一致。", "dt": "一切就绪", "dd": "结账时使用你的 10% 折扣码。", "aq": "下载没有开始？", "ab": "查看价格", "close": "关闭", "w": "你是从哪里了解到 Pocket+ 的?", "g": ["社交媒体", "AI 助手", "搜索引擎"], "ot": "其他", "ch": "请选择"}, "vi": {"off": "GIẢM 10%", "ok": "Hãy kiểm tra hộp thư!", "okd": "Mã giảm giá 10% của bạn đang được gửi tới", "eh": "Ôi, tiếc quá!", "ed": "Chúng tôi chưa hoàn tất được việc đăng ký của bạn.\nNhưng bạn vẫn có thể lấy Pocket+ Pro.", "ta": "Lấy Pocket+ Pro", "dl": "Tải Pocket+", "title": "Nhận ngay ưu đãi giảm 10% cho Pocket+ Lifetime Pro", "desc": "Để lại email để nhận mã giảm 10% dành riêng cho giấy phép Pocket+ Lifetime Pro.", "label": "Địa chỉ email", "ph": "Email của bạn", "go": "Nhận mã giảm 10%", "skip": "Thôi, xem bảng giá", "priv": "Chúng tôi chỉ dùng email của bạn để gửi mã và thỉnh thoảng gửi tin tức về Pocket+.", "link": "Chính sách quyền riêng tư", "bad": "Vui lòng nhập một địa chỉ email hợp lệ.", "err": "Chúng tôi chưa hoàn tất được việc đăng ký của bạn. Bạn vẫn có thể lấy Pocket+ Pro.", "sent": "Hãy kiểm tra hộp thư: mã giảm 10% của bạn đang trên đường tới.", "cb": "Tôi đồng ý nhận liên hệ về khuyến mãi và cập nhật sản phẩm.", "cbreq": "Vui lòng đánh dấu vào ô để nhận mã.", "ph2": "Nhập lại địa chỉ email", "mm": "Hai địa chỉ email không khớp nhau.", "dt": "Mọi thứ đã sẵn sàng", "dd": "Hãy dùng mã giảm 10% khi thanh toán.", "aq": "Chưa thấy tải xuống?", "ab": "Xem bảng giá", "close": "Đóng", "w": "Bạn biết đến Pocket+ từ đâu?", "g": ["Mạng xã hội", "Trợ lý AI", "Công cụ tìm kiếm"], "ot": "Khác", "ch": "Chọn"}}, URL_ = "https://pocketplus-subscribe.ferdicildiz.workers.dev/";
+    const lang = (document.documentElement.lang || 'en').toLowerCase().split('-')[0];
+    const t = T[lang] || T.en;
+    const CK = 'pp_sub', YEAR = 31536e3;
+    const APP = /[?&]offer=app\b/.test(location.search);   // uygulama içi duyurudan gelen: kart hemen açılır, e-posta zorunlu ("Just download" ve kaynak sorusu yok), kaynak free_app
+    const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const local = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);   // yerelde 30 gün gizleme yok: her denemede çıksın
+    const seen = () => {
+      if (local || APP) return false;
+      if (document.cookie.split('; ').some((c) => c.indexOf(CK + '=') === 0)) return true;
+      try { if (localStorage.getItem('dl_form_sub')) return true; const k = +localStorage.getItem('dl_form_skip'); return !!(k && Date.now() - k < 30 * 864e5); } catch (e) { return false; }   // eski yöntemle kaydolanlar ve 30 gün içinde atlayanlar tanınsın
+    };
+    const mark = () => {
+      try { document.cookie = CK + '=1; max-age=' + YEAR + '; path=/; SameSite=Lax' + (location.protocol === 'https:' ? '; Secure' : ''); } catch (e) {}
+      try { localStorage.setItem('dl_form_sub', String(Date.now())); } catch (e) {}
+    };
+    const push = (ev) => { try { (window.dataLayer = window.dataLayer || []).push({event: ev, page_path: location.pathname, page_lang: lang}); } catch (e) {} };
+    const EMAIL_RE = /^[^@\s]{1,64}@[^@\s]{1,255}\.[^@\s]{2,}$/;
+    let shown = false, href = '', lastHref = '', busy = false, blank = false, lastBlank = false;
+    const st = document.createElement('style');
+    st.textContent = '.dlf button:focus-visible,.dlf input[type=checkbox]:focus-visible,.dlf a:focus-visible{outline:2px solid #ffc02e;outline-offset:2px}.dlf input:not([type=checkbox]):focus-visible,.dlf select:focus-visible{outline:none;border-color:#ffc02e!important}.dlf input[type=checkbox][aria-invalid=true]{outline:2px solid #ff6b5e;outline-offset:2px}.dlf input[aria-invalid=true]:not([type=checkbox]),.dlf input[aria-invalid=true]:not([type=checkbox]):focus-visible{border-color:#ff6b5e!important}.dlf input::placeholder{color:rgba(255,255,255,.5)}.dlf button:disabled{opacity:.6;cursor:default}';
+    document.head.appendChild(st);
+    const show = () => {
+      if (shown || seen() || !document.body) return;
+      shown = true;
+      const veil = document.createElement('div');
+      veil.style.cssText = 'position:fixed;inset:0;z-index:2147481000;background:rgba(8,6,16,.55);opacity:0;transition:' + (reduce ? 'none' : 'opacity .6s ease');
+      const card = document.createElement('div');
+      card.className = 'dlf';
+      card.setAttribute('role', 'dialog');
+      card.setAttribute('aria-modal', 'true');
+      card.setAttribute('aria-labelledby', 'dlf-t');
+      card.setAttribute('aria-describedby', 'dlf-d');
+      card.style.cssText = 'position:fixed;left:50%;top:50%;z-index:2147482000;width:min(420px,calc(100vw - 32px));max-height:calc(100vh - 32px);overflow:auto;box-sizing:border-box;padding:26px 28px 24px;border-radius:22px;background:rgba(24,19,38,.96);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);border:1px solid rgba(255,255,255,.16);box-shadow:0 24px 80px rgba(0,0,0,.55);font:14px/1.45 system-ui,sans-serif;color:#fff;opacity:0;transform:translate(-50%,calc(-50% + 12px));transition:' + (reduce ? 'none' : 'opacity .6s ease,transform .6s ease');
+      const close = document.createElement('button');
+      close.type = 'button'; close.setAttribute('aria-label', t.close); close.textContent = '\u00d7';
+      close.style.cssText = 'position:absolute;top:12px;right:14px;width:32px;height:32px;border:0;border-radius:8px;background:none;color:rgba(255,255,255,.65);font:22px/1 system-ui,sans-serif;cursor:pointer';
+      const glowBox = document.createElement('div');   // Figma: opak #171225 zemin üstünde 2 bulanık #FFC02E elips (Ellipse 4: difference, Ellipse 5: color-dodge), %40, blur 50
+      glowBox.setAttribute('aria-hidden', 'true');
+      glowBox.style.cssText = 'position:absolute;left:0;top:0;right:0;bottom:0;border-radius:21px;overflow:hidden;isolation:isolate;z-index:-1;background:#171225;pointer-events:none';
+      const glows = [];
+      const mkGlow = (cy, rx, ry, mode) => {
+        const g = document.createElement('div');
+        g.style.cssText = 'position:absolute;left:50%;top:' + (cy - ry) + 'px;width:' + (rx * 2) + 'px;height:' + (ry * 2) + 'px;margin-left:' + (-rx) + 'px;border-radius:50%;background:#ffc02e;opacity:.4;filter:blur(50px);mix-blend-mode:' + mode;
+        glowBox.appendChild(g); glows.push(g);
+      };
+      mkGlow(28, 104.97, 54.7, 'difference'); mkGlow(8.65, 214.73, 35.35, 'color-dodge');
+      const setGlow = (c) => glows.forEach((g) => { g.style.background = c; });   // başarı: yeşil #18AC47, hata: kırmızı #8A1717
+      const head = document.createElement('div');
+      head.style.cssText = 'position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:0;margin:0 0 10px';
+      const gift = document.createElement('div');
+      gift.setAttribute('aria-hidden', 'true');
+      gift.style.cssText = 'width:60px;height:65px;line-height:0;margin:0 0 10px';
+      gift.innerHTML = '<svg width="60" height="65" viewBox="0 0 60 65" fill="none" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="dlfg1" x1="29.9102" y1="32.4531" x2="29.9102" y2="64.9062" gradientUnits="userSpaceOnUse"><stop stop-color="#FFC02E"/><stop offset="1" stop-color="#FF8689"/></linearGradient><linearGradient id="dlfg2" x1="29.9102" y1="32.4531" x2="29.9102" y2="64.9062" gradientUnits="userSpaceOnUse"><stop stop-color="#FFC02E"/><stop offset="1" stop-color="#FF8689"/></linearGradient><path id="dlfp" d="M4.08691 56.793V38.75H26.7617V64.9062H12.4727C9.82878 64.9062 7.77018 64.21 6.29688 62.8174C4.82357 61.4248 4.08691 59.4167 4.08691 56.793ZM33.0283 64.9062V38.75H55.7334V56.793C55.7334 59.4167 54.9967 61.4248 53.5234 62.8174C52.0501 64.21 49.9915 64.9062 47.3477 64.9062H33.0283ZM0 29.6377V23.3105C0 21.2721 0.565104 19.7585 1.69531 18.7695C2.82552 17.7806 4.36947 17.2861 6.32715 17.2861H11.625C10.7572 16.4183 10.071 15.4193 9.56641 14.2891C9.08203 13.1387 8.83984 11.8874 8.83984 10.5352C8.83984 8.49675 9.33431 6.69043 10.3232 5.11621C11.3122 3.52181 12.6341 2.27051 14.2891 1.3623C15.9642 0.454102 17.821 0 19.8594 0C22.1803 0 24.249 0.635742 26.0654 1.90723C27.902 3.17871 29.1836 4.99512 29.9102 7.35645C30.6367 4.99512 31.9082 3.17871 33.7246 1.90723C35.5612 0.635742 37.6299 0 39.9307 0C41.9691 0 43.8258 0.454102 45.501 1.3623C47.1761 2.27051 48.5081 3.52181 49.4971 5.11621C50.486 6.69043 50.9805 8.49675 50.9805 10.5352C50.9805 11.8874 50.7282 13.1387 50.2236 14.2891C49.7393 15.4193 49.0632 16.4183 48.1953 17.2861H53.4932C55.5114 17.2861 57.0654 17.7806 58.1553 18.7695C59.2653 19.7585 59.8203 21.2721 59.8203 23.3105V29.6377C59.8203 31.3734 59.3359 32.665 58.3672 33.5127C57.4186 34.3604 56.0866 34.7842 54.3711 34.7842H33.0283V17.2861H37.4785C39.7591 17.2861 41.515 16.7008 42.7461 15.5303C43.9974 14.3395 44.623 12.9368 44.623 11.3223C44.623 9.72786 44.1286 8.47656 43.1396 7.56836C42.1709 6.66016 40.8792 6.20605 39.2646 6.20605C37.5492 6.20605 36.0758 6.8418 34.8447 8.11328C33.6338 9.38477 33.0283 11.0599 33.0283 13.1387V17.2861H26.7617V13.1387C26.7617 11.0599 26.1562 9.38477 24.9453 8.11328C23.7344 6.8418 22.2712 6.20605 20.5557 6.20605C18.9411 6.20605 17.6393 6.66016 16.6504 7.56836C15.6615 8.47656 15.167 9.72786 15.167 11.3223C15.167 12.9368 15.7926 14.3395 17.0439 15.5303C18.2952 16.7008 20.0612 17.2861 22.3418 17.2861H26.7617V34.7842H5.41895C3.72363 34.7842 2.3916 34.3604 1.42285 33.5127C0.474284 32.665 0 31.3734 0 29.6377Z"/></defs><use href="#dlfp" fill="url(#dlfg1)"/><use href="#dlfp" fill="url(#dlfg2)" style="mix-blend-mode:overlay"/></svg>';
+      const big = document.createElement('p');
+      big.textContent = t.off;
+      big.style.cssText = 'margin:0;font:600 32px/1.1 system-ui,sans-serif;color:#ffc337;white-space:nowrap';
+      const h = document.createElement('h2');
+      h.id = 'dlf-t'; h.textContent = 'Pocket+ Lifetime Pro'; h.setAttribute('aria-label', t.title);
+      h.style.cssText = 'margin:0;font:600 22px/1.25 system-ui,sans-serif;color:#fff';
+      head.append(gift, big, h);
+      const d = document.createElement('p');
+      d.id = 'dlf-d'; d.textContent = t.desc;
+      d.style.cssText = 'margin:0 0 18px;font-size:15px;line-height:1.5;color:rgba(255,255,255,.75);text-align:center;white-space:pre-line;text-wrap:balance';
+      const form = document.createElement('form');
+      form.noValidate = true;
+      const lab = document.createElement('label');
+      lab.htmlFor = 'dlf-e'; lab.textContent = t.label;
+      lab.style.cssText = 'position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap';
+      const em = document.createElement('input');
+      em.id = 'dlf-e'; em.type = 'email'; em.name = 'email'; em.autocomplete = 'email'; em.inputMode = 'email'; em.required = true; em.placeholder = t.ph;
+      em.setAttribute('aria-describedby', 'dlf-m1');
+      em.style.cssText = 'width:100%;box-sizing:border-box;padding:14px 16px;margin:0 0 10px;border-radius:12px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#fff;font:16px system-ui,sans-serif';
+      const em2 = document.createElement('input');
+      em2.id = 'dlf-e2'; em2.type = 'email'; em2.name = 'email2'; em2.autocomplete = 'off'; em2.inputMode = 'email'; em2.placeholder = t.ph2;
+      em2.setAttribute('aria-label', t.ph2); em2.setAttribute('aria-describedby', 'dlf-m2');
+      em2.style.cssText = em.style.cssText;
+      em2.addEventListener('paste', (e) => e.preventDefault());   // yapıştırma kapalı: yazım hatasını yakalamak için ikinci kez elle yazılmalı
+      const mkErr = (id) => { const e = document.createElement('p'); e.id = id; e.setAttribute('role', 'alert'); e.style.cssText = 'display:none;margin:-4px 0 10px;font-size:13px;line-height:1.4;color:#ff9a90'; return e; };
+      const setErr = (inp, e, text) => { if (text) { inp.setAttribute('aria-invalid', 'true'); e.textContent = text; e.style.display = 'block'; } else { inp.removeAttribute('aria-invalid'); e.style.display = 'none'; } };   // her hata kendi alanının altında
+      const err1 = mkErr('dlf-m1'), err2 = mkErr('dlf-m2'), errCb = mkErr('dlf-m3');
+      em.addEventListener('input', () => setErr(em, err1, ''));
+      em2.addEventListener('input', () => setErr(em2, err2, ''));
+      const cbw = document.createElement('label');
+      cbw.style.cssText = 'display:flex;gap:10px;align-items:flex-start;margin:0 0 12px;font-size:13.5px;line-height:1.45;color:rgba(255,255,255,.78);cursor:pointer';
+      const cb = document.createElement('input');
+      cb.type = 'checkbox'; cb.name = 'consent';
+      cb.style.cssText = 'margin:2px 0 0;width:18px;height:18px;flex:none;accent-color:#ffc02e;cursor:pointer';
+      cbw.append(cb, document.createTextNode(t.cb));
+      cb.addEventListener('change', () => setErr(cb, errCb, ''));
+      const sl = document.createElement('label');
+      sl.htmlFor = 'dlf-s'; sl.textContent = t.w;
+      sl.style.cssText = 'display:block;margin:2px 0 6px;font-size:13.5px;line-height:1.4;color:rgba(255,255,255,.78)';
+      const sr = document.createElement('select');
+      sr.id = 'dlf-s'; sr.name = 'source'; sr.setAttribute('aria-label', t.w);
+      sr.style.cssText = 'width:100%;box-sizing:border-box;padding:14px 40px 14px 16px;margin:0 0 10px;border-radius:12px;border:1px solid rgba(255,255,255,.25);background-color:rgba(255,255,255,.08);color:#fff;font:16px system-ui,sans-serif;appearance:none;-webkit-appearance:none;cursor:pointer;text-overflow:ellipsis;white-space:nowrap;overflow:hidden;color-scheme:dark;background-image:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2712%27 height=%277%27%3E%3Cpath d=%27M1 1l5 5 5-5%27 fill=%27none%27 stroke=%27%23fff%27 stroke-width=%271.6%27/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center';
+      const o0 = document.createElement('option');
+      o0.value = ''; o0.textContent = t.w; o0.selected = true; o0.style.cssText = 'background:#181326;color:#fff';
+      sr.appendChild(o0);
+      const SRC = [['social', [['reddit', 'Reddit'], ['facebook', 'Facebook'], ['instagram', 'Instagram'], ['x', 'X (Twitter)'], ['youtube', 'YouTube'], ['threads', 'Threads'], ['bluesky', 'Bluesky'], ['other', 0]]], ['ai', [['chatgpt', 'ChatGPT'], ['claude', 'Claude'], ['perplexity', 'Perplexity'], ['metaai', 'Meta AI'], ['gemini', 'Gemini'], ['other', 0]]], ['search', [['google', 'Google'], ['bing', 'Bing'], ['yandex', 'Yandex'], ['duckduckgo', 'DuckDuckGo'], ['other', 0]]]];
+      SRC.forEach((grp, gi) => {
+        const og = document.createElement('optgroup');
+        og.label = t.g[gi];
+        grp[1].forEach((it) => { const o = document.createElement('option'); o.value = grp[0] + '_' + it[0]; o.textContent = it[1] || t.ot; o.style.cssText = 'background:#181326;color:#fff'; og.appendChild(o); });
+        sr.appendChild(og);
+      });
+      const hp = document.createElement('input');
+      hp.type = 'text'; hp.name = 'website'; hp.tabIndex = -1; hp.autocomplete = 'off'; hp.setAttribute('aria-hidden', 'true'); hp.style.cssText = 'position:absolute;left:-9999px;opacity:0';
+      const btn = 'width:100%;box-sizing:border-box;min-height:48px;padding:12px 18px;border-radius:12px;font:600 16px/1.25 system-ui,sans-serif;cursor:pointer;text-align:center;white-space:normal;';
+      const go = document.createElement('button');
+      go.type = 'submit'; go.textContent = t.go;
+      go.style.cssText = btn + 'border:0;background:#ffc02e;color:#000;margin:0';
+      go.style.marginBottom = '0';
+      const skip = document.createElement('button');
+      skip.type = 'button'; skip.textContent = t.skip;
+      skip.style.cssText = btn + 'border:1px solid rgba(255,255,255,.25);background:none;color:#fff;margin:10px 0 0';
+      form.append(lab, em, err1, em2, err2, ...(APP ? [] : [sr]), hp, cbw, errCb, go, ...(APP ? [] : [skip]));
+      card.append(glowBox, close, head, d, form);
+      const gone = () => { shown = false; document.removeEventListener('keydown', onKey); card.style.opacity = '0'; veil.style.opacity = '0'; setTimeout(() => { card.remove(); veil.remove(); }, reduce ? 0 : 650); try { if (last && last.isConnected) last.focus(); } catch (e) {} };
+      const dismiss = () => { if (busy) return; href = ''; push('dl_form_dismiss'); gone(); };   // X ya da Esc: indirme başlamaz, çerez konmaz, sonraki tıklamada kart yine çıkar
+      const start = () => { if (href) { const h2 = href, nb = blank; lastHref = h2; lastBlank = nb; href = ''; push('dl_form_download'); setTimeout(() => { if (nb) window.open(h2, '_blank', 'noopener'); else location.href = h2; }, 150); } };   // Windows (Microsoft Store) yeni sekmede açılır   // href = fiyat bölümü (#pricing)
+      const OKI = '<svg width="47.5312" height="46.4625" viewBox="0 0 47.5312 46.4625" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><g id="Title"><use xlink:href="#dlfok" fill="url(#dlfokg1)"/><use xlink:href="#dlfok" fill="url(#dlfokg2)" style="mix-blend-mode:overlay"/></g><defs><linearGradient id="dlfokg1" x1="23.7656" y1="23.2313" x2="23.7656" y2="46.4625" gradientUnits="userSpaceOnUse"><stop stop-color="#1AE95B"/><stop offset="1" stop-color="#86B7FF"/></linearGradient><linearGradient id="dlfokg2" x1="23.7656" y1="23.2313" x2="23.7656" y2="46.4625" gradientUnits="userSpaceOnUse"><stop stop-color="#1AE95B"/><stop offset="1" stop-color="#86B7FF"/></linearGradient><path id="dlfok" d="M18.2812 46.4625C16.9313 46.4625 15.7781 45.8813 14.8219 44.7188L1.06875 27.6188C0.69375 27.1688 0.421875 26.7375 0.253125 26.325C0.084375 25.8938 0 25.4531 0 25.0031C0 24.0094 0.328125 23.1844 0.984375 22.5281C1.65938 21.8719 2.5125 21.5438 3.54375 21.5438C4.70625 21.5438 5.68125 22.0594 6.46875 23.0906L18.1688 37.9969L40.95 1.85625C41.3813 1.18125 41.8313 0.703125 42.3 0.421875C42.7875 0.140625 43.3875 0 44.1 0C45.1125 0 45.9375 0.31875 46.575 0.95625C47.2125 1.59375 47.5312 2.41875 47.5312 3.43125C47.5312 3.80625 47.4656 4.2 47.3344 4.6125C47.2031 5.025 46.9969 5.45625 46.7156 5.90625L21.7406 44.6344C20.9344 45.8531 19.7812 46.4625 18.2812 46.4625Z"/></defs></svg>', ERI = '<svg width="44.8439" height="40.7327" viewBox="0 0 44.8439 40.7327" fill="none" xmlns="http://www.w3.org/2000/svg"><path id="dlfer" d="M6.09984 40.7327C4.86349 40.7327 3.78354 40.4571 2.86 39.9059C1.95135 39.3697 1.2438 38.6398 0.737344 37.7163C0.245781 36.7927 0 35.7723 0 34.6552C0 33.5678 0.283021 32.54 0.849062 31.5717L17.1823 3.06109C17.7633 2.04818 18.523 1.28849 19.4614 0.782031C20.3998 0.260677 21.383 0 22.4108 0C23.4386 0 24.4217 0.260677 25.3602 0.782031C26.2986 1.28849 27.0657 2.04818 27.6616 3.06109L43.9948 31.5494C44.2779 32.0558 44.4864 32.5697 44.6205 33.0911C44.7694 33.6124 44.8439 34.1338 44.8439 34.6552C44.8439 35.7723 44.5907 36.7927 44.0842 37.7163C43.5927 38.6398 42.8851 39.3697 41.9616 39.9059C41.0529 40.4571 39.9804 40.7327 38.7441 40.7327H6.09984ZM6.61375 36.465H38.2302C38.8558 36.465 39.3473 36.249 39.7048 35.817C40.0772 35.3999 40.2634 34.9158 40.2634 34.3647C40.2634 33.9774 40.1666 33.605 39.973 33.2475L24.1313 5.51891C23.9525 5.1912 23.7067 4.95286 23.3939 4.80391C23.0811 4.64005 22.7534 4.55813 22.4108 4.55813C22.0831 4.55813 21.7554 4.6326 21.4277 4.78156C21.1148 4.93052 20.8616 5.16885 20.668 5.49656L4.84859 33.2028C4.74432 33.3965 4.66984 33.5976 4.62516 33.8061C4.59536 34.0146 4.58047 34.2008 4.58047 34.3647C4.58047 34.9158 4.75922 35.3999 5.11672 35.817C5.48911 36.249 5.98812 36.465 6.61375 36.465ZM22.4331 25.9634C21.1521 25.9634 20.4892 25.3229 20.4445 24.0419L20.1541 14.1213C20.1243 13.4658 20.3254 12.937 20.7573 12.5348C21.1893 12.1178 21.7405 11.9092 22.4108 11.9092C23.0811 11.9092 23.6397 12.1178 24.0866 12.5348C24.5334 12.9519 24.742 13.4882 24.7122 14.1436L24.377 24.0195C24.3323 25.3155 23.6844 25.9634 22.4331 25.9634ZM22.4331 33.0241C21.733 33.0241 21.1297 32.8006 20.6233 32.3538C20.1317 31.9069 19.8859 31.3408 19.8859 30.6556C19.8859 29.9704 20.1317 29.4044 20.6233 28.9575C21.1148 28.5106 21.7181 28.2872 22.4331 28.2872C23.1481 28.2872 23.7514 28.5106 24.243 28.9575C24.7494 29.4044 25.0027 29.9704 25.0027 30.6556C25.0027 31.3557 24.7494 31.9292 24.243 32.3761C23.7514 32.8081 23.1481 33.0241 22.4331 33.0241Z" fill="url(#dlferg)"/><defs><linearGradient id="dlferg" x1="22.422" y1="20.3663" x2="22.422" y2="40.7327" gradientUnits="userSpaceOnUse"><stop stop-color="#E91A32"/><stop offset="1" stop-color="#E91A51"/></linearGradient></defs></svg>';
+      let res = null;
+      const showRes = (kind, email) => {   // başarı / hata görünümü (Figma): form gizlenir, yerine ikon + başlık + açıklama + sarı düğme
+        busy = false;
+        if (res) res.remove();
+        head.style.display = 'none'; d.style.display = 'none'; form.style.display = 'none';
+        setGlow(kind === 'ok' ? '#18ac47' : '#8a1717');
+        res = document.createElement('div');
+        const ico = document.createElement('div');
+        ico.setAttribute('aria-hidden', 'true');
+        ico.style.cssText = 'line-height:0;margin:0 0 10px';
+        ico.innerHTML = kind === 'ok' ? OKI : ERI;
+        const ttl = document.createElement('p');
+        ttl.setAttribute('role', kind === 'ok' ? 'status' : 'alert');
+        ttl.textContent = kind === 'ok' ? t.ok : t.eh;
+        ttl.style.cssText = 'margin:0 0 10px;font:600 22px/1.25 system-ui,sans-serif;color:' + (kind === 'ok' ? '#27f0b6' : '#fff');
+        const dsc = document.createElement('p');
+        dsc.style.cssText = 'margin:0;font-size:15px;line-height:22px;color:rgba(255,255,255,.75);white-space:pre-line;text-wrap:balance';
+        dsc.textContent = kind === 'ok' ? t.okd : t.ed;
+        const top = document.createElement('div');
+        top.style.cssText = 'position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;margin:0 0 18px';
+        top.append(ico, ttl, dsc);
+        if (kind === 'ok') {
+          const em3 = document.createElement('p');
+          em3.textContent = email;
+          em3.style.cssText = 'margin:5px 0 0;font:700 19px/22px system-ui,sans-serif;color:rgba(255,255,255,.75);word-break:break-all';
+          top.appendChild(em3);
+        }
+        const act = document.createElement('a');
+        act.style.cssText = btn + 'display:flex;align-items:center;justify-content:center;border:0;background:#ffc02e;color:#000;text-decoration:none;margin:0;position:relative';
+        if (kind === 'ok') {
+          const pr = /#pricing$/.test(lastHref);
+          act.href = lastHref || 'https://github.com/FerdiCildiz/pocket-plus/releases/latest/download/PocketPlus.zip';
+          if (lastBlank) { act.target = '_blank'; act.rel = 'noopener'; }
+          act.textContent = pr ? t.ab : t.dl;
+          act.onclick = () => { push('dl_form_retry'); if (pr) gone(); };
+        } else {
+          act.href = href || '#pricing';   // hata: "Get Pocket+ Pro" fiyat bölümüne gider (Figma)
+          act.textContent = t.ta;
+          act.onclick = () => { push('dl_form_retry'); gone(); };
+        }
+        res.append(top, act);
+        card.appendChild(res);
+        push(kind === 'ok' ? 'dl_form_done' : 'dl_form_error_view');
+        try { act.focus({preventScroll: true}); } catch (e) {}
+      };
+      const onKey = (e) => {
+        if (e.key === 'Escape') { dismiss(); return; }
+        if (e.key !== 'Tab') return;
+        const f = card.querySelectorAll('button:not(:disabled),input:not([tabindex="-1"]),select,a[href]');
+        if (!f.length) return;
+        const a = f[0], z = f[f.length - 1];
+        if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); }
+        else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); }
+      };
+      close.onclick = dismiss;
+      skip.onclick = () => { if (busy) return; try { localStorage.setItem('dl_form_skip', String(Date.now())); } catch (e) {} push('dl_form_skip'); start(); gone(); };
+      form.onsubmit = (e) => {
+        e.preventDefault();
+        if (busy) return;
+        const v = em.value.trim();
+        if (hp.value) return;
+        setErr(em, err1, ''); setErr(em2, err2, ''); setErr(cb, errCb, '');
+        let first = null;
+        if (!EMAIL_RE.test(v)) { setErr(em, err1, t.bad); first = em; }
+        else if (em2.value.trim().toLowerCase() !== v.toLowerCase()) { setErr(em2, err2, t.mm); first = em2; }
+        if (!cb.checked) { setErr(cb, errCb, t.cbreq); first = first || cb; }   // kod için iletişim onayı şart
+        if (first) { first.focus(); return; }
+        busy = true; go.disabled = true; skip.disabled = true; cb.disabled = true; em.readOnly = true; em2.readOnly = true; sr.disabled = true;
+        push('dl_form_attempt');
+        const finish = (ok) => {
+          if (ok) mark();
+          push(ok ? 'dl_form_submit' : 'dl_form_error');
+          if (!ok) { showRes('err'); return; }   // hata: indirme başlamaz, "Try again" forma döner
+          start();
+          showRes('ok', v);
+        };
+        const ctl = window.AbortController ? new AbortController() : null;
+        const to = setTimeout(() => { if (ctl) ctl.abort(); }, 8000);
+        fetch(URL_, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({email: v, source: APP ? 'free_app' : sr.value, lang: lang, page: location.pathname, consent: cb.checked}), signal: ctl ? ctl.signal : undefined})
+          .then((r) => { clearTimeout(to); finish(r.ok); })
+          .catch(() => { clearTimeout(to); finish(false); });
+      };
+      const last = document.activeElement;
+      document.body.append(veil, card);
+      document.addEventListener('keydown', onKey);
+      setTimeout(() => { veil.style.opacity = '1'; card.style.opacity = '1'; card.style.transform = 'translate(-50%,-50%)'; }, 50);
+      setTimeout(() => { try { em.focus({preventScroll: true}); } catch (e) {} }, reduce ? 0 : 300);
+      push('dl_form_view');
+      const demo = (location.search.match(/[?&]dlform=(ok|err)/) || [])[1];   // yerel test: ?dlform=ok ve ?dlform=err doğrudan başarı / hata ekranını açar
+      if (demo) setTimeout(() => showRes(demo, 'ferdicildiz@gmail.com'), 1000);
+    };
+    document.addEventListener('click', (e) => {
+      const a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+      if (!a) return;
+      let u; try { u = new URL(a.getAttribute('href'), location.href); } catch (err) { return; }
+      const isDl = (u.hostname === 'github.com' && u.pathname.indexOf('/releases/latest/download/') !== -1) || u.hostname === 'apps.microsoft.com';   // macOS zip ve Windows (Microsoft Store)
+      if (isDl && !APP && !seen() && !shown) { e.preventDefault(); href = u.href; blank = a.target === '_blank'; show(); }   // İndirme düğmeleri: kart açılır, sonra indirme başlar. Get Pro düğmeleri doğrudan fiyatlara gider
+    }, true);
+    if (APP) lastHref = '#pricing';
+    if (APP || /[?&]dlform=(1|ok|err)\b/.test(location.search)) setTimeout(show, 600);   // yerel test: ?dlform=1 (indirme başlatmaz)
+  })();
+</script>
+<script>
+  // Windows masaüstünde tüm indirme düğmeleri Microsoft Store'a gider (yeni sekme). Apple ikonu (a.os) ve telefonlar zip'te kalır.
+  (() => {
+    if (!/Windows/i.test(navigator.userAgent) || /Phone|Mobile/i.test(navigator.userAgent)) return;
+    const S = 'https://apps.microsoft.com/detail/9pf95668ftwf';
+    const run = () => document.querySelectorAll('a[href*="PocketPlus.zip"]').forEach((a) => {
+      if (a.classList.contains('os')) return;
+      a.href = S; a.target = '_blank'; a.rel = 'noopener'; a.setAttribute('data-umami-event', 'download-windows');
+    });
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@200;300;400;500;600;700&display=swap">
+<link rel="stylesheet" href="/hero.css?v=4bf208af">
+<link rel="stylesheet" href="/sections.css?v=67f008cc">
+<link rel="stylesheet" href="/features.css?v=d0455854">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Pocket+", "alternateName": "Pocket Control", "isAccessibleForFree": true, "url": "https://pocketplus.app/", "image": "https://pocketplus.app/assets/og.jpg?v=377400e0", "operatingSystem": "macOS 15 or later", "applicationCategory": "MultimediaApplication", "inLanguage": "en", "description": "The ultimate Mac and Windows app for your DJI Osmo Pocket 2, 3, 4 or 4P. Steer the gimbal, zoom, track your face and record, even live in Zoom or OBS. Free.", "offers": [{"@type": "Offer", "name": "Free", "price": "0", "priceCurrency": "USD"}, {"@type": "Offer", "name": "Pro Lifetime (one-time)", "price": "79.99", "priceCurrency": "USD", "url": "https://pocketplus.app/#pricing"}, {"@type": "Offer", "name": "Pro Annual", "price": "49.99", "priceCurrency": "USD", "url": "https://pocketplus.app/#pricing"}], "author": {"@id": "https://pocketplus.app/about/#ferdi"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "@id": "https://pocketplus.app/#org", "name": "Pocket+", "url": "https://pocketplus.app/", "logo": "https://pocketplus.app/assets/icon.png", "founder": {"@id": "https://pocketplus.app/about/#ferdi"}, "sameAs": ["https://github.com/FerdiCildiz/pocket-plus", "https://instagram.com/pocketplus.app", "https://youtube.com/@pocketplusapp", "https://mastodon.social/@pocketplus"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "@id": "https://pocketplus.app/#site", "name": "Pocket+", "url": "https://pocketplus.app/", "inLanguage": "en", "publisher": {"@id": "https://pocketplus.app/#org"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "en", "url": "https://pocketplus.app/", "mainEntity": [{"@type": "Question", "name": "Which cameras does it work with?", "acceptedAnswer": {"@type": "Answer", "text": "Pocket+ works with the DJI Osmo Pocket 2, 3, 4 and 4P, connected over USB-C in Webcam mode. It's developed and tested mostly on the Pocket 3. You need macOS 15 Sequoia or later on an Apple Silicon Mac. Intel Macs haven't been tested. On Windows you need Windows 10 version 1809 or later (Windows 11 works too), on x64 or ARM64 processors."}}, {"@type": "Question", "name": "Is Pocket+ free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Recording up to 1080p, photos, the joystick, zoom and face tracking are free. Pro is $9.99 a month, $49.99 a year or a one-time $79.99, with no account, and adds 4K, LUTs, scenes, auto frame and more."}}, {"@type": "Question", "name": "What does Pro add?", "acceptedAnswer": {"@type": "Answer", "text": "Pro adds 4K recording, built-in and custom LUTs, custom scenes, auto framing, vertical recording and virtual camera support, among other things. Everything in Free stays free."}}, {"@type": "Question", "name": "Is Pro a subscription?", "acceptedAnswer": {"@type": "Answer", "text": "You choose. Pro Monthly and Pro Annual renew until you cancel, and you can cancel any time. Pro Lifetime is a single payment that never renews. There's no account to create: your license key arrives by email."}}, {"@type": "Question", "name": "Can I use one license on both Mac and Windows?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. One Pro license activates Pro on 1 Mac and 1 Windows PC, with the same license key."}}, {"@type": "Question", "name": "Will I get future updates?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Pocket+ checks for updates inside the app, and your Pro plan includes them. Pro Lifetime includes all future updates, including major releases, with nothing more to pay."}}, {"@type": "Question", "name": "Can I use it with OBS or Google Meet?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Pocket+ controls the gimbal and zoom while OBS, Google Meet or a WhatsApp video call uses the camera, so you can steer it live."}}, {"@type": "Question", "name": "Is the app notarized?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Pocket+ is signed with an Apple Developer ID and notarized by Apple, so macOS opens it without a security warning. The app makes no network calls except update checks and license checks."}}]}</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@200;300;400;500;600;700&display=swap">
+<link rel="stylesheet" href="/newhome/newhero.css?v=a5d63469">
+</head>
+<body>
+
+<a class="nh-band" href="/#pricing"><span>Pro prices increase January 1.</span><span class="nh-bs">Save up to $50 today.</span><span class="nh-bt" data-d="d" aria-hidden="true" hidden></span><span aria-hidden="true">→</span></a><script>(function(){var b=document.querySelector('.nh-band'),c=b.querySelector('.nh-bt'),u=c.getAttribute('data-d'),end=new Date(2027,0,1).getTime();function p(n){return(n<10?'0':'')+n}function tick(){var t=end-Date.now();if(t<=0){b.hidden=true;document.documentElement.style.setProperty('--bandh','0px');return}var d=Math.floor(t/864e5);c.textContent=(d?d+u+' ':'')+p(Math.floor(t/36e5)%24)+':'+p(Math.floor(t/6e4)%60)+':'+p(Math.floor(t/1e3)%60);c.hidden=false;setTimeout(tick,1000-Date.now()%1000)}tick()})()</script>
+<header class="nav">
+    <div class="nav-bg" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <a class="brand rv" href="/"><img class="nh-logo" src="/assets/logo-full.svg" width="150" height="40" alt="Pocket+"></a>
+    <nav class="links rv" aria-label="Main">
+      <a href="/features/">Features</a>
+      <a href="/demo/">Interactive Demo</a>
+      <a href="/use-cases/">Use Cases</a>
+      <a href="/blog/">Blog</a>
+      <a href="/faq/">FAQ</a>
+      <a href="#pricing">Pricing</a>
+    </nav>
+    <div class="nav-cta rv">
+      <details class="dl-dd dl-end nav-lang"><summary class="btn btn-glass btn-sm" aria-label="Language"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18M4.6 7.4c4.7 1.6 10.1 1.6 14.8 0M4.6 16.6c4.7-1.6 10.1-1.6 14.8 0"/></svg></summary><div class="dl-menu"><a href="/" lang="en" hreflang="en" aria-current="page">English</a><a href="/tr/" lang="tr" hreflang="tr">Türkçe</a><a href="/de/" lang="de" hreflang="de">Deutsch</a><a href="/fr/" lang="fr" hreflang="fr">Français</a><a href="/es/" lang="es" hreflang="es">Español</a><a href="/pt/" lang="pt-BR" hreflang="pt-BR">Português</a><a href="/ja/" lang="ja" hreflang="ja">日本語</a><a href="/zh/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a><a href="/vi/" lang="vi" hreflang="vi">Tiếng Việt</a></div></details>
+      <details class="dl-dd dl-end"><summary class="btn btn-glass btn-sm"><span>Download</span><svg class="dl-chev" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="dl-menu"><a class="dl-opt os" href="https://github.com/FerdiCildiz/pocket-plus/releases/latest/download/PocketPlus.zip"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg><span>macOS</span></a><a class="dl-opt" href="https://apps.microsoft.com/detail/9pf95668ftwf" target="_blank" rel="noopener" data-umami-event="download-windows"><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M0 3.449 9.75 2.1v9.451H0m10.949-9.602L24 0v11.4H10.949M0 12.6h9.75v9.451L0 20.699M10.949 12.6H24V24l-12.9-1.801"/></svg><span>Windows</span></a></div></details>
+      <a class="btn btn-gold btn-sm hide-m" href="#pricing">Get Pro</a>
+      <button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mmenu"><img class="ic" style="--s:20px" src="/assets/ui/line.3.horizontal.png" alt=""></button>
+    </div>
+  </header>
+  <div class="mmenu" id="mmenu" hidden>
+    <a href="/features/">Features</a><a href="/demo/">Interactive Demo</a><a href="/use-cases/">Use Cases</a><a href="/blog/">Blog</a><a href="/faq/">FAQ</a><a href="/about/">About</a><a href="#pricing">Pricing</a>
+    <a class="btn btn-gold btn-lg" href="#pricing">Get Pro Version</a>
+  </div>
+<script>if(!/Mac|iPhone|iPad|iPod/.test(navigator.userAgent)){document.documentElement.classList.add('nh-inter');var l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap';document.head.appendChild(l)}</script>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<g id="i-battery"><rect x="2" y="7.5" width="17" height="9" rx="2.5"/><path d="M21.5 10.5v3"/><rect x="4" y="9.5" width="13" height="5" rx="1" fill="currentColor" stroke="none"/></g>
+<g id="i-drive"><path d="M4 14h16v4a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 18zM4 14l2.5-7h11L20 14"/><circle cx="16.5" cy="16.7" r=".6" fill="currentColor"/></g>
+<g id="i-refresh"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3M19.5 4.5v4h-4"/></g>
+<g id="i-folder"><path d="M3 7.5A1.5 1.5 0 0 1 4.5 6H9l2 2.5h8.5A1.5 1.5 0 0 1 21 10v7.5a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5z"/></g>
+<g id="i-gear"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="8.5"/></g>
+<g id="i-mic"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M6 11.5a6 6 0 0 0 12 0M12 17.5V21"/></g>
+<g id="i-pano"><path d="M3 8c6 2 12 2 18 0v8c-6-2-12-2-18 0z"/></g>
+<g id="i-sliders"><path d="M4 7h10M18 7h2M4 12h4M12 12h8M4 17h12M20 17h0"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="17" r="2"/></g>
+<g id="i-rect"><rect x="3" y="7" width="18" height="10" rx="2"/></g>
+<g id="i-port"><rect x="8" y="3" width="8" height="18" rx="2"/></g>
+<g id="i-plus"><path d="M12 5v14M5 12h14"/></g>
+<g id="i-minus"><path d="M5 12h14"/></g>
+<g id="i-up"><path d="M6 14l6-6 6 6"/></g>
+<g id="i-down"><path d="M6 10l6 6 6-6"/></g>
+<g id="i-left"><path d="M14 6l-6 6 6 6"/></g>
+<g id="i-right"><path d="M10 6l6 6-6 6"/></g>
+<g id="i-camera"><path d="M4 8.5A1.5 1.5 0 0 1 5.5 7H8l1.5-2h5L16 7h2.5A1.5 1.5 0 0 1 20 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 17.5z"/><circle cx="12" cy="13" r="3.5"/></g>
+<g id="i-face"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2M9 10v1.5M15 10v1.5M12 10v3.5h-1M9 16.2c1.8 1.2 4.2 1.2 6 0"/></g>
+<g id="i-web"><circle cx="12" cy="10" r="6.5"/><circle cx="12" cy="10" r="2.5"/><path d="M8 20.5h8M12 16.5v4"/></g>
+<g id="i-4k"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 20h8M8.5 8.5v3.5H11M11 8.5V14M13.5 8.5v5.5M13.5 11.5l2-3M13.5 11.5l2 2.5"/></g>
+<g id="i-grid"><path d="M8 4v16M16 4v16M4 8h16M4 16h16"/></g>
+<g id="i-lut"><circle cx="12" cy="12" r="8"/><path d="M4 12h16M5.5 8h13M5.5 16h13"/></g>
+<g id="i-expand"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/><rect x="9" y="9" width="6" height="6" rx="1"/></g>
+<g id="i-meter"><rect x="3.5" y="6" width="17" height="12" rx="2.5"/><circle cx="12" cy="12" r="2.5"/></g>
+<g id="i-rot"><path d="M19 11a7 7 0 0 0-12-4M5 4v4h4M5 13a7 7 0 0 0 12 4M19 20v-4h-4"/></g>
+</defs></svg>
+<section class="nh" id="top">
+  <div class="nh-holder" id="hholder"><div class="nh-pin">
+    <div class="nh-bgb" aria-hidden="true"></div>
+    <canvas class="nh-amb" id="nhamb" width="6" height="4" aria-hidden="true"></canvas>
+    <div class="nh-hd" id="nhhd"><div class="nh-hdt"><h2>Feature Highlights</h2><p>Discover the powerful features that take your DJI Osmo Pocket experience to the next level.</p></div><a class="nh-hdb" href="/features/">See all features</a></div>
+    <div class="nh-navw" id="nhnavw"><nav class="nh-nav" id="nhnav" aria-label="Feature videos"><button type="button" aria-label="Scenes" title="Scenes" data-dur="10.47" data-clip="scenes"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M12 8.6l1.1 2.3 2.5.3-1.8 1.7.5 2.5-2.3-1.2-2.3 1.2.5-2.5-1.8-1.7 2.5-.3z"/></svg><span class="nl">Scenes</span><i class="nbar"></i></button><button type="button" aria-label="Face tracking" title="Face tracking" data-dur="7.4" data-clip="face"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2M9 10v1.5M15 10v1.5M12 10v3.5h-1M9 16.2c1.8 1.2 4.2 1.2 6 0"/></svg><span class="nl">Face tracking</span><i class="nbar"></i></button><button type="button" aria-label="Auto framing" title="Auto framing" data-dur="6.07" data-clip="auto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/><rect x="9" y="9" width="6" height="6" rx="1"/></svg><span class="nl">Auto framing</span><i class="nbar"></i></button><button type="button" aria-label="Lens correction" title="Lens correction" data-dur="9.27" data-clip="wide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 6.5C9 8.8 15 8.8 20.5 6.5v11C15 15.2 9 15.2 3.5 17.5z"/></svg><span class="nl">Lens correction</span><i class="nbar"></i></button><button type="button" aria-label="4K recording" title="4K recording" data-dur="5.53" data-clip="4k"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="13" height="10" rx="2.5"/><path d="M16 11.5l5-3v7l-5-3z"/></svg><span class="nl">4K recording</span><i class="nbar"></i></button></nav><a class="nh-all" href="/features/">See all 17 Pro Features</a></div>
+<div class="nh-hstage" id="hstage">
+    <div class="nh-copy">
+      <h1>Your Osmo Pocket.<br>Under your control.</h1>
+      <p class="nh-sub">Control, frame and record directly from your Mac or Windows PC.</p>
+      <div class="nh-ctaw">
+        <div class="nh-cta">
+          <details class="dl-dd"><summary class="btn nh-dlb"><span>Download Free</span><svg class="dl-chev" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="dl-menu"><a class="dl-opt os" href="https://github.com/FerdiCildiz/pocket-plus/releases/latest/download/PocketPlus.zip"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg><span>macOS</span></a><a class="dl-opt" href="https://apps.microsoft.com/detail/9pf95668ftwf" target="_blank" rel="noopener" data-umami-event="download-windows"><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M0 3.449 9.75 2.1v9.451H0m10.949-9.602L24 0v11.4H10.949M0 12.6h9.75v9.451L0 20.699M10.949 12.6H24V24l-12.9-1.801"/></svg><span>Windows</span></a></div></details>
+          <a class="btn btn-gold" translate="no" href="#pricing">Get Pro, Save up to $50</a>
+        </div>
+        <p class="nh-note">One license. One Mac + one Windows PC.</p>
+      </div>
+    </div>
+    <div class="nh-compat">
+      <small>Compatible with</small>
+      <div class="nh-logos">
+<div class="nh-track">
+        <img src="/assets/logos/zoom.svg" alt="Zoom" width="106.8" height="24">
+        <img src="/assets/logos/whatsapp.svg" alt="WhatsApp" width="47.9" height="48">
+        <img src="/assets/logos/obs.svg" alt="OBS" width="40" height="40">
+        <span class="nh-yt"><img src="/assets/logos/yt-a.svg" alt="YouTube" style="left:0;top:0;width:36.25px;height:25px"><img src="/assets/logos/yt-b.svg" alt="" style="left:38.9px;top:1.8px;width:76.9px;height:22.1px"></span>
+</div><div class="nh-track" aria-hidden="true">
+        <img src="/assets/logos/zoom.svg" alt="" width="106.8" height="24">
+        <img src="/assets/logos/whatsapp.svg" alt="" width="47.9" height="48">
+        <img src="/assets/logos/obs.svg" alt="" width="40" height="40">
+        <span class="nh-yt"><img src="/assets/logos/yt-a.svg" alt="" style="left:0;top:0;width:36.25px;height:25px"><img src="/assets/logos/yt-b.svg" alt="" style="left:38.9px;top:1.8px;width:76.9px;height:22.1px"></span>
+</div>
+      </div>
+    </div>
+    <!-- yalniz mobil (<=1000px): UI ve kamera yerine mevcut sitedeki tanitim videosu -->
+    <div class="nh-mvid">
+        <div class="win promo" id="heroPromo">
+          <iframe class="screen-yt" id="heroVideo" data-src="https://www.youtube-nocookie.com/embed/H9D5u8wYTI8?autoplay=1&amp;mute=1&amp;controls=0&amp;disablekb=1&amp;fs=0&amp;iv_load_policy=3&amp;rel=0&amp;modestbranding=1&amp;playsinline=1&amp;enablejsapi=1" title="Pocket+: monitor, control and record the DJI Osmo Pocket on Mac" allow="autoplay; encrypted-media; picture-in-picture" tabindex="-1" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+          <!-- Kendi kontrollerimiz: YouTube arayüzü gizli (iframe tıklanmaz). Üzerine gelince sağ üstte ses, sağ altta YouTube; çift tık tam ekran; video bitince tekrar oynat -->
+          <button class="yt-btn yt-mute" id="ytMute" type="button" aria-label="Unmute" aria-pressed="true">
+            <svg class="i-off" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></svg>
+            <svg class="i-on" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></svg>
+          </button>
+          <a class="yt-btn yt-link" href="https://www.youtube.com/watch?v=H9D5u8wYTI8" target="_blank" rel="noopener" aria-label="Watch on YouTube">
+            <svg viewBox="0 0 28 20" width="28" height="20" aria-hidden="true"><rect width="28" height="20" rx="5" fill="#ff0033"/><path d="M11.5 5.8v8.4L19 10z" fill="#fff"/></svg><span>YouTube</span>
+          </a>
+          <button class="yt-btn yt-replay" id="ytReplay" type="button" aria-label="Replay">
+            <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12a7.5 7.5 0 1 0 2.4-5.5"/><path d="M4.5 4.5v4h4"/></svg>
+          </button>
+        </div>
+    </div>
+    <a class="nh-demo" id="nhdemo" href="/demo/" aria-label="Go to interactive demo"></a>
+    <div class="nh-artbox"><div class="nh-art" id="art">
+  <div class="nh-winwrap"><div class="nh-win" aria-hidden="true">
+    <div class="nh-tb">
+      <div class="nh-tl"><div class="nh-dots"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i></div>
+        <div class="nh-ttl">Pocket+<span class="nh-pro">PRO</span></div></div>
+      <div class="nh-tr"><span><svg viewBox="0 0 24 24"><use href="#i-battery"/></svg>100%</span><span><svg viewBox="0 0 24 24"><use href="#i-drive"/></svg>59,84/128 GB is available</span><svg viewBox="0 0 24 24"><use href="#i-refresh"/></svg><svg viewBox="0 0 24 24"><use href="#i-folder"/></svg><svg viewBox="0 0 24 24"><use href="#i-gear"/></svg></div>
+    </div>
+    <div class="nh-vid">
+      <video class="nh-loop" id="nhloop" src="/assets/hero/loop-hero.mp4" poster="/assets/hero/app-view.webp" autoplay loop muted playsinline preload="auto" tabindex="-1" aria-hidden="true"></video>
+      <div class="nh-vw"><video class="nh-videl" id="nhvid" poster="/assets/hero/app-view.webp" muted playsinline preload="none" tabindex="-1" aria-hidden="true"></video><video class="nh-videl" id="nhvid2" muted playsinline preload="none" tabindex="-1" aria-hidden="true"></video></div>
+      <div class="nh-fbw"><div class="nh-fb" id="nhface"></div></div>
+      <div class="nh-mic"><div class="nh-chip" style="position:static"><svg viewBox="0 0 24 24"><use href="#i-mic"/></svg>DJI Mic<svg class="nh-cd" viewBox="0 0 12 12"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></div>
+        <div class="nh-meter"><b style="--w:54.7px;--r:10.5px"></b><b style="--w:44.3px;--r:12.6px"></b></div></div>
+      <div class="nh-hist">Histogram<svg class="nh-cd" viewBox="0 0 12 12"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></div>
+      <div class="nh-tc"><span class="nh-rnd" style="opacity:.5"><svg viewBox="0 0 24 24"><use href="#i-rect"/></svg></span><span class="nh-rnd"><svg viewBox="0 0 24 24"><use href="#i-port"/></svg></span></div>
+      <div class="nh-scn">Scenes</div>
+      <div class="nh-nums"><span class="nh-dim">1</span><span>2</span><span class="nh-dim">3</span><span class="nh-pl"><svg viewBox="0 0 24 24"><use href="#i-plus"/></svg></span></div>
+      <div class="nh-bl"><div class="nh-chip"><svg viewBox="0 0 24 24"><use href="#i-sliders"/></svg>Adjust</div><div class="nh-chip"><svg viewBox="0 0 24 24"><use href="#i-pano"/></svg>Wide Angle</div></div>
+    </div>
+    <div class="nh-bar">
+      <div class="nh-zoom"><i><svg viewBox="0 0 24 24"><use href="#i-minus"/></svg></i>1.0x<i><svg viewBox="0 0 24 24"><use href="#i-plus"/></svg></i></div>
+      <div class="nh-joy"><svg style="left:51.7px;top:8px" viewBox="0 0 24 24"><use href="#i-up"/></svg><svg style="left:51.7px;top:95px" viewBox="0 0 24 24"><use href="#i-down"/></svg><svg style="right:8px;top:51.7px" viewBox="0 0 24 24"><use href="#i-right"/></svg><svg style="left:8px;top:51.7px" viewBox="0 0 24 24"><use href="#i-left"/></svg><i class="nh-k" style="position:absolute"></i></div>
+      <div class="nh-rt"><span class="nh-rnd" style="margin-top:-10px"><svg viewBox="0 0 24 24"><use href="#i-expand"/></svg></span><span class="nh-rnd"><svg viewBox="0 0 24 24"><use href="#i-meter"/></svg></span><span class="nh-rnd" style="margin-top:-10px"><svg viewBox="0 0 24 24"><use href="#i-rot"/></svg></span></div>
+      <div class="nh-rec"><span class="nh-rnd"><svg viewBox="0 0 24 24"><use href="#i-camera"/></svg></span><div class="nh-timer"><img src="/assets/ui/record.svg" width="33" height="33" alt="">00:00</div><span class="nh-rnd"><svg viewBox="0 0 24 24"><use href="#i-face"/></svg></span></div>
+      <div class="nh-mid"><div class="nh-pill"><svg viewBox="0 0 24 24"><use href="#i-web"/></svg>Osmo Pocket 3<svg class="nh-cd" viewBox="0 0 12 12"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></div><div class="nh-pill"><svg viewBox="0 0 24 24"><use href="#i-4k"/></svg>4K 30 FPS<svg class="nh-cd" viewBox="0 0 12 12"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></div></div>
+      <div class="nh-bl2"><div class="nh-pill"><svg viewBox="0 0 24 24"><use href="#i-grid"/></svg>Guide<svg class="nh-cd" viewBox="0 0 12 12"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></div><div class="nh-pill"><svg viewBox="0 0 24 24"><use href="#i-lut"/></svg>LUT<svg class="nh-cd" viewBox="0 0 12 12"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></div></div>
+    </div>
+    <div class="nh-wp" id="nhwp" aria-hidden="true"><img src="/assets/hero/panel-wide.webp" width="214" height="62" alt=""><i class="nh-wsw" id="nhwsw"><b></b></i><span class="nh-wtr"></span><span class="nh-wfi" id="nhwfi"></span><span class="nh-wkn" id="nhwkn"></span></div>
+  </div></div>
+</div></div>
+    <img class="nh-cam" id="nhcam" src="/assets/hero/pocket.webp" width="1024" height="538" alt="DJI Osmo Pocket 3">
+    <div hidden id="nhtips"><span data-for="cam">Compatible with Osmo Pocket 2, 3, 4 and 4P</span><span data-for="phone">Remote control (Coming soon)</span><span data-for="demo">Go to interactive demo</span></div>
+    <div class="nh-phone" id="nhphone" aria-hidden="true"><img class="nh-pf" src="/assets/hero/phone-frame.webp" width="560" height="1158" alt=""><img class="nh-ps" src="/assets/hero/phone-screen.webp" width="516" height="1122" alt=""></div>
+  </div></div></div>
+</section>
+<script>
+(function(){
+  var h=document.getElementById('hholder'),v=document.getElementById('nhvid'),vs=[v,document.getElementById('nhvid2')],pend=null,r=document.documentElement;
+  var nw=document.getElementById('nhnavw'),hd=document.getElementById('nhhd'),win=h.querySelector('.nh-win'),winH=667,nv=document.getElementById('nhnav'),nb=nv?[].slice.call(nv.children):[];
+  /* her bolum bir video; simdilik ayni yer tutucu videonun parcalari */
+  var N=nb.length,ci=0,active=false,vsrc=false,ready=false;
+  var mw=1,mg=30,no=100,s=.5,w=0,vh=0,A=0,B=0,R=0,cur=0,tgt=0,raf=0;
+  function set(k,x){r.style.setProperty(k,x)}
+  function clear(){['--nhp','--nhx','--nhy','--nhk','--nhr','--nhv','--nhn','--nhA','--nhg','--nhgt','--nhd','--nht','--nhc','--nho','--nhcs'].forEach(function(k){r.style.removeProperty(k)})}
+  function cl(x){return Math.min(1,Math.max(0,x))}
+  var el=0,lt=0;
+  function dur(i){return (parseFloat(nb[i].getAttribute('data-dur'))||6)*1000}
+  function mark(){nb.forEach(function(e,i){e.classList.toggle('on',i===ci);e.setAttribute('aria-current',i===ci?'true':'false')});nb[ci].style.setProperty('--nhf',0)}
+  var FACE=[[0.022,0.3214,0.3138,0.1513,0.2691],[0.067,0.328,0.3215,0.1525,0.2711],[0.111,0.3429,0.3373,0.1499,0.2666],[0.155,0.3547,0.346,0.1491,0.2651],[0.2,0.3645,0.3493,0.1493,0.2654],[0.245,0.3751,0.3508,0.1484,0.2638],[0.289,0.3839,0.3612,0.1482,0.2635],[0.333,0.39,0.3663,0.1484,0.2638],[0.378,0.396,0.3692,0.1486,0.2642],[0.422,0.4014,0.3702,0.1481,0.2632],[0.467,0.4088,0.3727,0.1461,0.2597],[0.511,0.413,0.3723,0.1455,0.2586],[0.555,0.4162,0.3725,0.147,0.2612],[0.6,0.4252,0.3738,0.1462,0.2598],[0.645,0.4292,0.3746,0.1467,0.2608],[0.689,0.4295,0.3751,0.1458,0.2593],[0.733,0.4279,0.3732,0.1485,0.2639],[0.778,0.4273,0.3759,0.1463,0.26],[0.822,0.4242,0.372,0.1466,0.2606],[0.867,0.4216,0.3722,0.1485,0.264],[0.911,0.4203,0.3722,0.1488,0.2645],[0.955,0.4219,0.3741,0.1467,0.2608],[1.0,0.4242,0.3734,0.1475,0.2622],[1.045,0.4232,0.3721,0.1498,0.2663],[1.089,0.4245,0.3727,0.1492,0.2652],[1.133,0.4261,0.372,0.1479,0.263],[1.178,0.4271,0.3722,0.1491,0.265],[1.222,0.4288,0.3712,0.149,0.2649],[1.267,0.4308,0.371,0.1497,0.2662],[1.311,0.4366,0.3678,0.1515,0.2693],[1.355,0.4439,0.365,0.152,0.2702],[1.4,0.4552,0.3631,0.152,0.2702],[1.445,0.4704,0.3611,0.1529,0.2718],[1.489,0.4855,0.3603,0.1562,0.2777],[1.533,0.5035,0.3614,0.1563,0.2778],[1.578,0.5162,0.3632,0.1585,0.2818],[1.622,0.5268,0.3677,0.1593,0.2832],[1.667,0.5379,0.3737,0.1604,0.2851],[1.711,0.5412,0.3797,0.161,0.2861],[1.755,0.5422,0.3811,0.1589,0.2826],[1.8,0.5374,0.3789,0.1615,0.2872],[1.845,0.5321,0.3787,0.1601,0.2846],[1.889,0.5296,0.3824,0.1552,0.276],[1.933,0.525,0.3852,0.1539,0.2736],[1.978,0.5206,0.3854,0.1534,0.2726],[2.022,0.5135,0.383,0.1521,0.2704],[2.067,0.5058,0.3737,0.1514,0.2691],[2.111,0.4926,0.3694,0.1544,0.2744],[2.155,0.4855,0.3685,0.1502,0.267],[2.2,0.4725,0.3677,0.1496,0.2659],[2.245,0.4564,0.3644,0.1513,0.2689],[2.289,0.4422,0.3594,0.1503,0.2671],[2.333,0.422,0.3475,0.1516,0.2695],[2.378,0.4021,0.3368,0.1533,0.2725],[2.422,0.3753,0.3213,0.1579,0.2807],[2.467,0.3421,0.3083,0.1634,0.2905],[2.511,0.3119,0.294,0.1688,0.3],[2.555,0.2772,0.2821,0.1762,0.3133],[2.6,0.249,0.2816,0.1805,0.3209],[2.645,0.2125,0.2771,0.1874,0.3331],[2.689,0.1853,0.2814,0.1964,0.3492],[2.733,0.1707,0.2969,0.194,0.3449],[2.778,0.1649,0.3162,0.1958,0.348],[2.822,0.1661,0.3359,0.195,0.3466],[2.867,0.1735,0.3573,0.1924,0.342],[2.911,0.1849,0.3788,0.1925,0.3423],[2.955,0.1999,0.4016,0.1883,0.3347],[3.0,0.2198,0.4174,0.188,0.3342],[3.045,0.2467,0.4242,0.1825,0.3245],[3.089,0.2693,0.4247,0.1824,0.3242],[3.133,0.2919,0.4289,0.1797,0.3195],[3.178,0.3105,0.4337,0.1768,0.3142],[3.222,0.3288,0.4291,0.1773,0.3153],[3.267,0.3458,0.4323,0.1748,0.3107],[3.311,0.3624,0.4211,0.1761,0.3132],[3.355,0.3803,0.4127,0.1754,0.3118],[3.4,0.3989,0.3956,0.1774,0.3154],[3.445,0.4166,0.3867,0.1769,0.3146],[3.489,0.432,0.3768,0.1783,0.3169],[3.533,0.45,0.3651,0.1785,0.3174],[3.578,0.4652,0.3476,0.1827,0.3248],[3.622,0.4878,0.3301,0.1824,0.3242],[3.667,0.5139,0.3107,0.1847,0.3284],[3.711,0.5416,0.2946,0.1876,0.3334],[3.755,0.5664,0.282,0.1882,0.3345],[3.8,0.5863,0.2808,0.1854,0.3297],[3.845,0.5995,0.2884,0.1867,0.3319],[3.889,0.6036,0.3042,0.1874,0.3332],[3.933,0.6057,0.3203,0.1858,0.3304],[3.978,0.6019,0.3371,0.1838,0.3268],[4.022,0.5925,0.3503,0.1814,0.3225],[4.067,0.5841,0.3694,0.1786,0.3174],[4.111,0.5735,0.3847,0.1754,0.3119],[4.155,0.5554,0.3951,0.1735,0.3085],[4.2,0.5334,0.4047,0.1723,0.3064],[4.245,0.5153,0.4077,0.1722,0.3061],[4.289,0.5,0.4165,0.1703,0.3027],[4.333,0.4874,0.4238,0.1672,0.2973],[4.378,0.4803,0.4315,0.1654,0.2941],[4.422,0.4707,0.4362,0.1643,0.2922],[4.467,0.4617,0.43,0.165,0.2933],[4.511,0.4527,0.423,0.1645,0.2924],[4.555,0.4379,0.4096,0.1646,0.2926],[4.6,0.425,0.3994,0.1653,0.2939],[4.645,0.406,0.3873,0.1666,0.2961],[4.689,0.3884,0.3782,0.1673,0.2974],[4.733,0.3682,0.3728,0.1682,0.299],[4.778,0.3458,0.3655,0.1696,0.3015],[4.822,0.3244,0.3569,0.172,0.3058],[4.867,0.3034,0.3536,0.1708,0.3036],[4.911,0.2914,0.3449,0.1685,0.2996],[4.955,0.2842,0.3397,0.168,0.2986],[5.0,0.2833,0.3382,0.1651,0.2935],[5.045,0.292,0.3358,0.158,0.2808],[5.089,0.3009,0.345,0.1529,0.2719],[5.133,0.3091,0.3475,0.1486,0.2642],[5.178,0.3234,0.3454,0.1438,0.2556],[5.222,0.3359,0.3401,0.1378,0.245],[5.267,0.3513,0.3351,0.1318,0.2344],[5.311,0.3625,0.3302,0.1312,0.2332],[5.355,0.3804,0.3455,0.1244,0.2212],[5.4,0.3925,0.3548,0.1273,0.2264],[5.445,0.4068,0.3606,0.1295,0.2303],[5.489,0.4185,0.3673,0.1256,0.2233],[5.533,0.4272,0.37,0.1287,0.2288],[5.578,0.4336,0.3749,0.1306,0.2322],[5.622,0.4415,0.3786,0.1352,0.2404],[5.667,0.4496,0.3823,0.1404,0.2496],[5.711,0.4522,0.3893,0.1436,0.2553],[5.755,0.4562,0.3981,0.1444,0.2568],[5.8,0.4603,0.4042,0.1455,0.2586],[5.845,0.4633,0.4099,0.1478,0.2628],[5.889,0.4659,0.4133,0.15,0.2666],[5.933,0.4685,0.4143,0.1507,0.2679],[5.978,0.4685,0.4175,0.152,0.2702],[6.022,0.4645,0.4209,0.1512,0.2689],[6.067,0.4602,0.4216,0.1517,0.2696],[6.111,0.4553,0.4168,0.1505,0.2675],[6.155,0.4519,0.4123,0.1488,0.2646],[6.2,0.4458,0.4069,0.1466,0.2606],[6.245,0.443,0.3958,0.1459,0.2594],[6.289,0.4356,0.3856,0.1453,0.2584],[6.333,0.4326,0.3843,0.1462,0.2599],[6.378,0.4284,0.3866,0.1446,0.2572],[6.422,0.4282,0.3863,0.1449,0.2576],[6.467,0.4255,0.3896,0.1434,0.2549],[6.511,0.4249,0.3907,0.1432,0.2545],[6.555,0.4234,0.3905,0.1437,0.2555],[6.6,0.4232,0.3912,0.1428,0.2539],[6.645,0.4216,0.3932,0.1428,0.2538],[6.689,0.4209,0.3909,0.1447,0.2573],[6.733,0.4225,0.3911,0.1432,0.2546],[6.778,0.4222,0.3887,0.1446,0.257],[6.822,0.422,0.3865,0.1439,0.2558],[6.867,0.4212,0.3868,0.1445,0.2568],[6.911,0.4194,0.3855,0.1461,0.2597],[6.955,0.42,0.3867,0.1439,0.2558],[7.0,0.4207,0.3848,0.1444,0.2568],[7.045,0.4197,0.3859,0.144,0.256],[7.089,0.4196,0.3852,0.1444,0.2567],[7.133,0.4201,0.3855,0.1441,0.2561],[7.178,0.4184,0.3864,0.1441,0.2562],[7.222,0.4205,0.3882,0.1421,0.2527],[7.267,0.4213,0.3858,0.1448,0.2574],[7.311,0.4208,0.388,0.144,0.2561],[7.355,0.419,0.3877,0.1448,0.2575],[7.4,0.4216,0.3885,0.1432,0.2545]],fe=document.getElementById('nhface'),fv=h.querySelector('.nh-vid');
+  /* hero imleci: tanitim videosundaki gibi arayuzde ilgili dugmeye gidip tiklar (zamanlar klibin kendi saniyesi) */
+  var CUR={
+    scenes:{k:[[.9,'d1',170,0],[1.55,'d1',0,0],[2.3,'d1',0,0],[3.9,'d2',0,0],[5.4,'d2',0,0],[6.7,'d3',0,0],[7.6,'d3',0,0],[8.05,'d3',170,0]],c:[1.92,4.4,7.12]},
+    face:{k:[[.2,'face',60,300],[.8,'face',0,0],[4.4,'face',0,0],[4.95,'face',60,300]],c:[1.07]},
+    auto:{k:[[.9,'auto',60,300],[1.9,'auto',0,0],[3.9,'auto',0,0],[4.3,'auto',60,300]],c:[2.3]},
+    wide:{k:[[1.1,'chip',-60,300],[2.2,'chip',0,0],[2.8,'chip',0,0],[3.6,'tog',0,0],[4.6,'tog',0,0],[5.0,'knob',0,0],[6.6,'knob',0,0],[8.0,'knob',0,0],[8.7,'knob',0,300]],c:[2.47,4.35]},
+    '4k':{k:[[0,'rec',100,300],[.4,'rec',0,0],[.9,'rec',0,0],[1.4,'rec',100,300],[4.2,'rec',100,300],[4.65,'rec',0,0],[5.2,'rec',0,0],[5.45,'rec',100,300]],c:[.5,4.93]}
+  };
+  var wp=document.getElementById('nhwp'),wsw=document.getElementById('nhwsw'),wfi=document.getElementById('nhwfi'),wkn=document.getElementById('nhwkn'),cu=(function(){var d=document.createElement('div');d.id='nhcur';d.className='nh-cur';d.setAttribute('aria-hidden','true');d.innerHTML='<svg viewBox="0 0 14 20" width="14" height="20" style="display:block;overflow:visible"><path d="M1.2 1.2 V15.6 L4.9 12.2 L7.4 18.2 L9.8 17.2 L7.3 11.3 L12.4 11.3 Z" fill="#fff" stroke="#000" stroke-width="0.8" stroke-linejoin="round"/></svg>';document.body.appendChild(d);return d})(),cwin=h.querySelector('.nh-win'),ctm=h.querySelector('.nh-timer'),cnums=[].slice.call(h.querySelectorAll('.nh-nums span')).slice(0,3),
+    cT={d1:cnums[0],d2:cnums[1],d3:cnums[2],face:h.querySelector('.nh-rt .nh-rnd'),auto:h.querySelectorAll('.nh-rec .nh-rnd')[1],chip:h.querySelectorAll('.nh-bl .nh-chip')[1],tog:document.getElementById('nhwsw'),knob:document.getElementById('nhwkn'),rec:ctm},ctx=ctm&&ctm.lastChild;
+  function cpos(key,ox,oy){var e=cT[key],er=e.getBoundingClientRect(),x=er.left+er.width/2,y=er.top+er.height/2;
+    if(ox||oy){if(key.charAt(0)==='d'){x=innerWidth+50}else{y=innerHeight+50;x+=ox}}   /* tarayicinin kenarindan girer/cikar */
+    return [x,y]}
+  function cursorTick(){
+    if(!cu||!cwin)return;
+    var cl=nb[ci]&&nb[ci].getAttribute('data-clip'),C=CUR[cl];
+    if(!C||!ready||!active||!v.duration||h.getBoundingClientRect().bottom<vh-4||cur<A*.9){cu.style.opacity=0;if(wp)wp.style.opacity=0;return}
+    var t=v.currentTime,K=C.k,i=0;while(i<K.length-2&&t>=K[i+1][0])i++;
+    var a=K[i],b=K[Math.min(i+1,K.length-1)],p=b[0]>a[0]?cl_(t,a[0],b[0]):0;p=(1-Math.cos(Math.PI*p))/2;
+    var PA=cpos(a[1],a[2],a[3]),PB=cpos(b[1],b[2],b[3]),x=PA[0]+(PB[0]-PA[0])*p,y=PA[1]+(PB[1]-PA[1])*p;
+    var wo=0,won=0,wst=.455;
+    if(cl==='wide'){wo=cl_(t,2.5,2.8)*(1-cl_(t,8.4,8.7));won=cl_(t,4.38,4.5);var dg=cl_(t,5.0,6.5);wst=.455+.295*(1-Math.cos(Math.PI*dg))/2}
+    wp.style.opacity=wo;wp.style.transform='translateY('+(1-wo)*10+'px) scale('+(1.2*(.96+.04*wo))+')';
+    wsw.style.background='rgba('+(255-245*won)+','+(255-123*won)+',255,'+(.2+.8*won)+')';wsw.firstChild.style.left=(1.4+8.6*won)+'px';
+    wfi.style.width=(wst*93.3)+'px';wkn.style.left=(106.2+wst*93.3)+'px';
+    var pr=0;C.c.forEach(function(c){var d=t-c;if(d>=0&&d<.3)pr=Math.max(pr,Math.sin(Math.PI*d/.3))});
+    if(cl==='wide'&&t>=5.0&&t<6.55)pr=1;
+    var k=cwin.getBoundingClientRect().width/712.8*1.55*(1-.16*pr);
+    cu.style.opacity=1;cu.style.transform='translate('+(x-1.2*k)+'px,'+(y-1.2*k)+'px) scale('+k+')';
+    var n=0;C.c.forEach(function(c){if(t>=c)n++});
+    if(cl==='scenes'){cnums.forEach(function(e,j){e.classList.toggle('nh-dim',n?j!==n-1:j!==1)})}
+    else{cnums.forEach(function(e,j){e.classList.toggle('nh-dim',j!==1)})}
+    cT.face.classList.toggle('nh-yl',cl==='face'&&n>0);cT.auto.classList.toggle('nh-yl',cl==='auto'&&n>0);
+    if(cl==='4k'&&ctx){var s2='00:00';if(n===1){var q=(t-.5)*1.5;s2=q<3?String(3-Math.floor(q)):'00:0'+Math.min(9,Math.floor(q-3))}ctx.nodeValue=s2}
+    else if(ctx&&ctx.nodeValue!=='00:00')ctx.nodeValue='00:00'}
+  function cl_(t,a,b){return Math.min(1,Math.max(0,(t-a)/(b-a)))}
+  /* arka plan isigi (YouTube ambient gibi): videonun renkleri kucuk bir tuvale cizilir, buyutulunce yumusak bir isik olur */
+  var amb=document.getElementById('nhamb'),actx=amb&&amb.getContext('2d'),alt=0,an=0,ac2=document.createElement('canvas'),a2;ac2.width=96;ac2.height=54;a2=ac2.getContext('2d');a2.imageSmoothingQuality='high';if(actx)actx.imageSmoothingQuality='high';
+  function ambTick(t){
+    if(!actx||!active||!ready||t-alt<90||!v.videoWidth)return;alt=t;
+    try{a2.drawImage(v,0,0,96,54);actx.globalAlpha=Math.max(.12,1/(++an));actx.drawImage(ac2,0,0,6,4);actx.globalAlpha=1}catch(e){}}
+  /* acilis dongusu: yalnizca hero ilk halindeyken oynar, klip modunda ve ekran disinda durur */
+  var lp=document.getElementById('nhloop'),lpOn=true;
+  function loopTick(){
+    if(!lp)return;
+    var want=cur<A*.9&&cur<vh*1.2;
+    if(want===lpOn)return;lpOn=want;
+    if(want){var p=lp.play();if(p&&p.catch)p.catch(function(){})}else lp.pause()}
+  var cache={};
+  function clipUrl(i){var c=nb[i].getAttribute('data-clip');return '/assets/hero/clip-'+c+'.mp4'}
+  function load(i){if(!cache[i])cache[i]=Promise.resolve(clipUrl(i));return cache[i]}
+  function warm(i){if(warm[i])return;warm[i]=1;try{fetch(clipUrl(i),{cache:'force-cache'}).catch(function(){})}catch(e){}}
+  function swapIn(n){var o=v;if(o===n)return;v=n;n.currentTime=0;n.classList.add('show');if(o){o.classList.remove('show');setTimeout(function(){if(o!==v)o.pause()},900)}ready=true;sync()}
+  function show(i){ready=false;if(!v)return;load(i).then(function(u){if(ci!==i)return;var n=v===vs[0]?vs[1]:vs[0];pend=n;n.src=u;n.load()}).catch(function(){})}
+  function go(i){ci=(i+N)%N;el=0;mark();show(ci)}
+  function sync(){
+    if(!v||!ready)return;
+    if(active){var p=v.play();if(p&&p.catch)p.catch(function(){})}else v.pause();
+  }
+  function onTick(t){
+    var dt=lt?Math.min(t-lt,500):0;lt=t;
+    if(active&&ready&&v.duration){var f=v.ended?1:cl(v.currentTime/v.duration);nb[ci].style.setProperty('--nhf',f.toFixed(4));if(v.ended||f>=.997)go(ci+1)}
+    if(fe){var fo=0,fk=nb[ci]&&nb[ci].getAttribute('data-clip')==='face';
+      if(fk&&ready&&v.duration){var ct=v.currentTime,a0=0,b0=FACE.length-1;while(b0-a0>1){var m=(a0+b0)>>1;if(FACE[m][0]<=ct)a0=m;else b0=m}
+        var r0=FACE[a0],r1=FACE[b0],q=r1[0]>r0[0]?cl((ct-r0[0])/(r1[0]-r0[0])):0,g=function(k){return r0[k]+(r1[k]-r0[k])*q},W=fv.clientWidth,H=fv.clientHeight,bw=g(3)*W*1.3,bh=g(4)*H*1.32;
+        fo=cl((ct-1.1)/.25)*(1-cl((ct-(v.duration-.45))/.3));
+        fe.style.cssText='width:'+bw+'px;height:'+bh+'px;opacity:'+fo+';transform:translate('+((g(1)+g(3)/2)*W-bw/2)+'px,'+((g(2)+g(4)/2)*H-bh/2-6*W/712.8)+'px) scale('+(1.25-.25*fo)+');--bk:'+(W/712.8)}
+      else fe.style.opacity=0}
+    ambTick(t);
+    loopTick();
+    cursorTick();
+    requestAnimationFrame(onTick)
+  }
+  /* Feature Highlights kaydirma gecisi: kapali. Acmak icin FEAT=true */
+  var FEAT=false;
+  var cpe=h.querySelector('.nh-copy'),cpH=0;
+  var cmp=false,cc0=1225,oy=0,H1=h.querySelector('h1'),H1o=H1?H1.innerHTML:'';
+  function f(){w=h.parentNode.clientWidth;vh=innerHeight;
+    cmp=w>1000&&(vh<=900||(w/vh>=1.45&&w/vh<=1.9));   /* kisa ekranlar + 16:10 ekranlar (1470x956, 1728x1117, 1920x1200...): metin solda */
+    r.classList.toggle('nh-c',cmp);
+    if(H1)H1.innerHTML=(w>1000&&!cmp)?H1o.replace(/<br\s*\/?>/i,/^(ja|zh)/.test(r.lang)?'':' '):H1o;
+    if(w>1000){
+      if(cmp){var kz=1+.24*cl((vh-800)/100),s0=Math.max(.5,Math.min(Math.max(1.03,vh/1100),(w-510)/1230)),wl=40+572*s0+Math.max(24,w*.025);   /* wl: kameranin sol kenari */
+        s=Math.max(.41,.846*Math.min(s0*kz,(w-24-wl)/1180,(vh-100)/660));wl+=57*s0;s=Math.min(s,(w-24-wl)/1180);wl+=Math.max(0,(w-wl-1180*s-80)/2);   /* yazi %10 buyuk, gorseller %10 kucuk; artan bosluk iki yana dagilir */   /* metin sutunu + pencere + telefon hic tasmaz */
+        var z=1.21*s0/s,sl=w/2-960*s;oy=(vh+70)/2-764*s;
+        cc0=565+(wl-sl)/s;set('--nhc0',cc0+'px');set('--nhz',z);
+        set('--nhct',(396/z)+'px');set('--nhcl',((40-sl)/(s*z))+'px')}
+      else{s=Math.max(.5,Math.min(Math.max((vh-130)/920,Math.min(w/1700,1.03)),w/1320))*(w>=2200?.9:1);oy=75-160*s;set('--nhcy',(14/s)+'px')}
+      set('--nhs',s);set('--nhl',(w/2-960*s)+'px');set('--nhst',oy+'px');
+      r.style.removeProperty('--nha');A=vh*.5;B=vh*.4;R=FEAT?A+B:0;set('--nhr',R+'px');set('--nhA',A+'px');winH=win.offsetHeight||667;
+      mark();
+      read();cur=tgt;apply(cur)}
+    else{set('--nha',(w-2*Math.min(40,w*.05))/1080);r.style.removeProperty('--nhs');clear();if(v)v.pause();active=false}}
+  function read(){tgt=Math.min(R,Math.max(0,-h.getBoundingClientRect().top))}
+  function apply(x){
+    var a=cl(x/A),p=a<.5?4*a*a*a:1-Math.pow(-2*a+2,3)/2;
+    /* Figma 12:1096: baslangic = ortalanmis baslik, pencere 823.5 px, solda kamera, sagda telefon; bitis = Figma 5:1404 (ozellikler) */
+    var sg=Math.min((vh-150)/1015,(w-80)/1330)*(w>=2200?.8:1),gt=(vh-1015*sg)/2,k0=823.5/915,k1=1.2*sg/s,kc=k0+(k1-k0)*p;
+    var c0=cmp?cc0:935,cx=c0+(960-c0)*p,cy0=749.7,cy1=(gt+(134+400.4)*sg-oy)/s,cy=cy0+(cy1-cy0)*p;
+    set('--nhp',p.toFixed(4));set('--nhk',kc.toFixed(4));
+    set('--nhx',(cx-1265-59.3*kc).toFixed(2));set('--nhy',(cy-689.31+19.65*kc).toFixed(2));
+    set('--nhg',sg.toFixed(4));set('--nhgt',gt+'px');
+    var na=cl((x-A*.75)/(A*.25));
+    set('--nhn',na.toFixed(3));set('--nhv',na.toFixed(3));var vis=na>0?'visible':'hidden';if(hd)hd.style.visibility=vis;if(nw)nw.style.visibility=vis;
+    if(cpe)cpe.style.visibility=p<.4?'visible':'hidden';
+    var pe=p<.3?'auto':'none';if(tcam)tcam.style.pointerEvents=pe;if(tph)tph.style.pointerEvents=pe;if(p>=.3&&tt)tt.style.opacity=0;
+    if(!vsrc&&v&&x>8){vsrc=true;show(ci)}
+    var on=na>=.6&&x<R+vh*.4;
+    if(on!==active){active=on;sync()}
+  }
+  function tick(){cur+=(tgt-cur)*.16;if(Math.abs(tgt-cur)<.4)cur=tgt;apply(cur);raf=cur!==tgt?requestAnimationFrame(tick):0}
+  var st=0;function settle(){var y=-h.getBoundingClientRect().top;if(Math.abs(y-A)<vh*.09)scrollBy({top:A-y,behavior:'smooth'})}
+  function onScroll(){if(!FEAT||w<=1000)return;read();if(!raf)raf=requestAnimationFrame(tick);clearTimeout(st);st=setTimeout(settle,140)}
+  vs.forEach(function(e){e.loop=false;e.preload='auto';e.addEventListener('canplay',function(){if(e===pend){pend=null;swapIn(e)}});e.addEventListener('canplaythrough',function(){if(e===v)warm((ci+1)%N)})})
+  nb.forEach(function(e,i){e.addEventListener('click',function(){go(i)})});
+  /* Use cases > Compatible with: mobilde herodaki gibi kayan serit (iki parca: asil + kopya); masaustunde display:contents ile eski dizilim */
+  function ucm(){var lg=document.querySelector('.sec-uc .logos');if(!lg||lg.querySelector('.nh-uct'))return;
+    var t=document.createElement('div');t.className='nh-uct';while(lg.firstChild)t.appendChild(lg.firstChild);
+    var c=t.cloneNode(true);c.setAttribute('aria-hidden','true');c.querySelectorAll('a').forEach(function(a){a.tabIndex=-1});
+    lg.appendChild(t);lg.appendChild(c)}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',ucm);else ucm();
+  /* kamera ve telefonun uzerine gelince aciklama */
+  var tcam=document.getElementById('nhcam'),tph=document.getElementById('nhphone'),tt=document.createElement('div');tt.className='nh-tt';var hs=document.getElementById('hstage');tt.setAttribute('aria-hidden','true');document.body.appendChild(tt);
+  function tip(e,k,box){var sp=document.querySelector('#nhtips [data-for="'+k+'"]');if(!sp)return;e.addEventListener('pointerenter',function(){hs.classList.add('nh-hv-'+k);tt.textContent=sp.textContent;var r=(box||e).getBoundingClientRect();tt.style.opacity=1;var tw=tt.offsetWidth;tt.style.left=Math.max(12,Math.min(innerWidth-tw-12,r.left+r.width/2-tw/2))+'px';var sc=r.height/(e.offsetHeight||r.height),ty=parseFloat((getComputedStyle(e).translate||'').split(' ')[1])||0;tt.style.top=Math.max(12,box?r.top-(parseFloat((getComputedStyle(box.closest('.nh-artbox')).translate||'').split(' ')[1])||0)*s+(cmp?-30-tt.offsetHeight:0):r.top-ty*sc-18-20-tt.offsetHeight)+'px'});e.addEventListener('pointerleave',function(){tt.style.opacity=0;hs.classList.remove('nh-hv-'+k)})}
+  tip(tcam,'cam');tip(tph,'phone');tip(document.getElementById('nhdemo'),'demo',win);
+  /* tarayici sayfayi cevirirse (Chrome html'e translated-* sinifi ekler) altin buton uzun makine cevirisi yerine bizim kisa metni gosterir */
+  var CTA={"de": "Pro: bis zu 50 $ sparen", "es": "Pro: ahorra hasta 50 $", "fr": "Pro : jusqu’à −50 $", "ja": "Proを入手、最大50ドルお得", "pt": "Pro: economize até US$ 50", "tr": "Pro'ya abone olun", "zh": "获取 Pro，最高立省 50 美元", "vi": "Mua Pro, giảm đến 50 $", "en": "Get Pro, Save up to $50"},gb=h.querySelector('.nh-cta .btn-gold'),gt0=gb.textContent;
+  function ctaTr(){var on=/translated-/.test(r.className),x=on&&CTA[(r.lang||'').slice(0,2)]||gt0;if(gb.textContent!==x)gb.textContent=x;if(on)setTimeout(hfit,600)}
+  new MutationObserver(ctaTr).observe(r,{attributes:true,attributeFilter:['class','lang']});
+  requestAnimationFrame(onTick);
+  /* metin solda duzeni: baslik hep 2 satir; sigmayan dilde satir eklemek yerine yazi kuculur */
+  function hfit(){if(!H1)return;H1.style.fontSize='';if(!cmp)return;var a=H1.getBoundingClientRect().width,b=cpe.getBoundingClientRect().width;if(a>b)H1.style.fontSize=Math.max(36,Math.floor(56*b/a))+'px'}
+  function fit(){hfit();return;var e=h.querySelector('h1');if(!e)return;e.style.fontSize='';e.style.lineHeight='';if(h.parentNode.clientWidth<=1000)return;var o=e.style.whiteSpace;e.style.whiteSpace='nowrap';var sw=e.scrollWidth;e.style.whiteSpace=o;if(sw>535){e.style.fontSize=Math.floor(72*535/sw)+'px';e.style.lineHeight='1.05'}}
+  mark();f();fit();addEventListener('resize',function(){f();fit()});addEventListener('load',function(){f();fit()});if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){f();fit()});addEventListener('scroll',onScroll,{passive:true});
+})();
+</script>
+<!-- ================= Problem / solution ================= -->
+<section class="sec sec-ps" id="solutions">
+  <div class="sec-head center">
+    <h2>Your camera wasn't built for your desk. <span translate="no">Pocket+</span> was.</h2>
+    <p>Your <span translate="no">DJI Osmo Pocket</span> is capable of so much more. Unlock its full potential with <span translate="no">Pocket+</span> Pro and take control of your entire creative workflow, right from your desk.</p>
+    <a class="btn btn-gold btn-lg" href="/demo/">Try the interactive demo</a>
+  </div>
+  <div class="ps-grid">
+    <article class="ps-card"><div class="ps-img"><img src="/assets/solutions/s1.jpg" width="910" height="512" alt="" loading="lazy" decoding="async"></div><h3>Stop squinting at a tiny screen</h3><p>No more struggling with tiny screens. Monitor your shots in full screen, directly on your computer.</p></article>
+    <article class="ps-card"><div class="ps-img"><img src="/assets/solutions/s2.jpg" width="910" height="512" alt="" loading="lazy" decoding="async"></div><h3>Stop reaching for your camera<span class="ps-pro">PRO</span></h3><p>Control the gimbal and zoom with your mouse or trackpad, without touching your camera.</p></article>
+    <article class="ps-card"><div class="ps-img"><img src="/assets/solutions/s3.jpg" width="910" height="512" alt="" loading="lazy" decoding="async"></div><h3>Stop reframing every shot<span class="ps-pro">PRO</span></h3><p>Save up to 9 camera angles and switch between them instantly with keyboard shortcuts.</p></article>
+    <article class="ps-card"><div class="ps-img"><img src="/assets/solutions/s4.jpg" width="910" height="512" alt="" loading="lazy" decoding="async"></div><h3>Stop transferring video files</h3><p>Record directly to your Mac or Windows PC in stunning resolutions up to 4K, with crisp details and vivid colors.</p></article>
+  </div>
+</section>
+<!-- ================= What users say ================= -->
+<section class="sec sec-rev" id="reviews">
+  <div class="tm-wrap">
+    <div class="tm-head"><div class="tm-title"><h2>Don't just take our word for it.</h2><p>Discover what <span translate="no">DJI Osmo Pocket</span> users around the world love about <span translate="no">Pocket+</span>. Already using it? We'd love to hear your experience.</p><a class="tm-link" href="/review/">Write a review →</a></div><div class="tm-stat"><b>1,200+</b><span>downloads so far</span></div></div>
+    <div class="tm-grid">
+      <figure class="tm tm-big"><div class="stars" role="img" aria-label="5 out of 5">★★★★★</div><blockquote>Saw a link to it in a FB group. Downloaded it instantly for testing. <strong>Bought it 10 minutes later, and I totally LOVE it and will tell other OSMO <span translate="no">Pocket</span> users to give it a try.</strong></blockquote><figcaption><b>Arne Skilbrei</b><small><img src="/assets/flags/no.svg" width="18" height="13" alt="" loading="lazy">Norway</small></figcaption></figure>
+      <figure class="tm"><div class="stars" role="img" aria-label="5 out of 5">★★★★★</div><blockquote>I downloaded this software thinking it was just a basic video app for the <span translate="no">Pocket 3</span>. However, it's much more than that. It has far more features than I expected. <strong>I upgraded to the Pro version right away.</strong></blockquote><figcaption><b>Ben Park</b><small><img src="/assets/flags/us.svg" width="18" height="13" alt="" loading="lazy">United States</small></figcaption></figure>
+      <figure class="tm"><div class="stars" role="img" aria-label="5 out of 5">★★★★★</div><blockquote><strong>The product is great, it gets better with every release.</strong> I really enjoy using it.</blockquote><figcaption><b>Zeki Okur</b><small><img src="/assets/flags/tr.svg" width="18" height="13" alt="" loading="lazy">Türkiye</small></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ================= Use cases ================= -->
+<section class="sec sec-uc" id="use-cases">
+  <div class="sec-head center">
+    <h2>Built for Creators.<br>Made for the way you create.</h2>
+    <p>From YouTube videos to live streams, <span translate="no">Pocket+</span> brings your <span translate="no">DJI Osmo Pocket</span> into your creative workflow.</p>
+    <a class="btn btn-glass btn-lg" href="/use-cases/">See all use cases</a>
+  </div>
+  <div class="compat">
+    <p>Compatible with</p>
+    <div class="logos">
+      <a class="lg-link" href="/features/zoom/"><img src="/assets/logos/zoom.svg" width="107" height="24" alt="Zoom"></a>
+      <a class="lg-link" href="/features/whatsapp/"><img src="/assets/logos/whatsapp.svg" width="48" height="48" alt="WhatsApp"></a>
+      <span class="lg-yt" role="img" aria-label="YouTube"><img src="/assets/logos/yt-a.svg" alt=""><img src="/assets/logos/yt-b.svg" alt=""></span>
+      <a class="lg-link" href="/features/obs/"><img src="/assets/logos/obs.svg" width="40" height="40" alt="OBS"></a>
+      <a class="lg-link" href="/features/google-meet/"><span class="lg-meet" role="img" aria-label="Google Meet"><img class="m4" src="/assets/logos/meet-p4.svg" alt=""><img class="m2" src="/assets/logos/meet-p2.svg" alt=""><img class="mc" src="/assets/logos/meet-c13.svg" alt=""><img class="mt" src="/assets/logos/meet-text.svg" alt=""></span></a>
+      <a class="lg-link" href="/features/teams/"><img src="/assets/logos/teams.svg" width="43" height="40" alt="Microsoft Teams"></a>
+      <img src="/assets/logos/streamlabs.svg" width="191" height="32" alt="Streamlabs">
+    </div>
+  </div>
+  <div class="uc-grid">
+    <a class="uc c-red" href="/use-cases/#youtubers"><img class="ico" loading="lazy" decoding="async" src="/assets/icons/play.png" alt=""><h3>For YouTubers</h3><p>Frame your shots, control your camera, and record videos right from your Mac or PC.</p></a>
+    <a class="uc c-purple" href="/use-cases/#podcasters"><img class="ico" loading="lazy" decoding="async" src="/assets/icons/music.microphone.png" alt=""><h3>For Podcasters</h3><p>Stay perfectly framed with face tracking while you focus on the conversation.</p></a>
+    <a class="uc c-blue" href="/use-cases/#streamers"><img class="ico" loading="lazy" decoding="async" src="/assets/icons/video.png" alt=""><h3>For Streamers</h3><p>Control your camera during live streams using OBS and other apps!</p></a>
+    <a class="uc c-mint" href="/use-cases/#meetings"><img class="ico" loading="lazy" decoding="async" src="/assets/icons/inset.filled.topthird.square.png" alt=""><h3>For Meetings</h3><p>Look professional on every video call with smart framing and effects.</p></a>
+  </div>
+</section>
+
+<!-- ================= One camera. Every angle. ================= -->
+<section class="sec sec-scn" id="scenes">
+  <div class="scn">
+    <header class="scn-head">
+      <h2>One camera. Every angle.</h2>
+      <p>Your favorite camera positions, saved and ready. Switch between shots instantly with a keyboard shortcut. No need to touch your <span translate="no">DJI Osmo Pocket</span>.</p>
+    </header>
+    <div class="scn-stage">
+      <div class="scn-frame" id="scnFrame">
+                <img class="on" src="/assets/img/scene-1.webp" width="1400" height="788" decoding="async" alt="" style="--o:50% 50%;--z:1">
+        <img src="/assets/img/scene-2.webp" width="1400" height="788" loading="lazy" decoding="async" alt="" style="--o:50% 50%;--z:1">
+        <img src="/assets/img/scene-3.webp" width="1400" height="788" loading="lazy" decoding="async" alt="" style="--o:50% 50%;--z:1">
+      </div>
+      <div class="scn-rail" role="tablist" aria-label="Scenes">
+        <button class="sb on" role="tab" aria-selected="true" data-i="0">1</button>
+        <button class="sb" role="tab" aria-selected="false" data-i="1">2</button>
+        <button class="sb" role="tab" aria-selected="false" data-i="2">3</button>
+        <div class="sb sb-plus" tabindex="0" role="img" aria-label="You can add up to 9 scenes"><img class="ic" src="/assets/ui/plus.png" alt=""><span class="tip" aria-hidden="true">You can add up to 9 scenes <span class="pro"><i></i>PRO</span></span></div>
+      </div>
+    </div>
+    <div id="scnData" hidden>
+      <div><h3>Talking head videos</h3><p>Frame your shots, control your camera, and record videos right from your Mac or PC.</p></div>
+      <div><h3>Face tracking</h3><p>Keep yourself in the frame while you move. The gimbal follows your face, so you can talk, stand up and lean back.</p></div>
+      <div><h3>Screen and desk</h3><p>Cut to your laptop and desk, then return to your saved framing instantly.</p></div>
+    </div>
+    <div class="scn-text" id="scnText" aria-live="polite">
+      <h3 id="scnTitle">Talking head videos</h3>
+      <p id="scnBody">Frame your shots, control your camera, and record videos right from your Mac or PC.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= Everything you need ================= -->
+<section class="sec sec-feat" id="features">
+  <div class="sec-head center">
+    <h2>Everything you need.<br>Right on your Mac or PC.</h2>
+    <p>From precise camera control to smart framing and professional recording, <span translate="no">Pocket+</span> brings everything together in one seamless experience.</p>
+    <a class="btn btn-glass btn-lg" href="/features/">See all features</a>
+  </div>
+  <div class="fgrid" id="fgrid">
+    <div class="frow">
+      <div class="fi"><a class="fi-in" href="/features/auto-framing/"><img src="/assets/icons/square.arrowtriangle.4.outward.png" loading="lazy" decoding="async" alt=""><span>Auto Framing</span></a></div>
+      <div class="fi"><a class="fi-in" href="/features/face-tracking/"><img src="/assets/icons/faceid.png" loading="lazy" decoding="async" alt=""><span>Face Tracking</span></a></div>
+      <div class="fi"><a class="fi-in" href="/features/gimbal-control/"><img src="/assets/icons/move.3d.png" loading="lazy" decoding="async" alt=""><span>Gimbal Control</span></a></div>
+      <div class="fi"><a class="fi-in" href="/features/"><img src="/assets/icons/4k.tv.png" loading="lazy" decoding="async" alt=""><span>4K Recording</span></a></div>
+      <div class="fi"><a class="fi-in" href="/features/scenes/"><img src="/assets/icons/star.rectangle.png" loading="lazy" decoding="async" alt=""><span>Scenes Management</span></a></div>
+      <div class="fi"><a class="fi-in" href="/features/switch-orientation/"><img src="/assets/icons/rectangle.portrait.rotate.png" loading="lazy" decoding="async" alt=""><span>Switch Orientation</span></a></div>
+    </div>
+    <div class="frow">
+      <div class="fi"><a class="fi-in" href="/features/auto-mic-switch/"><img src="/assets/icons/microphone.png" loading="lazy" decoding="async" alt=""><span>Auto Mic Switch</span></a></div>
+      <div class="fi"><a class="fi-in" href="/features/lens-correction/"><img src="/assets/icons/pano.png" loading="lazy" decoding="async" alt=""><span>Lens Correction</span></a></div>
+      <div class="fi"><a class="fi-in" href="/features/framing-guides/"><img src="/assets/icons/grid.png" loading="lazy" decoding="async" alt=""><span>Framing Guides</span></a></div>
+      <div class="fi"><a class="fi-in" href="/features/"><img src="/assets/icons/slider.horizontal.3.png" loading="lazy" decoding="async" alt=""><span>Adjustments</span></a></div>
+      <div class="fi"><a class="fi-in" href="/features/lut/"><img src="/assets/icons/circle.lefthalf.striped.horizontal.png" loading="lazy" decoding="async" alt=""><span>LUTs</span></a></div>
+      <div class="fi"><a class="fi-in" href="/features/return-last-position/"><img src="/assets/icons/arrow.clockwise.png" loading="lazy" decoding="async" alt=""><span>Return Last Position</span></a></div>
+    </div>
+    <div class="frow">
+      <div class="fi"><a class="fi-in" href="/features/"><img src="/assets/icons/chart.bar.png" loading="lazy" decoding="async" alt=""><span>Histogram</span></a></div>
+      <div class="fi"><a class="fi-in" href="/features/"><img src="/assets/icons/camera.png" loading="lazy" decoding="async" alt=""><span>Take Photos</span></a></div>
+      <div class="fi"><a class="fi-in" href="/features/"><img src="/assets/icons/timer.png" loading="lazy" decoding="async" alt=""><span>Timer</span></a></div>
+      <div class="fi"><a class="fi-in" href="/features/obs/"><img src="/assets/icons/play.png" loading="lazy" decoding="async" alt=""><span>OBS Compatible</span></a></div>
+      <div class="fi"><a class="fi-in" href="/features/gimbal-control/"><img src="/assets/icons/plus.magnifyingglass.png" loading="lazy" decoding="async" alt=""><span>Zoom w/ Mouse</span></a></div>
+      <div class="fi"><a class="fi-in" href="/features/gimbal-control/"><img src="/assets/icons/arrow.trianglehead.2.clockwise.rotate.90.png" loading="lazy" decoding="async" alt=""><span>Rotate Camera</span></a></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= Pricing (ESKI, gizli: geri acmak icin hidden ve id="pricing-old" kaldirip yeni bolumu sil) ================= -->
+<section class="sec sec-price" id="pricing-old" data-pz hidden>
+  <div class="pz-wrap">
+    <div class="pz-head">
+      <h2>Start free. Unlock more with Pro.</h2>
+      <p>Essential tools, always free. Unlock the complete <span translate="no">Pocket+</span> experience with Pro. Every Pro plan includes the same powerful features, with the flexibility to choose how you pay.</p>
+      <a class="pz-cmp" href="/free-vs-pro/">Compare Free vs Pro</a>
+    </div>
+    <div class="pz-banner" id="pz-banner">
+      <div class="pz-bt">
+        <p class="pz-bh">Go Pro. Save up to $50.</p>
+        <p class="pz-bp">Unlock <span translate="no">Pocket+</span> Pro at exclusive introductory prices before January 1, 2027.</p>
+      </div>
+      <div class="pz-count" id="pz-count" role="timer" aria-label="Time left for introductory prices">
+        <div><b data-u="d">00</b><span>Days</span></div>
+        <div><b data-u="h">00</b><span>Hrs</span></div>
+        <div><b data-u="m">00</b><span>Mins</span></div>
+        <div><b data-u="s">00</b><span>Secs</span></div>
+      </div>
+    </div>
+    <div class="pz-tabs" role="tablist" aria-label="Plan">
+      <button type="button" role="tab" data-p="monthly" aria-selected="false">Pro Monthly</button>
+      <button type="button" role="tab" data-p="annual" aria-selected="false">Pro Annual</button>
+      <button type="button" role="tab" data-p="lifetime" aria-selected="true">Pro Lifetime</button>
+    </div>
+    <div class="pz-grid" data-sel="lifetime">
+    <article class="pz-plan pz-free">
+      <div class="pz-top">
+        <div class="pz-name"><h3>Essential</h3></div>
+        <p class="pz-desc">Everything you need to get started, free forever.</p>
+        <div class="pz-price"><b>$0.00</b></div>
+        <p class="pz-promo" aria-hidden="true">&nbsp;</p>
+        <p class="pz-bill pz-bill-free">Free forever</p>
+        <details class="dl-dd"><summary class="btn pz-btn pz-btn-free"><span>Download Free</span><svg class="dl-chev" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="dl-menu"><a class="dl-opt os" href="https://github.com/FerdiCildiz/pocket-plus/releases/latest/download/PocketPlus.zip"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg><span>macOS</span></a><a class="dl-opt" href="https://apps.microsoft.com/detail/9pf95668ftwf" target="_blank" rel="noopener" data-umami-event="download-windows"><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M0 3.449 9.75 2.1v9.451H0m10.949-9.602L24 0v11.4H10.949M0 12.6h9.75v9.451L0 20.699M10.949 12.6H24V24l-12.9-1.801"/></svg><span>Windows</span></a></div></details>
+      </div>
+      <details class="pz-feats" open>
+        <summary>What&rsquo;s included</summary>
+        <ul>
+          <li><span class="pz-t"><img src="/assets/img/pricing/9fe2f6f28530567c.svg" width="20" height="20" alt=""><span>Record up to 1080p</span></span></li>
+          <li><span class="pz-t"><img src="/assets/img/pricing/9fe2f6f28530567c.svg" width="20" height="20" alt=""><span>Real-time Live Preview</span></span></li>
+          <li><span class="pz-t"><img src="/assets/img/pricing/9fe2f6f28530567c.svg" width="20" height="20" alt=""><span>Photo Capture</span></span></li>
+          <li><span class="pz-t"><img src="/assets/img/pricing/9fe2f6f28530567c.svg" width="20" height="20" alt=""><span>Joystick Gimbal Control</span></span></li>
+          <li><span class="pz-t"><img src="/assets/img/pricing/9fe2f6f28530567c.svg" width="20" height="20" alt=""><span>Camera Zoom Control</span></span></li>
+          <li><span class="pz-t"><img src="/assets/img/pricing/9fe2f6f28530567c.svg" width="20" height="20" alt=""><span>Keyboard Shortcuts</span></span></li>
+          <li><span class="pz-t"><img src="/assets/img/pricing/9fe2f6f28530567c.svg" width="20" height="20" alt=""><span>Intelligent Face Tracking</span></span></li>
+          <li><span class="pz-t"><img src="/assets/img/pricing/9fe2f6f28530567c.svg" width="20" height="20" alt=""><span>Grid &amp; Horizon Guides</span></span></li>
+          <li><span class="pz-t"><img src="/assets/img/pricing/9fe2f6f28530567c.svg" width="20" height="20" alt=""><span>Automatic DJI Mic Detection</span></span></li>
+          <li><span class="pz-t"><img src="/assets/img/pricing/9fe2f6f28530567c.svg" width="20" height="20" alt=""><span>Live Battery &amp; Storage Status</span></span></li>
+        </ul>
+      </details>
+    </article>
+    <article class="pz-plan pz-pro pz-monthly">
+      <div class="pz-top">
+        <div class="pz-name"><h3>Pro Monthly</h3></div>
+        <p class="pz-desc">Full Pro access with the flexibility to stop any time.</p>
+        <div class="pz-price"><b>$9.99</b><span class="pz-unit">/mo</span></div>
+        <p class="pz-promo">New plan</p>
+        <p class="pz-bill">billed monthly, cancel anytime</p>
+        <a class="btn btn-gold pz-btn" href="https://buy.polar.sh/polar_cl_mcq1lmZFqgyfJyPfkMeBMGwJwu9tJHq89MBFt1IH6cd" target="_blank" rel="noopener" data-plan-buy="monthly">Get Pro Monthly</a>
+      </div>
+      <details class="pz-feats" open>
+        <summary>What&rsquo;s included</summary>
+        <p class="pz-lead">Everything in Essential, plus:</p>
+        <ul>
+<li><span class="pz-t"><img src="/assets/img/pricing/5f313ca10bbede17.svg" width="20" height="20" alt=""><span>Up to 4K recording to computer</span></span><span class="pz-iw"><button type="button" class="pz-i" aria-label="More info" aria-describedby="tip-pz-monthly-0"><img src="/assets/img/pricing/ecc8b9e5b35f4b6d.svg" width="20" height="20" alt=""></button><span class="pz-tip" role="tooltip" id="tip-pz-monthly-0">Record directly to your Mac or Windows PC in up to 4K.</span></span></li>
+<li><span class="pz-t"><img src="/assets/img/pricing/5f313ca10bbede17.svg" width="20" height="20" alt=""><span>Simultaneous Camera &amp; Computer Recording</span></span><span class="pz-iw"><button type="button" class="pz-i" aria-label="More info" aria-describedby="tip-pz-monthly-1"><img src="/assets/img/pricing/ecc8b9e5b35f4b6d.svg" width="20" height="20" alt=""></button><span class="pz-tip" role="tooltip" id="tip-pz-monthly-1">Record to your camera and computer at the same time.</span></span></li>
+<li><span class="pz-t"><img src="/assets/img/pricing/5f313ca10bbede17.svg" width="20" height="20" alt=""><span>Custom Scenes w/ shortcuts</span></span><span class="pz-i pz-i-off" aria-hidden="true"></span></li>
+<li><span class="pz-t"><img src="/assets/img/pricing/5f313ca10bbede17.svg" width="20" height="20" alt=""><span>Intelligent Auto Framing</span></span><span class="pz-i pz-i-off" aria-hidden="true"></span></li>
+<li><span class="pz-t"><img src="/assets/img/pricing/5f313ca10bbede17.svg" width="20" height="20" alt=""><span>Precision Mouse-Drag Control</span></span><span class="pz-i pz-i-off" aria-hidden="true"></span></li>
+<li><span class="pz-t"><img src="/assets/img/pricing/5f313ca10bbede17.svg" width="20" height="20" alt=""><span>2.7K Vertical Recording</span></span><span class="pz-iw"><button type="button" class="pz-i" aria-label="More info" aria-describedby="tip-pz-monthly-5"><img src="/assets/img/pricing/ecc8b9e5b35f4b6d.svg" width="20" height="20" alt=""></button><span class="pz-tip" role="tooltip" id="tip-pz-monthly-5">Record vertical video without rotating your camera.</span></span></li>
+<li><span class="pz-t"><img src="/assets/img/pricing/5f313ca10bbede17.svg" width="20" height="20" alt=""><span>One License for Mac &amp; Windows</span></span><span class="pz-iw"><button type="button" class="pz-i" aria-label="More info" aria-describedby="tip-pz-monthly-6"><img src="/assets/img/pricing/ecc8b9e5b35f4b6d.svg" width="20" height="20" alt=""></button><span class="pz-tip" role="tooltip" id="tip-pz-monthly-6">One license covers one Mac and one Windows PC.</span></span></li>
+<li class="pz-more"><span class="pz-t"><img src="/assets/img/pricing/5f313ca10bbede17.svg" width="20" height="20" alt=""><span>Up to 4K Live Monitoring</span></span><span class="pz-i pz-i-off" aria-hidden="true"></span></li>
+<li class="pz-more"><span class="pz-t"><img src="/assets/img/pricing/5f313ca10bbede17.svg" width="20" height="20" alt=""><span>Virtual Camera Support</span></span><span class="pz-iw"><button type="button" class="pz-i" aria-label="More info" aria-describedby="tip-pz-monthly-8"><img src="/assets/img/pricing/ecc8b9e5b35f4b6d.svg" width="20" height="20" alt=""></button><span class="pz-tip" role="tooltip" id="tip-pz-monthly-8">Use <span translate="no">Pocket+</span> as a webcam in compatible apps.</span></span></li>
+<li class="pz-more"><span class="pz-t"><img src="/assets/img/pricing/5f313ca10bbede17.svg" width="20" height="20" alt=""><span>Zoom, Meet, OBS &amp; Teams, Streamyard Compatibility</span></span><span class="pz-i pz-i-off" aria-hidden="true"></span></li>
+<li class="pz-more"><span class="pz-t"><img src="/assets/img/pricing/5f313ca10bbede17.svg" width="20" height="20" alt=""><span>Built-in &amp; Custom LUTs</span></span><span class="pz-i pz-i-off" aria-hidden="true"></span></li>
+<li class="pz-more"><span class="pz-t"><img src="/assets/img/pricing/5f313ca10bbede17.svg" width="20" height="20" alt=""><span>Scroll-to-Zoom Control</span></span><span class="pz-iw"><button type="button" class="pz-i" aria-label="More info" aria-describedby="tip-pz-monthly-11"><img src="/assets/img/pricing/ecc8b9e5b35f4b6d.svg" width="20" height="20" alt=""></button><span class="pz-tip" role="tooltip" id="tip-pz-monthly-11">Zoom using your mouse scroll wheel.</span></span></li>
+<li class="pz-more"><span class="pz-t"><img src="/assets/img/pricing/5f313ca10bbede17.svg" width="20" height="20" alt=""><span>Vertical Framing Guide</span></span><span class="pz-i pz-i-off" aria-hidden="true"></span></li>
+<li class="pz-more"><span class="pz-t"><img src="/assets/img/pricing/5f313ca10bbede17.svg" width="20" height="20" alt=""><span>Wide-Angle Lens Correction</span></span><span class="pz-iw"><button type="button" class="pz-i" aria-label="More info" aria-describedby="tip-pz-monthly-13"><img src="/assets/img/pricing/ecc8b9e5b35f4b6d.svg" width="20" height="20" alt=""></button><span class="pz-tip" role="tooltip" id="tip-pz-monthly-13">Reduce wide-angle lens distortion.</span></span></li>
+<li class="pz-more"><span class="pz-t"><img src="/assets/img/pricing/5f313ca10bbede17.svg" width="20" height="20" alt=""><span>Compact Mode</span></span><span class="pz-iw"><button type="button" class="pz-i" aria-label="More info" aria-describedby="tip-pz-monthly-14"><img src="/assets/img/pricing/ecc8b9e5b35f4b6d.svg" width="20" height="20" alt=""></button><span class="pz-tip" role="tooltip" id="tip-pz-monthly-14">Access essential controls with less screen space.</span></span></li>
+<li class="pz-more"><span class="pz-t"><img src="/assets/img/pricing/5f313ca10bbede17.svg" width="20" height="20" alt=""><span>Automatic Recall Camera&rsquo;s Latest Position on Startup</span></span><span class="pz-iw"><button type="button" class="pz-i" aria-label="More info" aria-describedby="tip-pz-monthly-15"><img src="/assets/img/pricing/ecc8b9e5b35f4b6d.svg" width="20" height="20" alt=""></button><span class="pz-tip" role="tooltip" id="tip-pz-monthly-15">Restore your last camera position on startup.</span></span></li>
+<li class="pz-more"><span class="pz-t"><img src="/assets/img/pricing/5f313ca10bbede17.svg" width="20" height="20" alt=""><span>All Updates, Including Major Releases</span></span><span class="pz-iw"><button type="button" class="pz-i" aria-label="More info" aria-describedby="tip-pz-monthly-16"><img src="/assets/img/pricing/ecc8b9e5b35f4b6d.svg" width="20" height="20" alt=""></button><span class="pz-tip" role="tooltip" id="tip-pz-monthly-16">All updates included at no extra cost while your Pro license is active.</span></span></li>
+        </ul>
+        <button type="button" class="pz-all" aria-expanded="false"><span class="l-all">See all Pro features</span><span class="l-less">Show less</span></button>
+      </details>
+    </article>
+    <article class="pz-plan pz-pro pz-annual">
+      <div class="pz-top">
+        <div class="pz-name"><h3>Pro Annual</h3></div>
+        <p class="pz-desc">Full Pro access at a lower price, billed once a year.</p>
+        <div class="pz-price"><b>$49.99</b><span class="pz-unit">/yr</span></div>
+        <p class="pz-promo">Save 58% · $59.99/yr from Jan 1</p>
+        <p class="pz-bill">billed yearly</p>
+        <a class="btn btn-gold pz-btn" href="https://buy.polar.sh/polar_cl_7UIIpusC0pUrd4onyC9Xx62QJQMqfLnKbafLk2B0dMf" target="_blank" rel="noopener">Get Pro Annual</a>
+      </div>
+      <details class="pz-feats" open>
+        <summary>What&rsquo;s included</summary>
+        <p class="pz-lead">Everything in Essential, plus:</p>
+        <ul>
+<li><span class="pz-t"><img src="/assets/img/pricing/5f313ca10bbede17.svg" width="20" height="20" alt=""><span>Up to 4K recording to computer</span></span><span class="pz-iw"><button type="button" class="pz-i" aria-label="More info" aria-describedby="tip-pz-annual-0"><img src="/assets/img/pricing/ecc8b9e5b35f4b6d.svg" width="20" height="20" alt=""></button><span class="pz-tip" role="tooltip" id="tip-pz-annual-0">Record directly to your Mac or Windows PC in up to 4K.</span></span></li>
+<li><span class="pz-t"><img src="/assets/img/pricing/5f313ca10bbede17.svg" width="20" height="20" alt=""><span>Simultaneous Camera &amp; Computer Recording</span></span><span class="pz-iw"><button type="button" class="pz-i" aria-label="More info" aria-describedby="tip-pz-annual-1"><img src="/assets/img/pricing/ecc8b9e5b35f4b6d.svg" width="20" height="20" alt=""></button><span class="pz-tip" role="tooltip" id="tip-pz-annual-1">Record to your camera and computer at the same time.</span></span></li>
+<li><span class="pz-t"><img src="/assets/img/pricing/5f313ca10bbede17.svg" width="20" height="20" alt=""><span>Custom Scenes w/ shortcuts</span></span><span class="pz-i pz-i-off" aria-hidden="true"></span></li>
+<li><span class="pz-t"><img src="/assets/img/pricing/5f313ca10bbede17.svg" width="20" height="20" alt=""><span>Intelligent Auto Framing</span></span><span class="pz-i pz-i-off" aria-hidden="true"></span></li>
+<li><span class="pz-t"><img src="/assets/img/pricing/5f313ca10bbede17.svg" width="20" height="20" alt=""><span>Precision Mouse-Drag Control</span></span><span class="pz-i pz-i-off" aria-hidden="true"></span></li>
+<li><span class="pz-t"><img src="/assets/img/pricing/5f313ca10bbede17.svg" width="20" height="20" alt=""><span>2.7K Vertical Recording</span></span><span class="pz-iw"><button type="button" class="pz-i" aria-label="More info" aria-describedby="tip-pz-annual-5"><img src="/assets/img/pricing/ecc8b9e5b35f4b6d.svg" width="20" height="20" alt=""></button><span class="pz-tip" role="tooltip" id="tip-pz-annual-5">Record vertical video without rotating your camera.</span></span></li>
+<li><span class="pz-t"><img src="/assets/img/pricing/5f313ca10bbede17.svg" width="20" height="20" alt=""><span>One License for Mac &amp; Windows</span></span><span class="pz-iw"><button type="button" class="pz-i" aria-label="More info" aria-describedby="tip-pz-annual-6"><img src="/assets/img/pricing/ecc8b9e5b35f4b6d.svg" width="20" height="20" alt=""></button><span class="pz-tip" role="tooltip" id="tip-pz-annual-6">One license covers one Mac and one Windows PC.</span></span></li>
+<li class="pz-more"><span class="pz-t"><img src="/assets/img/pricing/5f313ca10bbede17.svg" width="20" height="20" alt=""><span>Up to 4K Live Monitoring</span></span><span class="pz-i pz-i-off" aria-hidden="true"></span></li>
+<li class="pz-more"><span class="pz-t"><img src="/assets/img/pricing/5f313ca10bbede17.svg" width="20" height="20" alt=""><span>Virtual Camera Support</span></span><span class="pz-iw"><button type="button" class="pz-i" aria-label="More info" aria-describedby="tip-pz-annual-8"><img src="/assets/img/pricing/ecc8b9e5b35f4b6d.svg" width="20" height="20" alt=""></button><span class="pz-tip" role="tooltip" id="tip-pz-annual-8">Use <span translate="no">Pocket+</span> as a webcam in compatible apps.</span></span></li>
+<li class="pz-more"><span class="pz-t"><img src="/assets/img/pricing/5f313ca10bbede17.svg" width="20" height="20" alt=""><span>Zoom, Meet, OBS &amp; Teams, Streamyard Compatibility</span></span><span class="pz-i pz-i-off" aria-hidden="true"></span></li>
+<li class="pz-more"><span class="pz-t"><img src="/assets/img/pricing/5f313ca10bbede17.svg" width="20" height="20" alt=""><span>Built-in &amp; Custom LUTs</span></span><span class="pz-i pz-i-off" aria-hidden="true"></span></li>
+<li class="pz-more"><span class="pz-t"><img src="/assets/img/pricing/5f313ca10bbede17.svg" width="20" height="20" alt=""><span>Scroll-to-Zoom Control</span></span><span class="pz-iw"><button type="button" class="pz-i" aria-label="More info" aria-describedby="tip-pz-annual-11"><img src="/assets/img/pricing/ecc8b9e5b35f4b6d.svg" width="20" height="20" alt=""></button><span class="pz-tip" role="tooltip" id="tip-pz-annual-11">Zoom using your mouse scroll wheel.</span></span></li>
+<li class="pz-more"><span class="pz-t"><img src="/assets/img/pricing/5f313ca10bbede17.svg" width="20" height="20" alt=""><span>Vertical Framing Guide</span></span><span class="pz-i pz-i-off" aria-hidden="true"></span></li>
+<li class="pz-more"><span class="pz-t"><img src="/assets/img/pricing/5f313ca10bbede17.svg" width="20" height="20" alt=""><span>Wide-Angle Lens Correction</span></span><span class="pz-iw"><button type="button" class="pz-i" aria-label="More info" aria-describedby="tip-pz-annual-13"><img src="/assets/img/pricing/ecc8b9e5b35f4b6d.svg" width="20" height="20" alt=""></button><span class="pz-tip" role="tooltip" id="tip-pz-annual-13">Reduce wide-angle lens distortion.</span></span></li>
+<li class="pz-more"><span class="pz-t"><img src="/assets/img/pricing/5f313ca10bbede17.svg" width="20" height="20" alt=""><span>Compact Mode</span></span><span class="pz-iw"><button type="button" class="pz-i" aria-label="More info" aria-describedby="tip-pz-annual-14"><img src="/assets/img/pricing/ecc8b9e5b35f4b6d.svg" width="20" height="20" alt=""></button><span class="pz-tip" role="tooltip" id="tip-pz-annual-14">Access essential controls with less screen space.</span></span></li>
+<li class="pz-more"><span class="pz-t"><img src="/assets/img/pricing/5f313ca10bbede17.svg" width="20" height="20" alt=""><span>Automatic Recall Camera&rsquo;s Latest Position on Startup</span></span><span class="pz-iw"><button type="button" class="pz-i" aria-label="More info" aria-describedby="tip-pz-annual-15"><img src="/assets/img/pricing/ecc8b9e5b35f4b6d.svg" width="20" height="20" alt=""></button><span class="pz-tip" role="tooltip" id="tip-pz-annual-15">Restore your last camera position on startup.</span></span></li>
+<li class="pz-more"><span class="pz-t"><img src="/assets/img/pricing/5f313ca10bbede17.svg" width="20" height="20" alt=""><span>All Updates, Including Major Releases</span></span><span class="pz-iw"><button type="button" class="pz-i" aria-label="More info" aria-describedby="tip-pz-annual-16"><img src="/assets/img/pricing/ecc8b9e5b35f4b6d.svg" width="20" height="20" alt=""></button><span class="pz-tip" role="tooltip" id="tip-pz-annual-16">All updates included at no extra cost while your Pro license is active.</span></span></li>
+        </ul>
+        <button type="button" class="pz-all" aria-expanded="false"><span class="l-all">See all Pro features</span><span class="l-less">Show less</span></button>
+      </details>
+    </article>
+    <article class="pz-plan pz-pro pz-lifetime">
+      <div class="pz-top">
+        <div class="pz-name"><h3>Pro Lifetime</h3><span class="pz-badge">Most popular</span></div>
+        <p class="pz-desc">Pay once and keep <span translate="no">Pocket+</span> Pro for the long run.</p>
+        <div class="pz-price"><b>$79.99</b></div>
+        <p class="pz-promo">$129.99 from Jan 1</p>
+        <p class="pz-bill">one-time payment</p>
+        <a class="btn btn-gold pz-btn" href="https://buy.polar.sh/polar_cl_LyXuhX1YGJwRFNRyzz33PPwTUGBbne2B1VNHk4Fpuer" target="_blank" rel="noopener">Get Pro Lifetime</a>
+      </div>
+      <details class="pz-feats" open>
+        <summary>What&rsquo;s included</summary>
+        <p class="pz-lead">Everything in Essential, plus:</p>
+        <ul>
+<li><span class="pz-t"><img src="/assets/img/pricing/5f313ca10bbede17.svg" width="20" height="20" alt=""><span>Up to 4K recording to computer</span></span><span class="pz-iw"><button type="button" class="pz-i" aria-label="More info" aria-describedby="tip-pz-lifetime-0"><img src="/assets/img/pricing/ecc8b9e5b35f4b6d.svg" width="20" height="20" alt=""></button><span class="pz-tip" role="tooltip" id="tip-pz-lifetime-0">Record directly to your Mac or Windows PC in up to 4K.</span></span></li>
+<li><span class="pz-t"><img src="/assets/img/pricing/5f313ca10bbede17.svg" width="20" height="20" alt=""><span>Simultaneous Camera &amp; Computer Recording</span></span><span class="pz-iw"><button type="button" class="pz-i" aria-label="More info" aria-describedby="tip-pz-lifetime-1"><img src="/assets/img/pricing/ecc8b9e5b35f4b6d.svg" width="20" height="20" alt=""></button><span class="pz-tip" role="tooltip" id="tip-pz-lifetime-1">Record to your camera and computer at the same time.</span></span></li>
+<li><span class="pz-t"><img src="/assets/img/pricing/5f313ca10bbede17.svg" width="20" height="20" alt=""><span>Custom Scenes w/ shortcuts</span></span><span class="pz-i pz-i-off" aria-hidden="true"></span></li>
+<li><span class="pz-t"><img src="/assets/img/pricing/5f313ca10bbede17.svg" width="20" height="20" alt=""><span>Intelligent Auto Framing</span></span><span class="pz-i pz-i-off" aria-hidden="true"></span></li>
+<li><span class="pz-t"><img src="/assets/img/pricing/5f313ca10bbede17.svg" width="20" height="20" alt=""><span>Precision Mouse-Drag Control</span></span><span class="pz-i pz-i-off" aria-hidden="true"></span></li>
+<li><span class="pz-t"><img src="/assets/img/pricing/5f313ca10bbede17.svg" width="20" height="20" alt=""><span>2.7K Vertical Recording</span></span><span class="pz-iw"><button type="button" class="pz-i" aria-label="More info" aria-describedby="tip-pz-lifetime-5"><img src="/assets/img/pricing/ecc8b9e5b35f4b6d.svg" width="20" height="20" alt=""></button><span class="pz-tip" role="tooltip" id="tip-pz-lifetime-5">Record vertical video without rotating your camera.</span></span></li>
+<li><span class="pz-t"><img src="/assets/img/pricing/5f313ca10bbede17.svg" width="20" height="20" alt=""><span>One License for Mac &amp; Windows</span></span><span class="pz-iw"><button type="button" class="pz-i" aria-label="More info" aria-describedby="tip-pz-lifetime-6"><img src="/assets/img/pricing/ecc8b9e5b35f4b6d.svg" width="20" height="20" alt=""></button><span class="pz-tip" role="tooltip" id="tip-pz-lifetime-6">One license covers one Mac and one Windows PC.</span></span></li>
+<li class="pz-more"><span class="pz-t"><img src="/assets/img/pricing/5f313ca10bbede17.svg" width="20" height="20" alt=""><span>Up to 4K Live Monitoring</span></span><span class="pz-i pz-i-off" aria-hidden="true"></span></li>
+<li class="pz-more"><span class="pz-t"><img src="/assets/img/pricing/5f313ca10bbede17.svg" width="20" height="20" alt=""><span>Virtual Camera Support</span></span><span class="pz-iw"><button type="button" class="pz-i" aria-label="More info" aria-describedby="tip-pz-lifetime-8"><img src="/assets/img/pricing/ecc8b9e5b35f4b6d.svg" width="20" height="20" alt=""></button><span class="pz-tip" role="tooltip" id="tip-pz-lifetime-8">Use <span translate="no">Pocket+</span> as a webcam in compatible apps.</span></span></li>
+<li class="pz-more"><span class="pz-t"><img src="/assets/img/pricing/5f313ca10bbede17.svg" width="20" height="20" alt=""><span>Zoom, Meet, OBS &amp; Teams, Streamyard Compatibility</span></span><span class="pz-i pz-i-off" aria-hidden="true"></span></li>
+<li class="pz-more"><span class="pz-t"><img src="/assets/img/pricing/5f313ca10bbede17.svg" width="20" height="20" alt=""><span>Built-in &amp; Custom LUTs</span></span><span class="pz-i pz-i-off" aria-hidden="true"></span></li>
+<li class="pz-more"><span class="pz-t"><img src="/assets/img/pricing/5f313ca10bbede17.svg" width="20" height="20" alt=""><span>Scroll-to-Zoom Control</span></span><span class="pz-iw"><button type="button" class="pz-i" aria-label="More info" aria-describedby="tip-pz-lifetime-11"><img src="/assets/img/pricing/ecc8b9e5b35f4b6d.svg" width="20" height="20" alt=""></button><span class="pz-tip" role="tooltip" id="tip-pz-lifetime-11">Zoom using your mouse scroll wheel.</span></span></li>
+<li class="pz-more"><span class="pz-t"><img src="/assets/img/pricing/5f313ca10bbede17.svg" width="20" height="20" alt=""><span>Vertical Framing Guide</span></span><span class="pz-i pz-i-off" aria-hidden="true"></span></li>
+<li class="pz-more"><span class="pz-t"><img src="/assets/img/pricing/5f313ca10bbede17.svg" width="20" height="20" alt=""><span>Wide-Angle Lens Correction</span></span><span class="pz-iw"><button type="button" class="pz-i" aria-label="More info" aria-describedby="tip-pz-lifetime-13"><img src="/assets/img/pricing/ecc8b9e5b35f4b6d.svg" width="20" height="20" alt=""></button><span class="pz-tip" role="tooltip" id="tip-pz-lifetime-13">Reduce wide-angle lens distortion.</span></span></li>
+<li class="pz-more"><span class="pz-t"><img src="/assets/img/pricing/5f313ca10bbede17.svg" width="20" height="20" alt=""><span>Compact Mode</span></span><span class="pz-iw"><button type="button" class="pz-i" aria-label="More info" aria-describedby="tip-pz-lifetime-14"><img src="/assets/img/pricing/ecc8b9e5b35f4b6d.svg" width="20" height="20" alt=""></button><span class="pz-tip" role="tooltip" id="tip-pz-lifetime-14">Access essential controls with less screen space.</span></span></li>
+<li class="pz-more"><span class="pz-t"><img src="/assets/img/pricing/5f313ca10bbede17.svg" width="20" height="20" alt=""><span>Automatic Recall Camera&rsquo;s Latest Position on Startup</span></span><span class="pz-iw"><button type="button" class="pz-i" aria-label="More info" aria-describedby="tip-pz-lifetime-15"><img src="/assets/img/pricing/ecc8b9e5b35f4b6d.svg" width="20" height="20" alt=""></button><span class="pz-tip" role="tooltip" id="tip-pz-lifetime-15">Restore your last camera position on startup.</span></span></li>
+<li class="pz-more"><span class="pz-t"><img src="/assets/img/pricing/5f313ca10bbede17.svg" width="20" height="20" alt=""><span>All Updates, Including Major Releases</span></span><span class="pz-iw"><button type="button" class="pz-i" aria-label="More info" aria-describedby="tip-pz-lifetime-16"><img src="/assets/img/pricing/ecc8b9e5b35f4b6d.svg" width="20" height="20" alt=""></button><span class="pz-tip" role="tooltip" id="tip-pz-lifetime-16">All updates included at no extra cost while your Pro license is active.</span></span></li>
+        </ul>
+        <button type="button" class="pz-all" aria-expanded="false"><span class="l-all">See all Pro features</span><span class="l-less">Show less</span></button>
+      </details>
+    </article>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var end = new Date(2027, 0, 1, 0, 0, 0).getTime(), box = document.getElementById('pz-count'), ban = document.getElementById('pz-banner');
+      function pad(n) { return (n < 10 ? '0' : '') + n; }
+      function tick() {
+        var t = Math.max(0, end - Date.now());
+        if (t === 0 && ban) { ban.hidden = true; return; }
+        var v = { d: Math.floor(t / 864e5), h: Math.floor(t / 36e5) % 24, m: Math.floor(t / 6e4) % 60, s: Math.floor(t / 1e3) % 60 };
+        for (var k in v) { var el = box.querySelector('[data-u="' + k + '"]'); if (el) el.textContent = pad(v[k]); }
+        setTimeout(tick, 1000);
+      }
+      if (box) tick();
+      // özellik listeleri hep açık
+      var mq = window.matchMedia('(min-width: 1001px)');
+      function sync() { document.querySelectorAll('.pz-feats').forEach(function (d) { d.open = true; }); }
+      sync(); (mq.addEventListener ? mq.addEventListener('change', sync) : mq.addListener(sync));
+      document.querySelectorAll('.pz-all').forEach(function (b) { b.addEventListener('click', function () {
+        var d = b.closest('.pz-feats'), on = !d.hasAttribute('data-all');
+        if (on) d.setAttribute('data-all', ''); else d.removeAttribute('data-all');
+        b.setAttribute('aria-expanded', on ? 'true' : 'false');
+      }); });
+      // telefonda plan sekmeleri: aynı anda tek Pro kartı
+      var grid = document.querySelector('.pz-grid'), tabs = document.querySelectorAll('.pz-tabs button');
+      tabs.forEach(function (t) { t.addEventListener('click', function () {
+        grid.setAttribute('data-sel', t.getAttribute('data-p'));
+        tabs.forEach(function (x) { x.setAttribute('aria-selected', x === t ? 'true' : 'false'); });
+        if (open) hide(open);
+      }); });
+      // ipucu: hover, klavye odağı, dokunma. Kart kırpmasına takılmasın diye fixed konumlanır ve ekrana sığdırılır.
+      var open = null, M = 8;
+      function place(btn) {
+        var tip = btn.parentNode.querySelector('.pz-tip'), r = btn.getBoundingClientRect(), vw = document.documentElement.clientWidth, vh = window.innerHeight;
+        tip.style.left = '0px'; tip.style.top = '0px';
+        var tw = tip.offsetWidth, th = tip.offsetHeight;
+        var left = Math.min(Math.max(M, r.left + r.width / 2 - tw / 2), vw - tw - M);
+        var top = r.top - th - M, flip = top < M;
+        if (flip) top = Math.min(r.bottom + M, vh - th - M);
+        tip.style.left = Math.round(left) + 'px'; tip.style.top = Math.round(Math.max(M, top)) + 'px';
+        tip.style.setProperty('--ax', Math.round(Math.min(Math.max(14, r.left + r.width / 2 - left), tw - 14)) + 'px');
+        tip.classList.toggle('below', flip);
+      }
+      function show(btn) { if (open && open !== btn) hide(open); open = btn; var tip = btn.parentNode.querySelector('.pz-tip'); place(btn); tip.classList.add('on'); btn.setAttribute('aria-expanded', 'true'); }
+      function hide(btn) { if (!btn) return; btn.parentNode.querySelector('.pz-tip').classList.remove('on'); btn.removeAttribute('aria-expanded'); if (open === btn) open = null; }
+      document.querySelectorAll('.pz-iw').forEach(function (w) {
+        var b = w.querySelector('.pz-i');
+        w.addEventListener('mouseenter', function () { show(b); });
+        w.addEventListener('mouseleave', function () { if (document.activeElement !== b) hide(b); });
+        b.addEventListener('focus', function () { show(b); });
+        b.addEventListener('blur', function () { hide(b); });
+        b.addEventListener('click', function (e) { e.stopPropagation(); (open === b && b.getAttribute('aria-expanded') === 'true' && w.classList.contains('tapped')) ? (w.classList.remove('tapped'), hide(b)) : (w.classList.add('tapped'), show(b)); });
+      });
+      document.addEventListener('click', function () { document.querySelectorAll('.pz-iw.tapped').forEach(function (w) { w.classList.remove('tapped'); }); hide(open); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && open) { var b = open; hide(b); b.blur(); } });
+      window.addEventListener('scroll', function () { if (open) place(open); }, { passive: true });
+      window.addEventListener('resize', function () { if (open) place(open); });
+    })();
+  </script>
+</section>
+
+<!-- ================= Pricing (yeni, 4 kart + ortak ozellik panelleri) ================= -->
+<section class="sec sec-pp" id="pricing">
+  <div class="pz-wrap">
+    <div class="pz-head">
+      <h2>Start free. Unlock more with Pro.</h2>
+      <p>Essential tools, always free. Unlock the complete Pocket+ experience with Pro. Every Pro plan includes the same powerful features, with the flexibility to choose how you pay.</p>
+      <a class="pz-cmp" href="/free-vs-pro/">Compare Free vs Pro</a>
+    </div>
+    <div class="pz-banner" id="pp-banner">
+      <div class="pz-bt">
+        <p class="pz-bh">Go Pro. Save up to $50.</p>
+        <p class="pz-bp">Unlock Pocket+ Pro at exclusive introductory prices before January 1, 2027.</p>
+      </div>
+      <div class="pz-count" id="pp-count" role="timer" aria-label="Time left for introductory prices">
+        <div><b data-u="d">00</b><span>Days</span></div>
+        <div><b data-u="h">00</b><span>Hrs</span></div>
+        <div><b data-u="m">00</b><span>Mins</span></div>
+        <div><b data-u="s">00</b><span>Secs</span></div>
+      </div>
+    </div>
+    <div class="pp-grid">
+      <article class="pp-card pp-free"><div class="pz-top">
+        <div class="pz-name"><h3>Essential</h3></div>
+        <p class="pz-desc">Everything you need to get started, free forever.</p>
+        <div class="pz-price"><b>$0.00</b></div>
+        <p class="pz-promo" aria-hidden="true">&nbsp;</p>
+        <p class="pz-bill pz-bill-free">Free forever</p>
+        <details class="dl-dd"><summary class="btn pz-btn pz-btn-free"><span>Download Free</span><svg class="dl-chev" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="dl-menu"><a class="dl-opt os" href="https://github.com/FerdiCildiz/pocket-plus/releases/latest/download/PocketPlus.zip"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg><span>macOS</span></a><a class="dl-opt" href="https://apps.microsoft.com/detail/9pf95668ftwf" target="_blank" rel="noopener" data-umami-event="download-windows"><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M0 3.449 9.75 2.1v9.451H0m10.949-9.602L24 0v11.4H10.949M0 12.6h9.75v9.451L0 20.699M10.949 12.6H24V24l-12.9-1.801"/></svg><span>Windows</span></a></div></details>
+      </div></article>
+      <article class="pp-card pp-monthly"><div class="pz-top">
+        <div class="pz-name"><h3>Pro Monthly</h3></div>
+        <p class="pz-desc">Full Pro access with the flexibility to stop any time.</p>
+        <div class="pz-price"><b>$9.99</b><span class="pz-unit">/mo</span></div>
+        <p class="pz-promo">New plan</p>
+        <p class="pz-bill">billed monthly, cancel anytime</p>
+        <a class="btn pz-btn pp-out" href="https://buy.polar.sh/polar_cl_mcq1lmZFqgyfJyPfkMeBMGwJwu9tJHq89MBFt1IH6cd" target="_blank" rel="noopener" data-plan-buy="monthly">Get Pro Monthly</a>
+      </div></article>
+      <article class="pp-card pp-annual"><div class="pz-top">
+        <div class="pz-name"><h3>Pro Annual</h3></div>
+        <p class="pz-desc">Full Pro access at a lower price, billed once a year.</p>
+        <div class="pz-price"><b>$49.99</b><span class="pz-unit">/yr</span></div>
+        <p class="pz-promo">Save 58% · $59.99/yr from Jan 1</p>
+        <p class="pz-bill">billed yearly</p>
+        <a class="btn pz-btn pp-out" href="https://buy.polar.sh/polar_cl_7UIIpusC0pUrd4onyC9Xx62QJQMqfLnKbafLk2B0dMf" target="_blank" rel="noopener">Get Pro Annual</a>
+      </div></article>
+      <article class="pp-card pp-lifetime"><div class="pz-top">
+        <div class="pz-name"><h3>Pro Lifetime</h3><span class="pz-badge">Most popular</span></div>
+        <p class="pz-desc">Pay once and keep Pocket+ Pro for the long run.</p>
+        <div class="pz-price"><b>$79.99</b></div>
+        <p class="pz-promo">$129.99 from Jan 1</p>
+        <p class="pz-bill">one-time payment</p>
+        <a class="btn btn-gold pz-btn" href="https://buy.polar.sh/polar_cl_LyXuhX1YGJwRFNRyzz33PPwTUGBbne2B1VNHk4Fpuer" target="_blank" rel="noopener">Get Pro Lifetime</a>
+      </div></article>
+      <section class="pp-panel pp-basic" aria-labelledby="pp-basic-h">
+        <h3 id="pp-basic-h">Essential includes</h3>
+        <ul>
+<li><span class="pz-t"><img src="/assets/img/pricing/9fe2f6f28530567c.svg" width="20" height="20" alt=""><span>Record up to 1080p</span></span></li>
+          <li><span class="pz-t"><img src="/assets/img/pricing/9fe2f6f28530567c.svg" width="20" height="20" alt=""><span>Real-time Live Preview</span></span></li>
+          <li><span class="pz-t"><img src="/assets/img/pricing/9fe2f6f28530567c.svg" width="20" height="20" alt=""><span>Photo Capture</span></span></li>
+          <li><span class="pz-t"><img src="/assets/img/pricing/9fe2f6f28530567c.svg" width="20" height="20" alt=""><span>Joystick Gimbal Control</span></span></li>
+          <li><span class="pz-t"><img src="/assets/img/pricing/9fe2f6f28530567c.svg" width="20" height="20" alt=""><span>Camera Zoom Control</span></span></li>
+          <li><span class="pz-t"><img src="/assets/img/pricing/9fe2f6f28530567c.svg" width="20" height="20" alt=""><span>Keyboard Shortcuts</span></span></li>
+          <li><span class="pz-t"><img src="/assets/img/pricing/9fe2f6f28530567c.svg" width="20" height="20" alt=""><span>Intelligent Face Tracking</span></span></li>
+          <li><span class="pz-t"><img src="/assets/img/pricing/9fe2f6f28530567c.svg" width="20" height="20" alt=""><span>Grid &amp; Horizon Guides</span></span></li>
+          <li><span class="pz-t"><img src="/assets/img/pricing/9fe2f6f28530567c.svg" width="20" height="20" alt=""><span>Automatic DJI Mic Detection</span></span></li>
+          <li><span class="pz-t"><img src="/assets/img/pricing/9fe2f6f28530567c.svg" width="20" height="20" alt=""><span>Live Battery &amp; Storage Status</span></span></li>
+        </ul>
+      </section>
+      <section class="pp-panel pp-pro" aria-labelledby="pp-pro-h">
+        <h3 id="pp-pro-h">Everything in Essential, plus</h3>
+        <ul>
+<li><span class="pz-t"><img src="/assets/img/pricing/5f313ca10bbede17.svg" width="20" height="20" alt=""><span>Up to 4K recording to computer</span></span><span class="pz-iw"><button type="button" class="pz-i" aria-label="More info" aria-describedby="tip-pp-0"><img src="/assets/img/pricing/ecc8b9e5b35f4b6d.svg" width="20" height="20" alt=""></button><span class="pz-tip" role="tooltip" id="tip-pp-0">Record directly to your Mac or Windows PC in up to 4K.</span></span></li>
+<li><span class="pz-t"><img src="/assets/img/pricing/5f313ca10bbede17.svg" width="20" height="20" alt=""><span>Simultaneous Camera &amp; Computer Recording</span></span><span class="pz-iw"><button type="button" class="pz-i" aria-label="More info" aria-describedby="tip-pp-1"><img src="/assets/img/pricing/ecc8b9e5b35f4b6d.svg" width="20" height="20" alt=""></button><span class="pz-tip" role="tooltip" id="tip-pp-1">Record to your camera and computer at the same time.</span></span></li>
+<li><span class="pz-t"><img src="/assets/img/pricing/5f313ca10bbede17.svg" width="20" height="20" alt=""><span>Custom Scenes w/ shortcuts</span></span><span class="pz-i pz-i-off" aria-hidden="true"></span></li>
+<li><span class="pz-t"><img src="/assets/img/pricing/5f313ca10bbede17.svg" width="20" height="20" alt=""><span>Intelligent Auto Framing</span></span><span class="pz-i pz-i-off" aria-hidden="true"></span></li>
+<li><span class="pz-t"><img src="/assets/img/pricing/5f313ca10bbede17.svg" width="20" height="20" alt=""><span>Precision Mouse-Drag Control</span></span><span class="pz-i pz-i-off" aria-hidden="true"></span></li>
+<li><span class="pz-t"><img src="/assets/img/pricing/5f313ca10bbede17.svg" width="20" height="20" alt=""><span>2.7K Vertical Recording</span></span><span class="pz-iw"><button type="button" class="pz-i" aria-label="More info" aria-describedby="tip-pp-5"><img src="/assets/img/pricing/ecc8b9e5b35f4b6d.svg" width="20" height="20" alt=""></button><span class="pz-tip" role="tooltip" id="tip-pp-5">Record vertical video without rotating your camera.</span></span></li>
+<li><span class="pz-t"><img src="/assets/img/pricing/5f313ca10bbede17.svg" width="20" height="20" alt=""><span>One License for Mac &amp; Windows</span></span><span class="pz-iw"><button type="button" class="pz-i" aria-label="More info" aria-describedby="tip-pp-6"><img src="/assets/img/pricing/ecc8b9e5b35f4b6d.svg" width="20" height="20" alt=""></button><span class="pz-tip" role="tooltip" id="tip-pp-6">One license covers one Mac and one Windows PC.</span></span></li>
+<li class="pz-more"><span class="pz-t"><img src="/assets/img/pricing/5f313ca10bbede17.svg" width="20" height="20" alt=""><span>Up to 4K Live Monitoring</span></span><span class="pz-i pz-i-off" aria-hidden="true"></span></li>
+<li class="pz-more"><span class="pz-t"><img src="/assets/img/pricing/5f313ca10bbede17.svg" width="20" height="20" alt=""><span>Virtual Camera Support</span></span><span class="pz-iw"><button type="button" class="pz-i" aria-label="More info" aria-describedby="tip-pp-8"><img src="/assets/img/pricing/ecc8b9e5b35f4b6d.svg" width="20" height="20" alt=""></button><span class="pz-tip" role="tooltip" id="tip-pp-8">Use Pocket+ as a webcam in compatible apps.</span></span></li>
+<li class="pz-more"><span class="pz-t"><img src="/assets/img/pricing/5f313ca10bbede17.svg" width="20" height="20" alt=""><span>Zoom, Meet, OBS &amp; Teams, Streamyard Compatibility</span></span><span class="pz-i pz-i-off" aria-hidden="true"></span></li>
+<li class="pz-more"><span class="pz-t"><img src="/assets/img/pricing/5f313ca10bbede17.svg" width="20" height="20" alt=""><span>Built-in &amp; Custom LUTs</span></span><span class="pz-i pz-i-off" aria-hidden="true"></span></li>
+<li class="pz-more"><span class="pz-t"><img src="/assets/img/pricing/5f313ca10bbede17.svg" width="20" height="20" alt=""><span>Scroll-to-Zoom Control</span></span><span class="pz-iw"><button type="button" class="pz-i" aria-label="More info" aria-describedby="tip-pp-11"><img src="/assets/img/pricing/ecc8b9e5b35f4b6d.svg" width="20" height="20" alt=""></button><span class="pz-tip" role="tooltip" id="tip-pp-11">Zoom using your mouse scroll wheel.</span></span></li>
+<li class="pz-more"><span class="pz-t"><img src="/assets/img/pricing/5f313ca10bbede17.svg" width="20" height="20" alt=""><span>Vertical Framing Guide</span></span><span class="pz-i pz-i-off" aria-hidden="true"></span></li>
+<li class="pz-more"><span class="pz-t"><img src="/assets/img/pricing/5f313ca10bbede17.svg" width="20" height="20" alt=""><span>Wide-Angle Lens Correction</span></span><span class="pz-iw"><button type="button" class="pz-i" aria-label="More info" aria-describedby="tip-pp-13"><img src="/assets/img/pricing/ecc8b9e5b35f4b6d.svg" width="20" height="20" alt=""></button><span class="pz-tip" role="tooltip" id="tip-pp-13">Reduce wide-angle lens distortion.</span></span></li>
+<li class="pz-more"><span class="pz-t"><img src="/assets/img/pricing/5f313ca10bbede17.svg" width="20" height="20" alt=""><span>Compact Mode</span></span><span class="pz-iw"><button type="button" class="pz-i" aria-label="More info" aria-describedby="tip-pp-14"><img src="/assets/img/pricing/ecc8b9e5b35f4b6d.svg" width="20" height="20" alt=""></button><span class="pz-tip" role="tooltip" id="tip-pp-14">Access essential controls with less screen space.</span></span></li>
+<li class="pz-more"><span class="pz-t"><img src="/assets/img/pricing/5f313ca10bbede17.svg" width="20" height="20" alt=""><span>Automatic Recall Camera&rsquo;s Latest Position on Startup</span></span><span class="pz-iw"><button type="button" class="pz-i" aria-label="More info" aria-describedby="tip-pp-15"><img src="/assets/img/pricing/ecc8b9e5b35f4b6d.svg" width="20" height="20" alt=""></button><span class="pz-tip" role="tooltip" id="tip-pp-15">Restore your last camera position on startup.</span></span></li>
+<li class="pz-more"><span class="pz-t"><img src="/assets/img/pricing/5f313ca10bbede17.svg" width="20" height="20" alt=""><span>All Updates, Including Major Releases</span></span><span class="pz-iw"><button type="button" class="pz-i" aria-label="More info" aria-describedby="tip-pp-16"><img src="/assets/img/pricing/ecc8b9e5b35f4b6d.svg" width="20" height="20" alt=""></button><span class="pz-tip" role="tooltip" id="tip-pp-16">All updates included at no extra cost while your Pro license is active.</span></span></li>
+        </ul>
+        <button type="button" class="pz-all" aria-expanded="false"><span class="l-all">See all Pro features</span><span class="l-less">Show less</span></button>
+      </section>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var end = new Date(2027, 0, 1, 0, 0, 0).getTime(), box = document.getElementById('pp-count'), ban = document.getElementById('pp-banner');
+      function pad(n) { return (n < 10 ? '0' : '') + n; }
+      function tick() {
+        var t = Math.max(0, end - Date.now());
+        if (t === 0 && ban) { ban.hidden = true; return; }
+        var v = { d: Math.floor(t / 864e5), h: Math.floor(t / 36e5) % 24, m: Math.floor(t / 6e4) % 60, s: Math.floor(t / 1e3) % 60 };
+        for (var k in v) { var el = box.querySelector('[data-u="' + k + '"]'); if (el) el.textContent = pad(v[k]); }
+        setTimeout(tick, 1000);
+      }
+      if (box) tick();
+      var sec = document.getElementById('pricing');
+      var all = sec.querySelector('.pz-all'), pan = sec.querySelector('.pp-pro');
+      all.addEventListener('click', function () {
+        var on = !pan.hasAttribute('data-all');
+        if (on) pan.setAttribute('data-all', ''); else pan.removeAttribute('data-all');
+        all.setAttribute('aria-expanded', on ? 'true' : 'false');
+      });
+      // ipucu: hover, klavye odagi, dokunma (eski bolumle ayni davranis; fixed konum, ekrana sigdirilir)
+      var open = null, M = 8;
+      function place(btn) {
+        var tip = btn.parentNode.querySelector('.pz-tip'), r = btn.getBoundingClientRect(), vw = document.documentElement.clientWidth, vh = window.innerHeight;
+        tip.style.left = '0px'; tip.style.top = '0px';
+        var tw = tip.offsetWidth, th = tip.offsetHeight;
+        var left = Math.min(Math.max(M, r.left + r.width / 2 - tw / 2), vw - tw - M);
+        var top = r.top - th - M, flip = top < M;
+        if (flip) top = Math.min(r.bottom + M, vh - th - M);
+        tip.style.left = Math.round(left) + 'px'; tip.style.top = Math.round(Math.max(M, top)) + 'px';
+        tip.style.setProperty('--ax', Math.round(Math.min(Math.max(14, r.left + r.width / 2 - left), tw - 14)) + 'px');
+        tip.classList.toggle('below', flip);
+      }
+      function show(btn) { if (open && open !== btn) hide(open); open = btn; var tip = btn.parentNode.querySelector('.pz-tip'); place(btn); tip.classList.add('on'); btn.setAttribute('aria-expanded', 'true'); }
+      function hide(btn) { if (!btn) return; btn.parentNode.querySelector('.pz-tip').classList.remove('on'); btn.removeAttribute('aria-expanded'); if (open === btn) open = null; }
+      sec.querySelectorAll('.pz-iw').forEach(function (w) {
+        var b = w.querySelector('.pz-i');
+        w.addEventListener('mouseenter', function () { show(b); });
+        w.addEventListener('mouseleave', function () { if (document.activeElement !== b) hide(b); });
+        b.addEventListener('focus', function () { show(b); });
+        b.addEventListener('blur', function () { hide(b); });
+        b.addEventListener('click', function (e) { e.stopPropagation(); (open === b && b.getAttribute('aria-expanded') === 'true' && w.classList.contains('tapped')) ? (w.classList.remove('tapped'), hide(b)) : (w.classList.add('tapped'), show(b)); });
+      });
+      document.addEventListener('click', function () { sec.querySelectorAll('.pz-iw.tapped').forEach(function (w) { w.classList.remove('tapped'); }); hide(open); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && open) { var b = open; hide(b); b.blur(); } });
+      window.addEventListener('scroll', function () { if (open) place(open); }, { passive: true });
+      window.addEventListener('resize', function () { if (open) place(open); });
+    })();
+  </script>
+</section>
+<ul class="pp-trust"><li><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4" width="12" height="9" rx="1.5"/><path d="M5.5 16.5h6M8.5 13v3.5"/><rect x="15.5" y="8" width="6" height="11" rx="1.5"/><path d="M18.5 16.5h.01"/></svg><span>One Mac + one Windows PC</span></li><li><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5M12 15v2"/></svg><span>Secure checkout</span></li><li><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9M20 4v4.5h-4.5"/><path d="M9 12.5l2.2 2.2L15.5 10"/></svg><span>All updates included with Pro</span></li></ul>
+
+<!-- ================= FAQ ================= -->
+<section class="sec sec-faq" id="faq">
+  <div class="sec-head center">
+    <h2>Good to know</h2>
+    <p>Quick answers to the questions we hear most.</p>
+    <a class="btn btn-glass btn-lg" href="/faq/">See all questions</a>
+  </div>
+  <div class="faq">
+<details open><summary><span>Which cameras does it work with?</span><img class="chev" loading="lazy" decoding="async" src="/assets/icons/chevron.down.png" alt=""></summary><div><p>Pocket+ works with the DJI Osmo Pocket 2, 3, 4 and 4P, connected over USB-C in Webcam mode. It's developed and tested mostly on the Pocket 3. You need macOS 15 Sequoia or later on an Apple Silicon Mac. Intel Macs haven't been tested. On Windows you need Windows 10 version 1809 or later (Windows 11 works too), on x64 or ARM64 processors.</p></div></details>
+    <details><summary><span>Is Pocket+ free?</span><img class="chev" loading="lazy" decoding="async" src="/assets/icons/chevron.down.png" alt=""></summary><div><p>Yes. Recording up to 1080p, photos, the joystick, zoom and face tracking are free. Pro is $9.99 a month, $49.99 a year or a one-time $79.99, with no account, and adds 4K, LUTs, scenes, auto frame and more.</p></div></details>
+    <details><summary><span>What does Pro add?</span><img class="chev" loading="lazy" decoding="async" src="/assets/icons/chevron.down.png" alt=""></summary><div><p>Pro adds 4K recording, built-in and custom LUTs, custom scenes, auto framing, vertical recording and virtual camera support, among other things. Everything in Free stays free.</p></div></details>
+    <details><summary><span>Is Pro a subscription?</span><img class="chev" loading="lazy" decoding="async" src="/assets/icons/chevron.down.png" alt=""></summary><div><p>You choose. Pro Monthly and Pro Annual renew until you cancel, and you can cancel any time. Pro Lifetime is a single payment that never renews. There's no account to create: your license key arrives by email.</p></div></details>
+    <details><summary><span>Can I use one license on both Mac and Windows?</span><img class="chev" loading="lazy" decoding="async" src="/assets/icons/chevron.down.png" alt=""></summary><div><p>Yes. One Pro license activates Pro on 1 Mac and 1 Windows PC, with the same license key.</p></div></details>
+    <details><summary><span>Will I get future updates?</span><img class="chev" loading="lazy" decoding="async" src="/assets/icons/chevron.down.png" alt=""></summary><div><p>Yes. Pocket+ checks for updates inside the app, and your Pro plan includes them. Pro Lifetime includes all future updates, including major releases, with nothing more to pay.</p></div></details>
+    <details><summary><span>Can I use it with OBS or Google Meet?</span><img class="chev" loading="lazy" decoding="async" src="/assets/icons/chevron.down.png" alt=""></summary><div><p>Yes. Pocket+ controls the gimbal and zoom while OBS, Google Meet or a WhatsApp video call uses the camera, so you can steer it live.</p></div></details>
+    <details><summary><span>Is the app notarized?</span><img class="chev" loading="lazy" decoding="async" src="/assets/icons/chevron.down.png" alt=""></summary><div><p>Yes. Pocket+ is signed with an Apple Developer ID and notarized by Apple, so macOS opens it without a security warning. The app makes no network calls except update checks and license checks.</p></div></details>
+  </div>
+</section>
+
+<!-- ================= Download CTA ================= -->
+<section class="sec sec-cta" id="download">
+  <div class="cta-card">
+    <div class="cta-copy">
+      <h2>Download Pocket+ Now!</h2>
+      <p>Take full control of your DJI Osmo Pocket from your Mac or PC. Download for free and start creating in minutes.</p>
+      <div class="cta-btns">
+        <div class="cta-col">
+          <details class="dl-dd"><summary class="btn btn-glass btn-lg"><span>Free Download</span><svg class="dl-chev" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="dl-menu"><a class="dl-opt os" href="https://github.com/FerdiCildiz/pocket-plus/releases/latest/download/PocketPlus.zip"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg><span>macOS</span></a><a class="dl-opt" href="https://apps.microsoft.com/detail/9pf95668ftwf" target="_blank" rel="noopener" data-umami-event="download-windows"><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M0 3.449 9.75 2.1v9.451H0m10.949-9.602L24 0v11.4H10.949M0 12.6h9.75v9.451L0 20.699M10.949 12.6H24V24l-12.9-1.801"/></svg><span>Windows</span></a></div></details>
+          <p class="avail"><span>Available on</span>
+            <a class="os" href="https://github.com/FerdiCildiz/pocket-plus/releases/latest/download/PocketPlus.zip" aria-label="macOS" title="macOS 15 or later, Apple Silicon"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg></a>
+            <a class="os" href="https://apps.microsoft.com/detail/9pf95668ftwf" target="_blank" rel="noopener" data-umami-event="download-windows" aria-label="Windows" title="Microsoft Store"><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M0 3.449 9.75 2.1v9.451H0m10.949-9.602L24 0v11.4H10.949M0 12.6h9.75v9.451L0 20.699M10.949 12.6H24V24l-12.9-1.801"/></svg></a>
+          </p>
+        </div>
+        <div class="cta-col">
+          <a class="btn btn-gold btn-lg" href="#pricing">Get Pro Version</a>
+          <p class="avail"><span>One license: 1 Mac + 1 Windows PC</span></p>
+        </div>
+      </div>
+      <div class="cta-links">
+        <a href="https://github.com/FerdiCildiz/pocket-plus" target="_blank" rel="noopener">Star on GitHub</a>
+        <a href="https://www.reddit.com/r/PocketPlus/" target="_blank" rel="noopener">Official Subreddit</a>
+      </div>
+    </div>
+    <img class="cta-cam" src="/assets/img/pocket-cta.webp" loading="lazy" decoding="async" width="253" height="460" alt="">
+    <img class="pl p1" loading="lazy" decoding="async" src="/assets/img/plus1.svg" alt=""><img class="pl p2" loading="lazy" decoding="async" src="/assets/img/plus2.svg" alt=""><img class="pl p3" loading="lazy" decoding="async" src="/assets/img/plus3.svg" alt=""><img class="pl p4" loading="lazy" decoding="async" src="/assets/img/plus4.svg" alt=""><img class="pl p5" loading="lazy" decoding="async" src="/assets/img/plus5.svg" alt="">
+  </div>
+</section>
+
+<!-- ================= Footer ================= -->
+<footer class="foot">
+  <div class="foot-in">
+    <div class="foot-top">
+      <a class="foot-brand" href="/"><span class="fb-icon"><img src="/assets/logo-icon.svg" width="60" height="60" alt=""></span><span>Pocket+</span></a>
+      <nav class="foot-cols" aria-label="Footer">
+        <div class="foot-col"><p class="foot-h">Pocket+</p><a href="#pricing">Pricing</a><a href="/features/">Features</a><a href="/use-cases/">Use Cases</a><a href="/blog/">Blog</a><a href="/faq/">FAQ</a></div>
+        <div class="foot-col"><p class="foot-h">Links</p><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></div>
+        <div class="foot-col"><p class="foot-h">Social</p><a class="ig" href="https://instagram.com/pocketplus.app" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#fff" stroke-width="1.5"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".9" fill="#fff" stroke="none"/></svg><span>Instagram</span></a><a class="ig" href="https://youtube.com/@pocketplusapp" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#fff" stroke-width="1.5"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10 9.2v5.6l4.8-2.8z" fill="#fff" stroke="none"/></svg><span>YouTube</span></a><a class="ig" href="https://tiktok.com/@pocketplus.app" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 3.5v10.2a3.7 3.7 0 1 1-3.7-3.7"/><path d="M14.5 3.5c.3 2.4 1.9 4 4.3 4.2"/></svg><span>TikTok</span></a><a class="ig" href="https://www.reddit.com/r/PocketPlus/" target="_blank" rel="noopener" aria-label="Reddit"><svg viewBox="0 0 24 24" width="24" height="24" fill="#fff" aria-hidden="true"><path fill-rule="evenodd" d="M17.01 4.744c.688 0 1.25.561 1.25 1.249a1.25 1.25 0 0 1-2.498.056l-2.597-.547-.8 3.747c1.824.07 3.48.632 4.674 1.488.308-.309.73-.491 1.207-.491.968 0 1.754.786 1.754 1.754 0 .716-.435 1.333-1.01 1.614a3.111 3.111 0 0 1 .042.52c0 2.694-3.13 4.87-7.004 4.87-3.874 0-7.004-2.176-7.004-4.87 0-.183.015-.366.043-.534A1.748 1.748 0 0 1 4.028 12c0-.968.786-1.754 1.754-1.754.463 0 .898.196 1.207.49 1.207-.883 2.878-1.43 4.744-1.487l.885-4.182a.342.342 0 0 1 .14-.197.35.35 0 0 1 .238-.042l2.906.617a1.214 1.214 0 0 1 1.108-.701zM9.25 12C8.561 12 8 12.562 8 13.25c0 .687.561 1.248 1.25 1.248.687 0 1.248-.561 1.248-1.249 0-.688-.561-1.249-1.249-1.249zm5.5 0c-.687 0-1.248.561-1.248 1.25 0 .687.561 1.248 1.249 1.248.688 0 1.249-.561 1.249-1.249 0-.687-.562-1.249-1.25-1.249zm-5.466 3.99a.327.327 0 0 0-.231.094.33.33 0 0 0 0 .463c.842.842 2.484.913 2.961.913.477 0 2.105-.056 2.961-.913a.361.361 0 0 0 .029-.463.33.33 0 0 0-.464 0c-.547.533-1.684.73-2.512.73-.828 0-1.979-.196-2.512-.73a.326.326 0 0 0-.232-.095z"/></svg><span>Reddit</span></a></div>
+        <div class="foot-col"><p class="foot-h">Developer</p><a href="/about/">About</a><a href="https://www.linkedin.com/in/ferdicildiz" target="_blank" rel="noopener">LinkedIn</a></div>
+      </nav>
+    </div>
+    <div class="foot-mid">
+      <details class="lang"><summary aria-label="Language"><span>English</span><img src="/assets/icons/chevron.down.png" loading="lazy" decoding="async" alt=""></summary><div class="menu"><a href="/" lang="en" hreflang="en" aria-current="page">English</a><a href="/tr/" lang="tr" hreflang="tr">Türkçe</a><a href="/de/" lang="de" hreflang="de">Deutsch</a><a href="/fr/" lang="fr" hreflang="fr">Français</a><a href="/es/" lang="es" hreflang="es">Español</a><a href="/pt/" lang="pt-BR" hreflang="pt-BR">Português</a><a href="/ja/" lang="ja" hreflang="ja">日本語</a><a href="/zh/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a><a href="/vi/" lang="vi" hreflang="vi">Tiếng Việt</a></div></details>
+    </div>
+    <div class="foot-bot">
+      <div class="foot-copy"><span>Proudly Designed and Developed by <a href="https://www.red-dot.org/project/new-maya-extreme-simplification-of-an-enterprise-field-platform-92899" target="_blank" rel="noopener" style="white-space:nowrap">Red Dot Design Award</a> Winner Ferdi Çıldız ©2026</span><span>Crafted by <a href="https://affection.studio/?utm_source=pocketplus&utm_medium=footerlink" target="_blank" rel="noopener" translate="no">Affection Design Studio</a></span></div>
+    </div>
+  </div>
+</footer>
+
+<script src="/hero.js"></script>
+<script src="/sections.js"></script>
+</body>
+</html>
