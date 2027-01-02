@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Pocket+ Pro</title>
+<!-- Mac uygulamasındaki (2.0.7+) teklif penceresinin tasarımı. Fiyat, bağlantı ve kampanya metni burada YAZILMAZ:
+     uygulama Landing/remote/offer.json içindeki "v2" bölümünü window.pocketOffer(...) ile verir.
+     Tarayıcıda açılınca önizleme gösterir (dil: ?lang=tr) -->
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;background:transparent;overflow:hidden}
+body{font-family:-apple-system,BlinkMacSystemFont,sans-serif;color:#fff;-webkit-font-smoothing:antialiased;-webkit-user-select:none;user-select:none;cursor:default}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+.card{position:relative;width:480px;padding:16px 24px 22px;background:#000;border:1px solid rgba(255,255,255,.16);border-radius:18px}
+.logo{display:flex;align-items:center;justify-content:center;gap:10px;height:44px;margin-bottom:14px;font-size:26px}
+.logo img{width:44px;height:44px}
+.x{position:absolute;top:8px;right:8px;width:28px;height:28px;color:rgba(255,255,255,.6)}
+.x svg{display:block;margin:8px}
+h1{margin:0;font-size:22px;line-height:1.25;font-weight:600;text-align:center;text-wrap:balance}
+.plans{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:10px;margin-top:22px}
+.plan{display:flex;flex-direction:column;align-items:flex-start;position:relative;padding:12px;text-align:left;border-radius:12px;background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 .5px rgba(255,255,255,.25)}
+.plan[aria-pressed=true]{background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1.5px #f9d235}
+.plan span{display:block;font-size:12px;color:rgba(255,255,255,.6)}
+.plan b{font-size:24px;font-weight:600;font-variant-numeric:tabular-nums}
+.plan s{margin-left:6px;font-size:13px;color:rgba(255,255,255,.6)}
+.plan .note{font-size:11px}
+.plan .up{text-wrap:balance;margin-top:6px;font-size:11px;font-weight:500;color:#f9d235}
+.plan .badge{position:absolute;top:-9px;right:8px;padding:2px 8px;border-radius:20px;background:linear-gradient(90deg,#f9d235,#f9e935);color:#000;font-size:10.5px;font-weight:600}
+.fine{margin:12px 0 0;font-size:12px;line-height:1.4;text-align:center;color:rgba(255,255,255,.6)}
+.cta{display:block;width:100%;height:36px;margin-top:20px;border-radius:18px;background:linear-gradient(90deg,#f9d235,#f9e935);color:rgba(0,0,0,.88);font-size:14px;font-weight:600}
+.cta:active{opacity:.75}
+.foot{display:flex;justify-content:space-between;margin-top:18px;font-size:13px;color:rgba(255,255,255,.6)}
+.foot button:hover,.x:hover{color:#fff}
+.foot #later{margin-left:auto}
+:focus{outline:none}:focus-visible{outline:2px solid #f9d235;outline-offset:2px}
+[hidden]{display:none!important}
+</style></head><body>
+<div class="card" id="card">
+  <button class="x" id="x" type="button"><svg width="12" height="12" viewBox="0 0 12 12" stroke="currentColor" stroke-linecap="round"><path d="M1 1l10 10M11 1L1 11"/></svg></button>
+  <div class="logo"><img src="../assets/icon.png" alt="">Pocket+</div>
+  <h1 id="title"></h1>
+  <div class="plans" id="plans">
+    <button class="plan" id="monthly" type="button"><span id="mName"></span><div><b></b><s hidden></s></div><span class="note" id="mNote"></span><span class="up" hidden></span></button>
+    <button class="plan" id="yearly" type="button"><span id="yName"></span><div><b></b><s hidden></s></div><span class="note" id="yNote"></span><span class="up" hidden></span></button>
+    <button class="plan" id="lifetime" type="button"><i class="badge" id="badge" style="font-style:normal"></i><span id="lName"></span><div><b></b><s hidden></s></div><span class="note" id="lNote"></span><span class="up" hidden></span></button>
+  </div>
+  <p class="fine" id="fine" hidden></p>
+  <button class="cta" id="cta" type="button"></button>
+  <div class="foot"><button id="restart" type="button" hidden></button><button id="later" type="button"></button></div>
+</div>
+<script>
+const L={"en":{"title":"Unlock 4K recording, scenes, auto framing and more","yearly":"Yearly","lifetime":"Lifetime","perYear":"per year","oneTime":"one time","best":"Best value","until":"Valid until %@","auto":"Discount will be applied automatically.","get":"Get Pro for %@","getYearly":"Get Pro for %@ a year","unlock":"Unlock Pro…","restart":"Restart onboarding","later":"Maybe later","monthly":"Monthly","perMonth":"per month","getMonthly":"Get Pro for %@ a month"},"tr":{"title":"4K kayıt, sahneler, otomatik kadraj ve daha fazlasının kilidini aç","yearly":"Yıllık","lifetime":"Ömür boyu","perYear":"yıllık","oneTime":"tek seferlik","best":"En avantajlı","until":"%@ tarihine kadar geçerli","auto":"İndirim otomatik uygulanır.","get":"Pro'yu %@'a al","getYearly":"Pro'yu yılda %@'a al","unlock":"Pro'yu Aç…","restart":"Tanıtımı yeniden başlat","later":"Belki sonra","monthly":"Aylık","perMonth":"aylık","getMonthly":"Pro'yu ayda %@'a al"},"de":{"title":"Schalte 4K-Aufnahme, Szenen, automatischen Bildausschnitt und mehr frei","yearly":"Jährlich","lifetime":"Lifetime","perYear":"pro Jahr","oneTime":"einmalig","best":"Bestes Angebot","until":"Gültig bis %@","auto":"Der Rabatt wird automatisch angewendet.","get":"Pro für %@ holen","getYearly":"Pro für %@ pro Jahr holen","unlock":"Pro freischalten…","restart":"Einführung neu starten","later":"Vielleicht später","monthly":"Monatlich","perMonth":"pro Monat","getMonthly":"Pro für %@ pro Monat holen"},"es":{"title":"Desbloquea la grabación en 4K, escenas, encuadre automático y más","yearly":"Anual","lifetime":"De por vida","perYear":"al año","oneTime":"pago único","best":"Mejor valor","until":"Válido hasta el %@","auto":"El descuento se aplica automáticamente.","get":"Obtener Pro por %@","getYearly":"Obtener Pro por %@ al año","unlock":"Desbloquear Pro…","restart":"Reiniciar introducción","later":"Quizá más tarde","monthly":"Mensual","perMonth":"al mes","getMonthly":"Obtener Pro por %@ al mes"},"fr":{"title":"Débloquez l'enregistrement 4K, les scènes, le cadrage automatique et plus","yearly":"Annuel","lifetime":"À vie","perYear":"par an","oneTime":"paiement unique","best":"Meilleure offre","until":"Valable jusqu'au %@","auto":"La réduction est appliquée automatiquement.","get":"Obtenir Pro pour %@","getYearly":"Obtenir Pro pour %@ par an","unlock":"Débloquer Pro…","restart":"Relancer la présentation","later":"Plus tard","monthly":"Mensuel","perMonth":"par mois","getMonthly":"Obtenir Pro pour %@ par mois"},"ja":{"title":"4K録画、シーン、オートフレーミングなどを使えるようにする","yearly":"年間","lifetime":"買い切り","perYear":"年額","oneTime":"1回のお支払い","best":"いちばんお得","until":"%@まで有効","auto":"割引は自動的に適用されます。","get":"Proを%@で入手","getYearly":"Proを年額%@で入手","unlock":"Pro をアンロック…","restart":"紹介をやり直す","later":"あとで","monthly":"月額","perMonth":"毎月","getMonthly":"Proを月額%@で入手"},"zh-Hans":{"title":"解锁 4K 录制、场景、自动取景等功能","yearly":"年付","lifetime":"终身","perYear":"每年","oneTime":"一次性付款","best":"最超值","until":"有效期至 %@","auto":"折扣将自动应用。","get":"以 %@ 获取 Pro","getYearly":"以每年 %@ 获取 Pro","unlock":"解锁 Pro…","restart":"重新开始引导","later":"以后再说","monthly":"月付","perMonth":"每月","getMonthly":"以每月 %@ 获取 Pro"},"pt-BR":{"title":"Desbloqueie gravação em 4K, cenas, enquadramento automático e mais","yearly":"Anual","lifetime":"Vitalício","perYear":"por ano","oneTime":"pagamento único","best":"Melhor valor","until":"Válido até %@","auto":"O desconto será aplicado automaticamente.","get":"Obter o Pro por %@","getYearly":"Obter o Pro por %@ ao ano","unlock":"Desbloquear Pro…","restart":"Reiniciar introdução","later":"Talvez depois","monthly":"Mensal","perMonth":"por mês","getMonthly":"Obter o Pro por %@ ao mês"}};
+const $=i=>document.getElementById(i);
+const post=(t,x)=>{try{window.webkit.messageHandlers.pp.postMessage(Object.assign({t},x))}catch(e){}};
+let D=null,plan="lifetime";
+const pick=(map,l)=>map&&(map[l]||map[l.split("-")[0]]||map.en);
+function price(id,now,was){const e=$(id);e.querySelector("b").textContent=now;const s=e.querySelector("s");s.hidden=!was;s.textContent=was||"";}
+function note(id,p){const e=$(id).querySelector(".up"),on=p.note&&(!p.noteUntil||new Date()<new Date(p.noteUntil+"T00:00"));e.hidden=!on;e.textContent=on?pick(p.note,D.lang):"";}
+function draw(){
+  const t=pick(L,D.lang),p=D.settings.pricing,c=D.live?D.settings.campaign:null,ct=c&&pick(c.texts,D.lang);
+  document.documentElement.lang=D.lang;
+  $("title").textContent=ct&&D.source!=="tour"?ct.headline:t.title;
+  $("plans").hidden=!p;
+  $("monthly").hidden=!(p&&p.monthly);$("card").style.width=p&&p.monthly?"":"400px";
+  if(p&&p.monthly){note("monthly",p.monthly);price("monthly",p.monthly.price,p.monthly.regularPrice);}
+  if(p){note("yearly",p.yearly);note("lifetime",p.lifetime);price("yearly",p.yearly.price,p.yearly.regularPrice);
+    price("lifetime",c?c.offerPrice:p.lifetime.price,c?c.regularPrice:p.lifetime.regularPrice);}
+  $("mName").textContent=t.monthly;$("mNote").textContent=t.perMonth;$("yName").textContent=t.yearly;$("yNote").textContent=t.perYear;$("lName").textContent=t.lifetime;$("lNote").textContent=t.oneTime;$("badge").textContent=t.best;
+  for(const id of["monthly","yearly","lifetime"])$(id).setAttribute("aria-pressed",plan===id);
+  const fine=c&&p&&plan==="lifetime"?[D.validUntil&&t.until.replace("%@",D.validUntil),c.code&&t.auto].filter(Boolean):[];
+  $("fine").hidden=!fine.length;$("fine").innerText=fine.join("\n");
+  $("cta").textContent=!p?t.unlock:plan==="monthly"?t.getMonthly.replace("%@",p.monthly.price):plan==="yearly"?t.getYearly.replace("%@",p.yearly.price):ct?ct.ctaLabel:t.get.replace("%@",p.lifetime.price);
+  $("restart").hidden=!D.canRestart;$("restart").textContent=t.restart;$("later").textContent=t.later;$("x").setAttribute("aria-label",t.later);
+  const r=$("card").getBoundingClientRect();post("size",{w:Math.ceil(r.width),h:Math.ceil(r.height)});
+}
+window.pocketOffer=d=>{D=d;plan="lifetime";document.activeElement&&document.activeElement.blur();draw()};
+for(const id of["monthly","yearly","lifetime"])$(id).onclick=()=>{plan=id;draw();post("plan",{v:id})};
+$("cta").onclick=()=>post("buy",{v:plan});
+$("restart").onclick=()=>post("restart");
+$("x").onclick=$("later").onclick=()=>post("close");
+const q=new URLSearchParams(location.search);
+const nav=(q.get("lang")||navigator.language||"en"),lang=L[nav]?nav:/^zh/i.test(nav)?"zh-Hans":/^pt/i.test(nav)?"pt-BR":L[nav.split("-")[0]]?nav.split("-")[0]:"en";
+if(!(window.webkit&&webkit.messageHandlers&&webkit.messageHandlers.pp))fetch("../offer.json").then(r=>r.json()).then(j=>pocketOffer({lang,source:"gift",canRestart:false,live:!!j.v2.campaign&&j.v2.campaign.enabled,validUntil:j.v2.campaign&&j.v2.campaign.endsAt,settings:j.v2}));
+addEventListener("load",()=>post("ready"));
+</script></body></html>

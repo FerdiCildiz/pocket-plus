@@ -1,0 +1,810 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>Privacy policy · Pocket+</title>
+<meta name="description" content="How Pocket+ handles personal information on macOS, Windows and pocketplus.app: licenses, usage counts, purchases, cookies and email updates.">
+<link rel="canonical" href="https://pocketplus.app/privacy/">
+<link rel="me" href="https://mastodon.social/@pocketplus">
+<link rel="alternate" hreflang="en" href="https://pocketplus.app/privacy/">
+<link rel="alternate" hreflang="tr" href="https://pocketplus.app/tr/privacy/">
+<link rel="alternate" hreflang="de" href="https://pocketplus.app/de/privacy/">
+<link rel="alternate" hreflang="fr" href="https://pocketplus.app/fr/privacy/">
+<link rel="alternate" hreflang="es" href="https://pocketplus.app/es/privacy/">
+<link rel="alternate" hreflang="pt" href="https://pocketplus.app/pt/privacy/">
+<link rel="alternate" hreflang="ja" href="https://pocketplus.app/ja/privacy/">
+<link rel="alternate" hreflang="zh-Hans" href="https://pocketplus.app/zh/privacy/">
+<link rel="alternate" hreflang="vi" href="https://pocketplus.app/vi/privacy/">
+<link rel="alternate" hreflang="x-default" href="https://pocketplus.app/privacy/">
+<link rel="icon" href="/assets/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/assets/icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Privacy policy · Pocket+">
+<meta property="og:description" content="How Pocket+ handles personal information on macOS, Windows and pocketplus.app: licenses, usage counts, purchases, cookies and email updates.">
+<meta property="og:url" content="https://pocketplus.app/privacy/">
+<meta property="og:image" content="https://pocketplus.app/assets/og.jpg?v=377400e0">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Pocket+: control your DJI Osmo Pocket from your Mac or PC">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Privacy policy · Pocket+">
+<meta name="twitter:description" content="How Pocket+ handles personal information on macOS, Windows and pocketplus.app: licenses, usage counts, purchases, cookies and email updates.">
+<meta name="twitter:image" content="https://pocketplus.app/assets/og.jpg?v=377400e0">
+<meta name="twitter:image:alt" content="Pocket+: control your DJI Osmo Pocket from your Mac or PC">
+<meta name="msvalidate.01" content="C37CE93C5CEE85D6A2781B1A0F80D7F6">
+<script>
+  // Cloudflare Web Analytics (çerezsiz). Kendi ziyaretin için her tarayıcıda bir kez ?notrack=1 aç (?track=1 geri alır).
+  (() => {
+    let off = false;
+    try {
+      const q = new URLSearchParams(location.search);
+      if (q.has('notrack') && q.get('notrack') !== '0') localStorage.setItem('notrack', '1');
+      if (q.has('track') || q.get('notrack') === '0') localStorage.removeItem('notrack');
+      off = localStorage.getItem('notrack') === '1';
+    } catch (e) {}
+    if (off) return;
+    const s = document.createElement('script');
+    s.type = 'module';
+    s.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+    s.dataset.cfBeacon = '{"token": "16f12da5593d494e828fd44a928bdd1a"}';
+    document.head.appendChild(s);
+    // Umami Cloud (AB bölgesi, çerezsiz): olaylar için data-umami-event (sections.js satın al/indir bağlantılarına ekler)
+    const u = document.createElement('script');
+    u.defer = true;
+    u.src = 'https://cloud.umami.is/script.js';
+    u.dataset.websiteId = '388f8fe3-fb9c-4250-8e76-82636bcd8735';
+    document.head.appendChild(u);
+  })();
+</script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('consent', 'default', {ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied'});
+  // Olay takibi (GTM/GA4'e dataLayer üzerinden gider): indirme tıklaması ve kampanya (utm_source) tıklaması.
+  document.addEventListener('click', function (e) {
+    const a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (!a) return;
+    let url; try { url = new URL(a.getAttribute('href'), location.href); } catch (err) { return; }
+    if (url.hostname === 'github.com' && url.pathname.indexOf('/releases/latest/download/') !== -1) {
+      window.dataLayer.push({event: 'download_click', download_file: url.pathname.split('/').pop(), link_text: (a.textContent || '').trim().slice(0, 60), page_path: location.pathname});
+    } else if (url.hostname === 'apps.microsoft.com') {
+      window.dataLayer.push({event: 'windows_download_click', download_file: 'windows-store', link_text: (a.textContent || '').trim().slice(0, 60), page_path: location.pathname});
+    } else if (url.hostname === 'buy.polar.sh' || url.hostname === 'polar.sh' || url.hostname.endsWith('.polar.sh')) {
+      const plan = ({'polar_cl_mcq1lm': 'monthly', 'polar_cl_7UIIpu': 'annual', 'polar_cl_LyXuhX': 'lifetime'})[url.pathname.split('/').pop().slice(0, 15)] || 'other';
+      window.dataLayer.push({event: 'buy_click', plan: plan, link_text: (a.textContent || '').trim().slice(0, 60), link_url: url.origin + url.pathname, page_path: location.pathname, lang: document.documentElement.lang || 'en'});
+      try { if (window.ym) window.ym(115150480, 'reachGoal', 'buy_click', {plan: plan}); } catch (err) {}
+    } else if (url.searchParams.get('utm_source')) {
+      window.dataLayer.push({event: 'campaign_click', utm_source: url.searchParams.get('utm_source'), utm_campaign: url.searchParams.get('utm_campaign') || '', page_path: location.pathname, link_url: url.origin + url.pathname});
+    }
+  }, true);
+  // Canlı sayaç: açık sekme 20 sn'de bir kendi worker'ımıza "buradayım" der (/live panelinde görünür). İzin beklemez, çünkü tarayıcıya hiçbir şey yazmaz:
+  // kimlik yalnızca bu sayfanın belleğindedir, sayfa değişince yenisi üretilir. notrack bayrağı ve botlar sayılmaz.
+  (function () {
+    try { var q = new URLSearchParams(location.search).get('notrack'); if (q === '1') localStorage.setItem('notrack', '1'); else if (q === '0') localStorage.removeItem('notrack'); } catch (e) {}
+    try { if (localStorage.getItem('notrack') === '1') return; } catch (e) {}
+    if (/bot|crawl|spider|headless|lighthouse|preview/i.test(navigator.userAgent)) return;
+    var id = (Math.random().toString(36).slice(2, 12) + Date.now().toString(36)).slice(0, 16), ref = '';
+    try {
+      ref = new URLSearchParams(location.search).get('utm_source') || '';
+      if (!ref && document.referrer) { var h = new URL(document.referrer).hostname.replace(/^www\./, ''); if (h !== location.hostname.replace(/^www\./, '')) ref = h; }
+      ref = ref.slice(0, 40);
+    } catch (e) { ref = ''; }
+    var hb = 'https://pocketplus-live.ferdicildiz.workers.dev/hb', timer = null;
+    function send(bye) { try { fetch(hb, {method: 'POST', body: JSON.stringify({id: id, p: location.pathname, r: ref, d: innerWidth < 760 ? 'mobile' : 'desktop', l: document.documentElement.lang || 'en', bye: bye ? 1 : 0}), headers: {'Content-Type': 'text/plain'}, keepalive: true, mode: 'cors'}).catch(function () {}); } catch (e) {} }
+    function start() { if (timer) return; send(false); timer = setInterval(function () { send(false); }, 20000); }
+    function stop() { if (timer) { clearInterval(timer); timer = null; } }
+    document.addEventListener('visibilitychange', function () { if (document.hidden) stop(); else start(); });
+    addEventListener('pagehide', function () { send(true); });
+    if (!document.hidden) start();
+  })();
+  (() => {
+    const T = {"en": {"body": "We use cookies for analytics and ads.", "settings": "Cookie settings", "accept": "Accept", "reject": "Reject", "link": "Privacy"}, "tr": {"body": "Analiz ve reklam için çerez kullanıyoruz.", "settings": "Çerez ayarları", "accept": "Kabul et", "reject": "Reddet", "link": "Gizlilik"}, "de": {"body": "Wir nutzen Cookies für Analyse und Werbung.", "settings": "Cookie-Einstellungen", "accept": "Akzeptieren", "reject": "Ablehnen", "link": "Datenschutz"}, "fr": {"body": "Nous utilisons des cookies d'analyse et de publicité.", "settings": "Paramètres des cookies", "accept": "Accepter", "reject": "Refuser", "link": "Confidentialité"}, "es": {"body": "Usamos cookies de análisis y publicidad.", "settings": "Configuración de cookies", "accept": "Aceptar", "reject": "Rechazar", "link": "Privacidad"}, "pt": {"body": "Usamos cookies de análise e publicidade.", "settings": "Configurações de cookies", "accept": "Aceitar", "reject": "Recusar", "link": "Privacidade"}, "ja": {"body": "分析と広告のためにCookieを使用します。", "settings": "Cookie設定", "accept": "同意する", "reject": "拒否する", "link": "プライバシー"}, "zh": {"body": "我们使用 Cookie 进行分析和广告衡量。", "settings": "Cookie 设置", "accept": "接受", "reject": "拒绝", "link": "隐私"}, "vi": {"body": "Chúng tôi dùng cookie để phân tích và quảng cáo.", "settings": "Cài đặt cookie", "accept": "Chấp nhận", "reject": "Từ chối", "link": "Quyền riêng tư"}};
+    const lang = (document.documentElement.lang || 'en').toLowerCase().split('-')[0];
+    const t = T[lang] || T.en;
+    const KEY = 'pp_consent_v2';
+    let off = false, saved = null;
+    try { off = localStorage.getItem('notrack') === '1'; saved = localStorage.getItem(KEY); } catch (e) {}
+    // İzin yoksa eski çerezleri ve kayıtları temizle (önceki sürüm onay beklemeden yazıyordu; DataFast da artık yok).
+    const OLD = /^(_ga|_gid$|_gat|_gcl_|_fbp$|_fbc$|_tt|tt_|ttcsid|_ym|__ym|mdd$|datafast_|pp_attr$|pp_id$|pp_ref$|consent$|lastExternalReferrer)/;
+    const clean = () => {
+      ['localStorage', 'sessionStorage'].forEach((n) => { try { Object.keys(window[n]).forEach((k) => { if (OLD.test(k)) window[n].removeItem(k); }); } catch (e) {} });
+      try {
+        const parts = location.hostname.split('.');
+        document.cookie.split(';').forEach((c) => {
+          const k = c.split('=')[0].trim();
+          if (!OLD.test(k)) return;
+          document.cookie = k + '=; Max-Age=0; path=/';
+          for (let i = 0; i < parts.length - 1; i++) document.cookie = k + '=; Max-Age=0; path=/; domain=.' + parts.slice(i).join('.');
+        });
+      } catch (e) {}
+    };
+    if (off) { clean(); try { if (saved === 'granted') localStorage.removeItem(KEY); } catch (e) {} return; }   // notrack: eski çerezler ve eski izin de silinir
+    const MP = '643482745790171', TP = 'DC489IBC77U6OQMIN160';
+    const loadPixels = () => {
+    if (MP) {
+      !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+      fbq('init', MP); fbq('track', 'PageView');
+    }
+    if (TP) {
+      !function(w,d,t){w.TiktokAnalyticsObject=t;var ttq=w[t]=w[t]||[];ttq.methods=["page","track","identify","instances","debug","on","off","once","ready","alias","group","enableCookie","disableCookie","holdConsent","revokeConsent","grantConsent"],ttq.setAndDefer=function(t,e){t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}};for(var i=0;i<ttq.methods.length;i++)ttq.setAndDefer(ttq,ttq.methods[i]);ttq.instance=function(t){for(var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n]);return e},ttq.load=function(e,n){var i="https://analytics.tiktok.com/i18n/pixel/events.js";ttq._i=ttq._i||{},ttq._i[e]=[],ttq._i[e]._u=i,ttq._t=ttq._t||{},ttq._t[e]=+new Date,ttq._o=ttq._o||{},ttq._o[e]=n||{};var o=document.createElement("script");o.type="text/javascript",o.async=!0,o.src=i+"?sdkid="+e+"&lib="+t;var a=document.getElementsByTagName("script")[0];a.parentNode.insertBefore(o,a)};ttq.load(TP);ttq.page()}(window,document,'ttq');
+    }
+    };
+    // Yandex Metrica (webvisor + clickmap)
+    const loadYandex = () => {
+      (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r){return}}k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window,document,'script','https://mc.yandex.ru/metrika/tag.js?id=115150480','ym');
+      ym(115150480,'init',{ssr:true,webvisor:true,clickmap:true,ecommerce:"dataLayer",referrer:document.referrer,url:location.href,accurateTrackBounce:true,trackLinks:true});
+    };
+    const loadGtm = () => {
+      window.dataLayer.push({'gtm.start': Date.now(), event: 'gtm.js'});
+      const s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-KKDFBTWK';
+      document.head.appendChild(s);
+    };
+    let loaded = false;
+    const load = () => {
+      if (loaded) return;
+      loaded = true;
+      // İzinden önce sayfada birikmiş olaylar Google'a gitmesin (gtag komutları kalır)
+      for (let i = window.dataLayer.length - 1; i >= 0; i--) if (window.dataLayer[i] && window.dataLayer[i].event) window.dataLayer.splice(i, 1);
+      gtag('consent', 'update', {analytics_storage: 'granted'});
+      loadGtm(); loadPixels(); loadYandex();
+      window.dispatchEvent(new Event('pp-consent'));
+    };
+    if (saved === 'granted') load(); else clean();
+    // İzin başka sekmede geri çekildiyse bu sekmede de araçları durdur
+    const recheck = () => { let v = null; try { v = localStorage.getItem('notrack') === '1' ? null : localStorage.getItem(KEY); } catch (e) {} if (loaded && v !== 'granted') location.reload(); };
+    window.addEventListener('storage', (e) => { if (!e.key || e.key === KEY || e.key === 'notrack') recheck(); });
+    window.addEventListener('pageshow', (e) => { if (e.persisted) recheck(); });
+    const FADE = 450;
+    const fadeIn = (...ns) => { ns.forEach((n) => { n.style.opacity = '0'; n.style.transition = 'opacity ' + FADE + 'ms ease'; }); setTimeout(() => ns.forEach((n) => { n.style.opacity = '1'; }), 50); };
+    const fadeOut = (nodes) => { const l = Array.from(nodes); l.forEach((n) => { n.removeAttribute('data-cc'); n.style.transition = 'opacity ' + FADE + 'ms ease'; n.style.opacity = '0'; n.style.pointerEvents = 'none'; }); setTimeout(() => l.forEach((n) => n.remove()), FADE); };
+    const choose = (grant) => {
+      try { localStorage.setItem(KEY, grant ? 'granted' : 'denied'); } catch (e) { try { localStorage.removeItem(KEY); } catch (e2) {} }
+      fadeOut(document.querySelectorAll('[data-cc]'));
+      if (grant) { load(); return; }
+      clean();
+      if (loaded) location.reload();   // izin geri çekildi: yüklenmiş araçlar ancak sayfa yenilenince durur; açılışta clean() kalanları siler
+    };
+    const INK = '#0e1318', FONT = 'system-ui,-apple-system,"Segoe UI",sans-serif';
+    const BTN = 'padding:11px 20px;border-radius:12px;font:600 14px/1.25 ' + FONT + ';cursor:pointer;';
+    const mk = (label, css, fn) => { const x = document.createElement('button'); x.type = 'button'; x.textContent = label; x.style.cssText = BTN + css; x.onclick = fn; return x; };
+    const OUTLINE = 'border:1px solid rgba(14,19,24,.35);background:rgba(255,255,255,.55);color:' + INK + ';';
+    const style = document.createElement('style');
+    style.textContent = '[data-cc] button:focus-visible,[data-cc] a:focus-visible{outline:2px solid ' + INK + ';outline-offset:2px}[data-cc] button:hover{filter:brightness(.97)}';
+    document.head.appendChild(style);
+    const show = () => {
+      if (document.querySelector('[data-cc]')) return;
+      const st = document.createElement('style');
+      // ince serit: ekranin en altinda, tam genislik, icerik ortali
+      st.textContent = '.cc-card{position:fixed;left:0;right:0;bottom:0;z-index:2147483000;box-sizing:border-box;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 18px;padding:8px 16px calc(8px + env(safe-area-inset-bottom,0px));background:#0d0c08;color:#e9e7f3;border-top:1px solid rgba(255,255,255,.14);text-align:center}'
+        + '.cc-card p{margin:0;color:#d3d0dc;font:400 13px/1.35 ' + FONT + '}'
+        + '.cc-card p a{color:#f4c93e;text-decoration:underline;text-underline-offset:2px}'
+        + '.cc-row{display:flex;align-items:center;justify-content:center;gap:8px}.cc-row button{height:30px;padding:0 16px;border-radius:999px;font:600 13px/1 ' + FONT + ';white-space:nowrap;cursor:pointer}'
+        + '.cc-row .cc-ok{border:1px solid #f4c93e;background:linear-gradient(180deg,#fbd95c,#eebb26);color:#14130f}'
+        + '.cc-row .cc-no{border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.08);color:#fff}'
+        + '.cc-card button:focus-visible,.cc-card a:focus-visible{outline:2px solid #f4c93e;outline-offset:2px}'
+        + '.cc-card button:hover{filter:brightness(1.1)}'
+        + '@media (max-width:600px){.cc-row button{height:36px}}';
+      document.head.appendChild(st);
+      const b = document.createElement('div');
+      b.className = 'cc-card';
+      b.setAttribute('data-cc', 'banner');
+      b.setAttribute('role', 'dialog');
+      b.setAttribute('aria-label', 'Cookies');
+      const p = document.createElement('p');
+      p.append(t.body + ' ');
+      const a = document.createElement('a');
+      a.href = (lang === 'en' || !T[lang] ? '' : '/' + lang) + '/privacy/';
+      a.textContent = t.link;
+      p.appendChild(a);
+      const row = document.createElement('div');
+      row.className = 'cc-row';
+      const ok = mk(t.accept, '', () => choose(true)); ok.style.cssText = ''; ok.className = 'cc-ok';
+      const no = mk(t.reject, '', () => choose(false)); no.style.cssText = ''; no.className = 'cc-no';
+      row.append(ok, no);
+      b.append(p, row);
+      document.body.appendChild(b);
+      fadeIn(b);
+    };
+    const ready = () => {
+      // Altbilgi: "Cookie settings" bağlantısı, İade Politikası'nın altına
+      const after = document.querySelector('footer .foot-col a[href$="/refund-policy/"]');
+      if (after) {
+        const c = document.createElement('a');
+        c.href = '#cookies'; c.textContent = t.settings;
+        c.onclick = (e) => { e.preventDefault(); show(); };
+        after.insertAdjacentElement('afterend', c);
+      }
+      if (saved !== 'granted' && saved !== 'denied') show();
+    };
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ready); else ready();
+  })();
+</script>
+<script>
+  // Her indirme düğmesinde ortada isteğe bağlı %10 kod kartı açılır. E-posta girilirse kod e-postaya gider (aktivasyon yok), onay kutusu zorunlu: kod ve duyurular için iletişim izni. "Just download" e-postasız indirir ve kart 30 gün çıkmaz. × ya da Esc kartı kapatır ama indirmez.
+  // Abonelik başarılıysa pp_sub çerezi (1 yıl) konur ve o tarayıcıda kart bir daha çıkmaz. Abonelik hatası indirmeyi engellemez, ama çerez konmaz (kart yine çıkar).
+  // Olaylar yalnızca dataLayer'a gider, kişisel veri içermez.
+  (() => {
+    const T = {"en": {"off": "10% OFF", "ok": "Check your inbox!", "okd": "Your 10% OFF discount code is on its way to", "eh": "Oh, snap!", "ed": "We couldn't complete your subscription.\nBut you can still get Pocket+ Pro.", "ta": "Get Pocket+ Pro", "dl": "Download Pocket+", "title": "Unlock 10% off Pocket+ Lifetime Pro", "desc": "Drop your email to claim your exclusive 10% code\nfor Pocket+ Lifetime Pro license.", "label": "Email address", "ph": "Your email address", "go": "Get my 10% code", "skip": "No thanks, show pricing", "priv": "We use your email only to send your code and occasional Pocket+ news.", "link": "Privacy Policy", "bad": "Please enter a valid email address.", "err": "We couldn't complete your subscription. You can still get Pocket+ Pro.", "sent": "Check your inbox: your 10% code is on its way.", "cb": "I agree to be contacted about promotions and product updates.", "cbreq": "Please tick the box to get your code.", "ph2": "Confirm your email address", "mm": "The email addresses don't match.", "dt": "You're all set", "dd": "Use your 10% code at checkout.", "aq": "Download not started?", "ab": "See pricing", "close": "Close", "w": "Where did you hear about Pocket+?", "g": ["Social Media", "AI Assistant", "Search Engine"], "ot": "Other", "ch": "Choose"}, "tr": {"off": "%10 İNDİRİM", "ok": "Gelen kutunu kontrol et!", "okd": "%10 indirim kodun şu adrese yolda:", "eh": "Eyvah!", "ed": "Kaydını tamamlayamadık.\nAma Pocket+ Pro'yu yine de alabilirsin.", "ta": "Pocket+ Pro'yu al", "dl": "Pocket+'ı indir", "title": "Pocket+ Lifetime Pro'da sana özel %10 indirim", "desc": "E-postanı bırak, Pocket+ Lifetime Pro lisansı için sana özel %10 indirim kodunu kap.", "label": "E-posta adresi", "ph": "E-posta adresin", "go": "%10 kodumu al", "skip": "Hayır, fiyatları göster", "priv": "E-postanı yalnızca kodunu ve ara sıra Pocket+ haberlerini göndermek için kullanırız.", "link": "Gizlilik Politikası", "bad": "Geçerli bir e-posta adresi gir.", "err": "Kaydını tamamlayamadık. Pocket+ Pro'yu yine de alabilirsin.", "sent": "Gelen kutunu kontrol et: %10 kodun yolda.", "cb": "Kampanya ve ürün güncellemeleri için benimle iletişime geçilmesini kabul ediyorum.", "cbreq": "Kodunu almak için kutuyu işaretle.", "ph2": "E-posta adresini tekrar yaz", "mm": "E-posta adresleri eşleşmiyor.", "dt": "Hazırsın", "dd": "Kodunu ödeme sayfasında kullan.", "aq": "İndirme başlamadı mı?", "ab": "Fiyatları gör", "close": "Kapat", "w": "Pocket+'ı nereden duydun?", "g": ["Sosyal Medya", "Yapay Zeka Asistanı", "Arama Motoru"], "ot": "Diğer", "ch": "Seç"}, "de": {"off": "10 % RABATT", "ok": "Prüfe dein Postfach!", "okd": "Dein 10-%-Rabattcode ist unterwegs an", "eh": "Hoppla!", "ed": "Die Anmeldung hat nicht geklappt.\nDu kannst Pocket+ Pro aber trotzdem holen.", "ta": "Pocket+ Pro holen", "dl": "Pocket+ herunterladen", "title": "Dein exklusiver Rabatt: 10 % auf Pocket+ Lifetime Pro", "desc": "Trag deine E-Mail-Adresse ein und hol dir deinen persönlichen 10-%-Code für die Pocket+ Lifetime Pro Lizenz.", "label": "E-Mail-Adresse", "ph": "Deine E-Mail-Adresse", "go": "Meinen 10-%-Code holen", "skip": "Nein danke, Preise ansehen", "priv": "Wir verwenden deine E-Mail nur, um dir deinen Code und gelegentlich Pocket+-Neuigkeiten zu senden.", "link": "Datenschutzerklärung", "bad": "Gib eine gültige E-Mail-Adresse ein.", "err": "Wir konnten deine Anmeldung nicht abschließen. Du kannst Pocket+ Pro trotzdem holen.", "sent": "Prüfe dein Postfach: Dein 10-%-Code ist unterwegs.", "cb": "Ich bin damit einverstanden, dass ihr mich zu Aktionen und Produkt-Updates kontaktiert.", "cbreq": "Setze den Haken, um deinen Code zu erhalten.", "ph2": "E-Mail-Adresse bestätigen", "mm": "Die E-Mail-Adressen stimmen nicht überein.", "dt": "Alles bereit", "dd": "Nutze deinen 10-%-Code an der Kasse.", "aq": "Download nicht gestartet?", "ab": "Preise ansehen", "close": "Schließen", "w": "Wie hast du von Pocket+ erfahren?", "g": ["Soziale Medien", "KI-Assistent", "Suchmaschine"], "ot": "Andere", "ch": "Auswählen"}, "fr": {"off": "10 % DE RÉDUCTION", "ok": "Vérifiez votre boîte mail !", "okd": "Votre code de réduction de 10 % est en route vers", "eh": "Oups !", "ed": "L'inscription a échoué.\nMais vous pouvez quand même obtenir Pocket+ Pro.", "ta": "Obtenir Pocket+ Pro", "dl": "Télécharger Pocket+", "title": "Votre code exclusif : 10 % sur Pocket+ Lifetime Pro", "desc": "Laissez votre e-mail et recevez votre code de réduction de 10 % pour la licence Pocket+ Lifetime Pro.", "label": "Adresse e-mail", "ph": "Votre adresse e-mail", "go": "Recevoir mon code de 10 %", "skip": "Non merci, voir les tarifs", "priv": "Nous n'utilisons votre e-mail que pour envoyer votre code et, de temps en temps, des nouveautés Pocket+.", "link": "Politique de confidentialité", "bad": "Saisissez une adresse e-mail valide.", "err": "Nous n'avons pas pu finaliser votre inscription. Vous pouvez quand même obtenir Pocket+ Pro.", "sent": "Vérifiez votre boîte mail : votre code de 10 % est en route.", "cb": "J'accepte d'être contacté(e) au sujet des promotions et des mises à jour du produit.", "cbreq": "Cochez la case pour recevoir votre code.", "ph2": "Confirmez votre adresse e-mail", "mm": "Les adresses e-mail ne correspondent pas.", "dt": "Tout est prêt", "dd": "Utilisez votre code de 10 % au moment du paiement.", "aq": "Le téléchargement n'a pas démarré ?", "ab": "Voir les tarifs", "close": "Fermer", "w": "Comment avez-vous entendu parler de Pocket+ ?", "g": ["Réseaux sociaux", "Assistant IA", "Moteur de recherche"], "ot": "Autre", "ch": "Choisir"}, "es": {"off": "10 % DE DESCUENTO", "ok": "¡Revisa tu bandeja de entrada!", "okd": "Tu código de descuento del 10 % va de camino a", "eh": "¡Vaya!", "ed": "No pudimos completar tu suscripción.\nPero aún puedes conseguir Pocket+ Pro.", "ta": "Conseguir Pocket+ Pro", "dl": "Descargar Pocket+", "title": "Reclama tu 10 % de descuento en Pocket+ Lifetime Pro", "desc": "Deja tu correo y recibe tu código exclusivo del 10 % para la licencia Pocket+ Lifetime Pro.", "label": "Correo electrónico", "ph": "Tu correo electrónico", "go": "Recibir mi código del 10 %", "skip": "No, gracias, ver precios", "priv": "Solo usamos tu correo para enviarte tu código y, de vez en cuando, novedades de Pocket+.", "link": "Política de privacidad", "bad": "Introduce una dirección de correo válida.", "err": "No pudimos completar tu suscripción. Aun así puedes conseguir Pocket+ Pro.", "sent": "Revisa tu bandeja de entrada: tu código del 10 % va de camino.", "cb": "Acepto que se pongan en contacto conmigo para informarme de promociones y novedades del producto.", "cbreq": "Marca la casilla para recibir tu código.", "ph2": "Confirma tu correo electrónico", "mm": "Las direcciones de correo no coinciden.", "dt": "Todo listo", "dd": "Usa tu código del 10 % al pagar.", "aq": "¿No empezó la descarga?", "ab": "Ver precios", "close": "Cerrar", "w": "¿Cómo conociste Pocket+?", "g": ["Redes sociales", "Asistente de IA", "Buscador"], "ot": "Otro", "ch": "Elegir"}, "pt": {"off": "10% DE DESCONTO", "ok": "Verifique sua caixa de entrada!", "okd": "Seu código de desconto de 10% está a caminho de", "eh": "Opa!", "ed": "Não foi possível concluir sua inscrição.\nMas você ainda pode obter o Pocket+ Pro.", "ta": "Obter o Pocket+ Pro", "dl": "Baixar o Pocket+", "title": "Garanta 10% de desconto no Pocket+ Lifetime Pro", "desc": "Informe seu e-mail e receba seu código exclusivo de 10% para a licença Pocket+ Lifetime Pro.", "label": "Endereço de e-mail", "ph": "Seu endereço de e-mail", "go": "Receber meu código de 10%", "skip": "Não, obrigado, ver preços", "priv": "Usamos seu e-mail apenas para enviar seu código e, de vez em quando, novidades do Pocket+.", "link": "Política de Privacidade", "bad": "Digite um endereço de e-mail válido.", "err": "Não foi possível concluir sua inscrição. Você ainda pode adquirir o Pocket+ Pro.", "sent": "Verifique sua caixa de entrada: seu código de 10% está a caminho.", "cb": "Concordo em ser contatado sobre promoções e atualizações do produto.", "cbreq": "Marque a caixa para receber seu código.", "ph2": "Confirme seu endereço de e-mail", "mm": "Os endereços de e-mail não coincidem.", "dt": "Tudo pronto", "dd": "Use seu código de 10% na finalização da compra.", "aq": "O download não começou?", "ab": "Ver preços", "close": "Fechar", "w": "Como você conheceu o Pocket+?", "g": ["Redes sociais", "Assistente de IA", "Mecanismo de busca"], "ot": "Outro", "ch": "Escolher"}, "ja": {"off": "10%オフ", "ok": "受信トレイをご確認ください!", "okd": "10%割引コードを次のアドレスにお送りしました", "eh": "おっと!", "ed": "登録を完了できませんでした。\nそれでもPocket+ Proはご利用いただけます。", "ta": "Pocket+ Proを入手", "dl": "Pocket+をダウンロード", "title": "Pocket+ Lifetime Proが、あなただけ10%オフ", "desc": "メールアドレスを入力して、限定の10%割引コードを手に入れよう。Pocket+ Lifetime Proライセンスに使えます。", "label": "メールアドレス", "ph": "メールアドレスを入力", "go": "10%コードを受け取る", "skip": "いいえ、料金を見る", "priv": "メールアドレスは、コードの送信とPocket+のお知らせにのみ使用します。", "link": "プライバシーポリシー", "bad": "有効なメールアドレスを入力してください。", "err": "登録を完了できませんでした。Pocket+ Pro はそのままご購入いただけます。", "sent": "受信トレイをご確認ください。10%割引コードをお送りしました。", "cb": "キャンペーンや製品アップデートに関するご連絡を受け取ることに同意します。", "cbreq": "コードを受け取るには、チェックボックスをオンにしてください。", "ph2": "メールアドレスを再入力", "mm": "メールアドレスが一致しません。", "dt": "準備完了です", "dd": "10%コードはお支払い時にご利用ください。", "aq": "ダウンロードが始まりませんか?", "ab": "料金を見る", "close": "閉じる", "w": "Pocket+ をどこで知りましたか?", "g": ["SNS", "AIアシスタント", "検索エンジン"], "ot": "その他", "ch": "選択してください"}, "zh": {"off": "九折优惠", "ok": "请查收邮件!", "okd": "10% 折扣码已发送至", "eh": "哎呀!", "ed": "订阅未成功。\n你仍可获取 Pocket+ Pro。", "ta": "获取 Pocket+ Pro", "dl": "下载 Pocket+", "title": "立享 Pocket+ Lifetime Pro 九折专属优惠", "desc": "填写邮箱，即可领取专属 10% 折扣码，适用于 Pocket+ Lifetime Pro 许可。", "label": "电子邮箱", "ph": "输入电子邮箱地址", "go": "领取 10% 折扣码", "skip": "不用了，查看价格", "priv": "我们仅使用你的邮箱发送折扣码和不定期的 Pocket+ 动态。", "link": "隐私政策", "bad": "请输入有效的电子邮箱地址。", "err": "我们未能完成订阅。你仍然可以获取 Pocket+ Pro。", "sent": "请查收邮件:10% 折扣码已发送。", "cb": "我同意就促销活动和产品更新与我联系。", "cbreq": "请勾选复选框以获取折扣码。", "ph2": "再次输入电子邮箱", "mm": "两次输入的邮箱地址不一致。", "dt": "一切就绪", "dd": "结账时使用你的 10% 折扣码。", "aq": "下载没有开始？", "ab": "查看价格", "close": "关闭", "w": "你是从哪里了解到 Pocket+ 的?", "g": ["社交媒体", "AI 助手", "搜索引擎"], "ot": "其他", "ch": "请选择"}, "vi": {"off": "GIẢM 10%", "ok": "Hãy kiểm tra hộp thư!", "okd": "Mã giảm giá 10% của bạn đang được gửi tới", "eh": "Ôi, tiếc quá!", "ed": "Chúng tôi chưa hoàn tất được việc đăng ký của bạn.\nNhưng bạn vẫn có thể lấy Pocket+ Pro.", "ta": "Lấy Pocket+ Pro", "dl": "Tải Pocket+", "title": "Nhận ngay ưu đãi giảm 10% cho Pocket+ Lifetime Pro", "desc": "Để lại email để nhận mã giảm 10% dành riêng cho giấy phép Pocket+ Lifetime Pro.", "label": "Địa chỉ email", "ph": "Email của bạn", "go": "Nhận mã giảm 10%", "skip": "Thôi, xem bảng giá", "priv": "Chúng tôi chỉ dùng email của bạn để gửi mã và thỉnh thoảng gửi tin tức về Pocket+.", "link": "Chính sách quyền riêng tư", "bad": "Vui lòng nhập một địa chỉ email hợp lệ.", "err": "Chúng tôi chưa hoàn tất được việc đăng ký của bạn. Bạn vẫn có thể lấy Pocket+ Pro.", "sent": "Hãy kiểm tra hộp thư: mã giảm 10% của bạn đang trên đường tới.", "cb": "Tôi đồng ý nhận liên hệ về khuyến mãi và cập nhật sản phẩm.", "cbreq": "Vui lòng đánh dấu vào ô để nhận mã.", "ph2": "Nhập lại địa chỉ email", "mm": "Hai địa chỉ email không khớp nhau.", "dt": "Mọi thứ đã sẵn sàng", "dd": "Hãy dùng mã giảm 10% khi thanh toán.", "aq": "Chưa thấy tải xuống?", "ab": "Xem bảng giá", "close": "Đóng", "w": "Bạn biết đến Pocket+ từ đâu?", "g": ["Mạng xã hội", "Trợ lý AI", "Công cụ tìm kiếm"], "ot": "Khác", "ch": "Chọn"}}, URL_ = "https://pocketplus-subscribe.ferdicildiz.workers.dev/";
+    const lang = (document.documentElement.lang || 'en').toLowerCase().split('-')[0];
+    const t = T[lang] || T.en;
+    const CK = 'pp_sub', YEAR = 31536e3;
+    const APP = /[?&]offer=app\b/.test(location.search);   // uygulama içi duyurudan gelen: kart hemen açılır, e-posta zorunlu ("Just download" ve kaynak sorusu yok), kaynak free_app
+    const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const local = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);   // yerelde 30 gün gizleme yok: her denemede çıksın
+    const seen = () => {
+      if (local || APP) return false;
+      if (document.cookie.split('; ').some((c) => c.indexOf(CK + '=') === 0)) return true;
+      try { if (localStorage.getItem('dl_form_sub')) return true; const k = +localStorage.getItem('dl_form_skip'); return !!(k && Date.now() - k < 30 * 864e5); } catch (e) { return false; }   // eski yöntemle kaydolanlar ve 30 gün içinde atlayanlar tanınsın
+    };
+    const mark = () => {
+      try { document.cookie = CK + '=1; max-age=' + YEAR + '; path=/; SameSite=Lax' + (location.protocol === 'https:' ? '; Secure' : ''); } catch (e) {}
+      try { localStorage.setItem('dl_form_sub', String(Date.now())); } catch (e) {}
+    };
+    const push = (ev) => { try { (window.dataLayer = window.dataLayer || []).push({event: ev, page_path: location.pathname, page_lang: lang}); } catch (e) {} };
+    const EMAIL_RE = /^[^@\s]{1,64}@[^@\s]{1,255}\.[^@\s]{2,}$/;
+    let shown = false, href = '', lastHref = '', busy = false, blank = false, lastBlank = false;
+    const st = document.createElement('style');
+    st.textContent = '.dlf button:focus-visible,.dlf input[type=checkbox]:focus-visible,.dlf a:focus-visible{outline:2px solid #ffc02e;outline-offset:2px}.dlf input:not([type=checkbox]):focus-visible,.dlf select:focus-visible{outline:none;border-color:#ffc02e!important}.dlf input[type=checkbox][aria-invalid=true]{outline:2px solid #ff6b5e;outline-offset:2px}.dlf input[aria-invalid=true]:not([type=checkbox]),.dlf input[aria-invalid=true]:not([type=checkbox]):focus-visible{border-color:#ff6b5e!important}.dlf input::placeholder{color:rgba(255,255,255,.5)}.dlf button:disabled{opacity:.6;cursor:default}';
+    document.head.appendChild(st);
+    const show = () => {
+      if (shown || seen() || !document.body) return;
+      shown = true;
+      const veil = document.createElement('div');
+      veil.style.cssText = 'position:fixed;inset:0;z-index:2147481000;background:rgba(8,6,16,.55);opacity:0;transition:' + (reduce ? 'none' : 'opacity .6s ease');
+      const card = document.createElement('div');
+      card.className = 'dlf';
+      card.setAttribute('role', 'dialog');
+      card.setAttribute('aria-modal', 'true');
+      card.setAttribute('aria-labelledby', 'dlf-t');
+      card.setAttribute('aria-describedby', 'dlf-d');
+      card.style.cssText = 'position:fixed;left:50%;top:50%;z-index:2147482000;width:min(420px,calc(100vw - 32px));max-height:calc(100vh - 32px);overflow:auto;box-sizing:border-box;padding:26px 28px 24px;border-radius:22px;background:rgba(24,19,38,.96);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);border:1px solid rgba(255,255,255,.16);box-shadow:0 24px 80px rgba(0,0,0,.55);font:14px/1.45 system-ui,sans-serif;color:#fff;opacity:0;transform:translate(-50%,calc(-50% + 12px));transition:' + (reduce ? 'none' : 'opacity .6s ease,transform .6s ease');
+      const close = document.createElement('button');
+      close.type = 'button'; close.setAttribute('aria-label', t.close); close.textContent = '\u00d7';
+      close.style.cssText = 'position:absolute;top:12px;right:14px;width:32px;height:32px;border:0;border-radius:8px;background:none;color:rgba(255,255,255,.65);font:22px/1 system-ui,sans-serif;cursor:pointer';
+      const glowBox = document.createElement('div');   // Figma: opak #171225 zemin üstünde 2 bulanık #FFC02E elips (Ellipse 4: difference, Ellipse 5: color-dodge), %40, blur 50
+      glowBox.setAttribute('aria-hidden', 'true');
+      glowBox.style.cssText = 'position:absolute;left:0;top:0;right:0;bottom:0;border-radius:21px;overflow:hidden;isolation:isolate;z-index:-1;background:#171225;pointer-events:none';
+      const glows = [];
+      const mkGlow = (cy, rx, ry, mode) => {
+        const g = document.createElement('div');
+        g.style.cssText = 'position:absolute;left:50%;top:' + (cy - ry) + 'px;width:' + (rx * 2) + 'px;height:' + (ry * 2) + 'px;margin-left:' + (-rx) + 'px;border-radius:50%;background:#ffc02e;opacity:.4;filter:blur(50px);mix-blend-mode:' + mode;
+        glowBox.appendChild(g); glows.push(g);
+      };
+      mkGlow(28, 104.97, 54.7, 'difference'); mkGlow(8.65, 214.73, 35.35, 'color-dodge');
+      const setGlow = (c) => glows.forEach((g) => { g.style.background = c; });   // başarı: yeşil #18AC47, hata: kırmızı #8A1717
+      const head = document.createElement('div');
+      head.style.cssText = 'position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:0;margin:0 0 10px';
+      const gift = document.createElement('div');
+      gift.setAttribute('aria-hidden', 'true');
+      gift.style.cssText = 'width:60px;height:65px;line-height:0;margin:0 0 10px';
+      gift.innerHTML = '<svg width="60" height="65" viewBox="0 0 60 65" fill="none" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="dlfg1" x1="29.9102" y1="32.4531" x2="29.9102" y2="64.9062" gradientUnits="userSpaceOnUse"><stop stop-color="#FFC02E"/><stop offset="1" stop-color="#FF8689"/></linearGradient><linearGradient id="dlfg2" x1="29.9102" y1="32.4531" x2="29.9102" y2="64.9062" gradientUnits="userSpaceOnUse"><stop stop-color="#FFC02E"/><stop offset="1" stop-color="#FF8689"/></linearGradient><path id="dlfp" d="M4.08691 56.793V38.75H26.7617V64.9062H12.4727C9.82878 64.9062 7.77018 64.21 6.29688 62.8174C4.82357 61.4248 4.08691 59.4167 4.08691 56.793ZM33.0283 64.9062V38.75H55.7334V56.793C55.7334 59.4167 54.9967 61.4248 53.5234 62.8174C52.0501 64.21 49.9915 64.9062 47.3477 64.9062H33.0283ZM0 29.6377V23.3105C0 21.2721 0.565104 19.7585 1.69531 18.7695C2.82552 17.7806 4.36947 17.2861 6.32715 17.2861H11.625C10.7572 16.4183 10.071 15.4193 9.56641 14.2891C9.08203 13.1387 8.83984 11.8874 8.83984 10.5352C8.83984 8.49675 9.33431 6.69043 10.3232 5.11621C11.3122 3.52181 12.6341 2.27051 14.2891 1.3623C15.9642 0.454102 17.821 0 19.8594 0C22.1803 0 24.249 0.635742 26.0654 1.90723C27.902 3.17871 29.1836 4.99512 29.9102 7.35645C30.6367 4.99512 31.9082 3.17871 33.7246 1.90723C35.5612 0.635742 37.6299 0 39.9307 0C41.9691 0 43.8258 0.454102 45.501 1.3623C47.1761 2.27051 48.5081 3.52181 49.4971 5.11621C50.486 6.69043 50.9805 8.49675 50.9805 10.5352C50.9805 11.8874 50.7282 13.1387 50.2236 14.2891C49.7393 15.4193 49.0632 16.4183 48.1953 17.2861H53.4932C55.5114 17.2861 57.0654 17.7806 58.1553 18.7695C59.2653 19.7585 59.8203 21.2721 59.8203 23.3105V29.6377C59.8203 31.3734 59.3359 32.665 58.3672 33.5127C57.4186 34.3604 56.0866 34.7842 54.3711 34.7842H33.0283V17.2861H37.4785C39.7591 17.2861 41.515 16.7008 42.7461 15.5303C43.9974 14.3395 44.623 12.9368 44.623 11.3223C44.623 9.72786 44.1286 8.47656 43.1396 7.56836C42.1709 6.66016 40.8792 6.20605 39.2646 6.20605C37.5492 6.20605 36.0758 6.8418 34.8447 8.11328C33.6338 9.38477 33.0283 11.0599 33.0283 13.1387V17.2861H26.7617V13.1387C26.7617 11.0599 26.1562 9.38477 24.9453 8.11328C23.7344 6.8418 22.2712 6.20605 20.5557 6.20605C18.9411 6.20605 17.6393 6.66016 16.6504 7.56836C15.6615 8.47656 15.167 9.72786 15.167 11.3223C15.167 12.9368 15.7926 14.3395 17.0439 15.5303C18.2952 16.7008 20.0612 17.2861 22.3418 17.2861H26.7617V34.7842H5.41895C3.72363 34.7842 2.3916 34.3604 1.42285 33.5127C0.474284 32.665 0 31.3734 0 29.6377Z"/></defs><use href="#dlfp" fill="url(#dlfg1)"/><use href="#dlfp" fill="url(#dlfg2)" style="mix-blend-mode:overlay"/></svg>';
+      const big = document.createElement('p');
+      big.textContent = t.off;
+      big.style.cssText = 'margin:0;font:600 32px/1.1 system-ui,sans-serif;color:#ffc337;white-space:nowrap';
+      const h = document.createElement('h2');
+      h.id = 'dlf-t'; h.textContent = 'Pocket+ Lifetime Pro'; h.setAttribute('aria-label', t.title);
+      h.style.cssText = 'margin:0;font:600 22px/1.25 system-ui,sans-serif;color:#fff';
+      head.append(gift, big, h);
+      const d = document.createElement('p');
+      d.id = 'dlf-d'; d.textContent = t.desc;
+      d.style.cssText = 'margin:0 0 18px;font-size:15px;line-height:1.5;color:rgba(255,255,255,.75);text-align:center;white-space:pre-line;text-wrap:balance';
+      const form = document.createElement('form');
+      form.noValidate = true;
+      const lab = document.createElement('label');
+      lab.htmlFor = 'dlf-e'; lab.textContent = t.label;
+      lab.style.cssText = 'position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap';
+      const em = document.createElement('input');
+      em.id = 'dlf-e'; em.type = 'email'; em.name = 'email'; em.autocomplete = 'email'; em.inputMode = 'email'; em.required = true; em.placeholder = t.ph;
+      em.setAttribute('aria-describedby', 'dlf-m1');
+      em.style.cssText = 'width:100%;box-sizing:border-box;padding:14px 16px;margin:0 0 10px;border-radius:12px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#fff;font:16px system-ui,sans-serif';
+      const em2 = document.createElement('input');
+      em2.id = 'dlf-e2'; em2.type = 'email'; em2.name = 'email2'; em2.autocomplete = 'off'; em2.inputMode = 'email'; em2.placeholder = t.ph2;
+      em2.setAttribute('aria-label', t.ph2); em2.setAttribute('aria-describedby', 'dlf-m2');
+      em2.style.cssText = em.style.cssText;
+      em2.addEventListener('paste', (e) => e.preventDefault());   // yapıştırma kapalı: yazım hatasını yakalamak için ikinci kez elle yazılmalı
+      const mkErr = (id) => { const e = document.createElement('p'); e.id = id; e.setAttribute('role', 'alert'); e.style.cssText = 'display:none;margin:-4px 0 10px;font-size:13px;line-height:1.4;color:#ff9a90'; return e; };
+      const setErr = (inp, e, text) => { if (text) { inp.setAttribute('aria-invalid', 'true'); e.textContent = text; e.style.display = 'block'; } else { inp.removeAttribute('aria-invalid'); e.style.display = 'none'; } };   // her hata kendi alanının altında
+      const err1 = mkErr('dlf-m1'), err2 = mkErr('dlf-m2'), errCb = mkErr('dlf-m3');
+      em.addEventListener('input', () => setErr(em, err1, ''));
+      em2.addEventListener('input', () => setErr(em2, err2, ''));
+      const cbw = document.createElement('label');
+      cbw.style.cssText = 'display:flex;gap:10px;align-items:flex-start;margin:0 0 12px;font-size:13.5px;line-height:1.45;color:rgba(255,255,255,.78);cursor:pointer';
+      const cb = document.createElement('input');
+      cb.type = 'checkbox'; cb.name = 'consent';
+      cb.style.cssText = 'margin:2px 0 0;width:18px;height:18px;flex:none;accent-color:#ffc02e;cursor:pointer';
+      cbw.append(cb, document.createTextNode(t.cb));
+      cb.addEventListener('change', () => setErr(cb, errCb, ''));
+      const sl = document.createElement('label');
+      sl.htmlFor = 'dlf-s'; sl.textContent = t.w;
+      sl.style.cssText = 'display:block;margin:2px 0 6px;font-size:13.5px;line-height:1.4;color:rgba(255,255,255,.78)';
+      const sr = document.createElement('select');
+      sr.id = 'dlf-s'; sr.name = 'source'; sr.setAttribute('aria-label', t.w);
+      sr.style.cssText = 'width:100%;box-sizing:border-box;padding:14px 40px 14px 16px;margin:0 0 10px;border-radius:12px;border:1px solid rgba(255,255,255,.25);background-color:rgba(255,255,255,.08);color:#fff;font:16px system-ui,sans-serif;appearance:none;-webkit-appearance:none;cursor:pointer;text-overflow:ellipsis;white-space:nowrap;overflow:hidden;color-scheme:dark;background-image:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2712%27 height=%277%27%3E%3Cpath d=%27M1 1l5 5 5-5%27 fill=%27none%27 stroke=%27%23fff%27 stroke-width=%271.6%27/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center';
+      const o0 = document.createElement('option');
+      o0.value = ''; o0.textContent = t.w; o0.selected = true; o0.style.cssText = 'background:#181326;color:#fff';
+      sr.appendChild(o0);
+      const SRC = [['social', [['reddit', 'Reddit'], ['facebook', 'Facebook'], ['instagram', 'Instagram'], ['x', 'X (Twitter)'], ['youtube', 'YouTube'], ['threads', 'Threads'], ['bluesky', 'Bluesky'], ['other', 0]]], ['ai', [['chatgpt', 'ChatGPT'], ['claude', 'Claude'], ['perplexity', 'Perplexity'], ['metaai', 'Meta AI'], ['gemini', 'Gemini'], ['other', 0]]], ['search', [['google', 'Google'], ['bing', 'Bing'], ['yandex', 'Yandex'], ['duckduckgo', 'DuckDuckGo'], ['other', 0]]]];
+      SRC.forEach((grp, gi) => {
+        const og = document.createElement('optgroup');
+        og.label = t.g[gi];
+        grp[1].forEach((it) => { const o = document.createElement('option'); o.value = grp[0] + '_' + it[0]; o.textContent = it[1] || t.ot; o.style.cssText = 'background:#181326;color:#fff'; og.appendChild(o); });
+        sr.appendChild(og);
+      });
+      const hp = document.createElement('input');
+      hp.type = 'text'; hp.name = 'website'; hp.tabIndex = -1; hp.autocomplete = 'off'; hp.setAttribute('aria-hidden', 'true'); hp.style.cssText = 'position:absolute;left:-9999px;opacity:0';
+      const btn = 'width:100%;box-sizing:border-box;min-height:48px;padding:12px 18px;border-radius:12px;font:600 16px/1.25 system-ui,sans-serif;cursor:pointer;text-align:center;white-space:normal;';
+      const go = document.createElement('button');
+      go.type = 'submit'; go.textContent = t.go;
+      go.style.cssText = btn + 'border:0;background:#ffc02e;color:#000;margin:0';
+      go.style.marginBottom = '0';
+      const skip = document.createElement('button');
+      skip.type = 'button'; skip.textContent = t.skip;
+      skip.style.cssText = btn + 'border:1px solid rgba(255,255,255,.25);background:none;color:#fff;margin:10px 0 0';
+      form.append(lab, em, err1, em2, err2, ...(APP ? [] : [sr]), hp, cbw, errCb, go, ...(APP ? [] : [skip]));
+      card.append(glowBox, close, head, d, form);
+      const gone = () => { shown = false; document.removeEventListener('keydown', onKey); card.style.opacity = '0'; veil.style.opacity = '0'; setTimeout(() => { card.remove(); veil.remove(); }, reduce ? 0 : 650); try { if (last && last.isConnected) last.focus(); } catch (e) {} };
+      const dismiss = () => { if (busy) return; href = ''; push('dl_form_dismiss'); gone(); };   // X ya da Esc: indirme başlamaz, çerez konmaz, sonraki tıklamada kart yine çıkar
+      const start = () => { if (href) { const h2 = href, nb = blank; lastHref = h2; lastBlank = nb; href = ''; push('dl_form_download'); setTimeout(() => { if (nb) window.open(h2, '_blank', 'noopener'); else location.href = h2; }, 150); } };   // Windows (Microsoft Store) yeni sekmede açılır   // href = fiyat bölümü (#pricing)
+      const OKI = '<svg width="47.5312" height="46.4625" viewBox="0 0 47.5312 46.4625" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><g id="Title"><use xlink:href="#dlfok" fill="url(#dlfokg1)"/><use xlink:href="#dlfok" fill="url(#dlfokg2)" style="mix-blend-mode:overlay"/></g><defs><linearGradient id="dlfokg1" x1="23.7656" y1="23.2313" x2="23.7656" y2="46.4625" gradientUnits="userSpaceOnUse"><stop stop-color="#1AE95B"/><stop offset="1" stop-color="#86B7FF"/></linearGradient><linearGradient id="dlfokg2" x1="23.7656" y1="23.2313" x2="23.7656" y2="46.4625" gradientUnits="userSpaceOnUse"><stop stop-color="#1AE95B"/><stop offset="1" stop-color="#86B7FF"/></linearGradient><path id="dlfok" d="M18.2812 46.4625C16.9313 46.4625 15.7781 45.8813 14.8219 44.7188L1.06875 27.6188C0.69375 27.1688 0.421875 26.7375 0.253125 26.325C0.084375 25.8938 0 25.4531 0 25.0031C0 24.0094 0.328125 23.1844 0.984375 22.5281C1.65938 21.8719 2.5125 21.5438 3.54375 21.5438C4.70625 21.5438 5.68125 22.0594 6.46875 23.0906L18.1688 37.9969L40.95 1.85625C41.3813 1.18125 41.8313 0.703125 42.3 0.421875C42.7875 0.140625 43.3875 0 44.1 0C45.1125 0 45.9375 0.31875 46.575 0.95625C47.2125 1.59375 47.5312 2.41875 47.5312 3.43125C47.5312 3.80625 47.4656 4.2 47.3344 4.6125C47.2031 5.025 46.9969 5.45625 46.7156 5.90625L21.7406 44.6344C20.9344 45.8531 19.7812 46.4625 18.2812 46.4625Z"/></defs></svg>', ERI = '<svg width="44.8439" height="40.7327" viewBox="0 0 44.8439 40.7327" fill="none" xmlns="http://www.w3.org/2000/svg"><path id="dlfer" d="M6.09984 40.7327C4.86349 40.7327 3.78354 40.4571 2.86 39.9059C1.95135 39.3697 1.2438 38.6398 0.737344 37.7163C0.245781 36.7927 0 35.7723 0 34.6552C0 33.5678 0.283021 32.54 0.849062 31.5717L17.1823 3.06109C17.7633 2.04818 18.523 1.28849 19.4614 0.782031C20.3998 0.260677 21.383 0 22.4108 0C23.4386 0 24.4217 0.260677 25.3602 0.782031C26.2986 1.28849 27.0657 2.04818 27.6616 3.06109L43.9948 31.5494C44.2779 32.0558 44.4864 32.5697 44.6205 33.0911C44.7694 33.6124 44.8439 34.1338 44.8439 34.6552C44.8439 35.7723 44.5907 36.7927 44.0842 37.7163C43.5927 38.6398 42.8851 39.3697 41.9616 39.9059C41.0529 40.4571 39.9804 40.7327 38.7441 40.7327H6.09984ZM6.61375 36.465H38.2302C38.8558 36.465 39.3473 36.249 39.7048 35.817C40.0772 35.3999 40.2634 34.9158 40.2634 34.3647C40.2634 33.9774 40.1666 33.605 39.973 33.2475L24.1313 5.51891C23.9525 5.1912 23.7067 4.95286 23.3939 4.80391C23.0811 4.64005 22.7534 4.55813 22.4108 4.55813C22.0831 4.55813 21.7554 4.6326 21.4277 4.78156C21.1148 4.93052 20.8616 5.16885 20.668 5.49656L4.84859 33.2028C4.74432 33.3965 4.66984 33.5976 4.62516 33.8061C4.59536 34.0146 4.58047 34.2008 4.58047 34.3647C4.58047 34.9158 4.75922 35.3999 5.11672 35.817C5.48911 36.249 5.98812 36.465 6.61375 36.465ZM22.4331 25.9634C21.1521 25.9634 20.4892 25.3229 20.4445 24.0419L20.1541 14.1213C20.1243 13.4658 20.3254 12.937 20.7573 12.5348C21.1893 12.1178 21.7405 11.9092 22.4108 11.9092C23.0811 11.9092 23.6397 12.1178 24.0866 12.5348C24.5334 12.9519 24.742 13.4882 24.7122 14.1436L24.377 24.0195C24.3323 25.3155 23.6844 25.9634 22.4331 25.9634ZM22.4331 33.0241C21.733 33.0241 21.1297 32.8006 20.6233 32.3538C20.1317 31.9069 19.8859 31.3408 19.8859 30.6556C19.8859 29.9704 20.1317 29.4044 20.6233 28.9575C21.1148 28.5106 21.7181 28.2872 22.4331 28.2872C23.1481 28.2872 23.7514 28.5106 24.243 28.9575C24.7494 29.4044 25.0027 29.9704 25.0027 30.6556C25.0027 31.3557 24.7494 31.9292 24.243 32.3761C23.7514 32.8081 23.1481 33.0241 22.4331 33.0241Z" fill="url(#dlferg)"/><defs><linearGradient id="dlferg" x1="22.422" y1="20.3663" x2="22.422" y2="40.7327" gradientUnits="userSpaceOnUse"><stop stop-color="#E91A32"/><stop offset="1" stop-color="#E91A51"/></linearGradient></defs></svg>';
+      let res = null;
+      const showRes = (kind, email) => {   // başarı / hata görünümü (Figma): form gizlenir, yerine ikon + başlık + açıklama + sarı düğme
+        busy = false;
+        if (res) res.remove();
+        head.style.display = 'none'; d.style.display = 'none'; form.style.display = 'none';
+        setGlow(kind === 'ok' ? '#18ac47' : '#8a1717');
+        res = document.createElement('div');
+        const ico = document.createElement('div');
+        ico.setAttribute('aria-hidden', 'true');
+        ico.style.cssText = 'line-height:0;margin:0 0 10px';
+        ico.innerHTML = kind === 'ok' ? OKI : ERI;
+        const ttl = document.createElement('p');
+        ttl.setAttribute('role', kind === 'ok' ? 'status' : 'alert');
+        ttl.textContent = kind === 'ok' ? t.ok : t.eh;
+        ttl.style.cssText = 'margin:0 0 10px;font:600 22px/1.25 system-ui,sans-serif;color:' + (kind === 'ok' ? '#27f0b6' : '#fff');
+        const dsc = document.createElement('p');
+        dsc.style.cssText = 'margin:0;font-size:15px;line-height:22px;color:rgba(255,255,255,.75);white-space:pre-line;text-wrap:balance';
+        dsc.textContent = kind === 'ok' ? t.okd : t.ed;
+        const top = document.createElement('div');
+        top.style.cssText = 'position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;margin:0 0 18px';
+        top.append(ico, ttl, dsc);
+        if (kind === 'ok') {
+          const em3 = document.createElement('p');
+          em3.textContent = email;
+          em3.style.cssText = 'margin:5px 0 0;font:700 19px/22px system-ui,sans-serif;color:rgba(255,255,255,.75);word-break:break-all';
+          top.appendChild(em3);
+        }
+        const act = document.createElement('a');
+        act.style.cssText = btn + 'display:flex;align-items:center;justify-content:center;border:0;background:#ffc02e;color:#000;text-decoration:none;margin:0;position:relative';
+        if (kind === 'ok') {
+          const pr = /#pricing$/.test(lastHref);
+          act.href = lastHref || 'https://github.com/FerdiCildiz/pocket-plus/releases/latest/download/PocketPlus.zip';
+          if (lastBlank) { act.target = '_blank'; act.rel = 'noopener'; }
+          act.textContent = pr ? t.ab : t.dl;
+          act.onclick = () => { push('dl_form_retry'); if (pr) gone(); };
+        } else {
+          act.href = href || '#pricing';   // hata: "Get Pocket+ Pro" fiyat bölümüne gider (Figma)
+          act.textContent = t.ta;
+          act.onclick = () => { push('dl_form_retry'); gone(); };
+        }
+        res.append(top, act);
+        card.appendChild(res);
+        push(kind === 'ok' ? 'dl_form_done' : 'dl_form_error_view');
+        try { act.focus({preventScroll: true}); } catch (e) {}
+      };
+      const onKey = (e) => {
+        if (e.key === 'Escape') { dismiss(); return; }
+        if (e.key !== 'Tab') return;
+        const f = card.querySelectorAll('button:not(:disabled),input:not([tabindex="-1"]),select,a[href]');
+        if (!f.length) return;
+        const a = f[0], z = f[f.length - 1];
+        if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); }
+        else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); }
+      };
+      close.onclick = dismiss;
+      skip.onclick = () => { if (busy) return; try { localStorage.setItem('dl_form_skip', String(Date.now())); } catch (e) {} push('dl_form_skip'); start(); gone(); };
+      form.onsubmit = (e) => {
+        e.preventDefault();
+        if (busy) return;
+        const v = em.value.trim();
+        if (hp.value) return;
+        setErr(em, err1, ''); setErr(em2, err2, ''); setErr(cb, errCb, '');
+        let first = null;
+        if (!EMAIL_RE.test(v)) { setErr(em, err1, t.bad); first = em; }
+        else if (em2.value.trim().toLowerCase() !== v.toLowerCase()) { setErr(em2, err2, t.mm); first = em2; }
+        if (!cb.checked) { setErr(cb, errCb, t.cbreq); first = first || cb; }   // kod için iletişim onayı şart
+        if (first) { first.focus(); return; }
+        busy = true; go.disabled = true; skip.disabled = true; cb.disabled = true; em.readOnly = true; em2.readOnly = true; sr.disabled = true;
+        push('dl_form_attempt');
+        const finish = (ok) => {
+          if (ok) mark();
+          push(ok ? 'dl_form_submit' : 'dl_form_error');
+          if (!ok) { showRes('err'); return; }   // hata: indirme başlamaz, "Try again" forma döner
+          start();
+          showRes('ok', v);
+        };
+        const ctl = window.AbortController ? new AbortController() : null;
+        const to = setTimeout(() => { if (ctl) ctl.abort(); }, 8000);
+        fetch(URL_, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({email: v, source: APP ? 'free_app' : sr.value, lang: lang, page: location.pathname, consent: cb.checked}), signal: ctl ? ctl.signal : undefined})
+          .then((r) => { clearTimeout(to); finish(r.ok); })
+          .catch(() => { clearTimeout(to); finish(false); });
+      };
+      const last = document.activeElement;
+      document.body.append(veil, card);
+      document.addEventListener('keydown', onKey);
+      setTimeout(() => { veil.style.opacity = '1'; card.style.opacity = '1'; card.style.transform = 'translate(-50%,-50%)'; }, 50);
+      setTimeout(() => { try { em.focus({preventScroll: true}); } catch (e) {} }, reduce ? 0 : 300);
+      card.classList.add('ym-hide-content');   // Yandex oturum kaydı bu kartı ve e-postayı bulanık görür
+      [em, em2].forEach((x) => x.classList.add('ym-disable-keys'));
+      push('dl_form_view');
+      const demo = (location.search.match(/[?&]dlform=(ok|err)/) || [])[1];   // yerel test: ?dlform=ok ve ?dlform=err doğrudan başarı / hata ekranını açar
+      if (demo) setTimeout(() => showRes(demo, 'example@example.com'), 1000);
+    };
+    document.addEventListener('click', (e) => {
+      const a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+      if (!a) return;
+      let u; try { u = new URL(a.getAttribute('href'), location.href); } catch (err) { return; }
+      const isDl = (u.hostname === 'github.com' && u.pathname.indexOf('/releases/latest/download/') !== -1) || u.hostname === 'apps.microsoft.com';   // macOS zip ve Windows (Microsoft Store)
+      if (isDl && !APP && !seen() && !shown) { e.preventDefault(); href = u.href; blank = a.target === '_blank'; show(); }   // İndirme düğmeleri: kart açılır, sonra indirme başlar. Get Pro düğmeleri doğrudan fiyatlara gider
+    }, true);
+    if (APP) lastHref = '#pricing';
+    if (APP || /[?&]dlform=(1|ok|err)\b/.test(location.search)) setTimeout(show, 600);   // yerel test: ?dlform=1 (indirme başlatmaz)
+  })();
+</script>
+<script>
+  // Windows masaüstünde tüm indirme düğmeleri Microsoft Store'a gider (yeni sekme). Apple ikonu (a.os) ve telefonlar zip'te kalır.
+  (() => {
+    if (!/Windows/i.test(navigator.userAgent) || /Phone|Mobile/i.test(navigator.userAgent)) return;
+    const S = 'https://apps.microsoft.com/detail/9pf95668ftwf';
+    const run = () => document.querySelectorAll('a[href*="PocketPlus.zip"]').forEach((a) => {
+      if (a.classList.contains('os')) return;
+      a.href = S; a.target = '_blank'; a.rel = 'noopener'; a.setAttribute('data-umami-event', 'download-windows');
+    });
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@200;300;400;500;600;700&display=swap">
+<link rel="stylesheet" href="/hero.css?v=22344c3e">
+<link rel="stylesheet" href="/sections.css?v=9aea94f2">
+<link rel="stylesheet" href="/features.css?v=d0455854">
+</head>
+<body class="page-ft">
+<header class="nav">
+    <div class="nav-bg" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <a class="brand rv" href="/"><img class="nh-logo" src="/assets/logo-full.svg" width="150" height="40" alt="Pocket+"></a>
+    <nav class="links rv" aria-label="Main">
+      <a href="/features/" aria-current="page">Features</a>
+      <a href="/use-cases/">Use Cases</a>
+      <a href="/blog/">Blog</a>
+      <a href="/faq/">FAQ</a>
+      <a href="/#pricing">Pricing</a>
+    </nav>
+    <div class="nav-cta rv">
+      <details class="dl-dd dl-end nav-lang"><summary class="btn btn-glass btn-sm" aria-label="Language"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18M4.6 7.4c4.7 1.6 10.1 1.6 14.8 0M4.6 16.6c4.7-1.6 10.1-1.6 14.8 0"/></svg></summary><div class="dl-menu"><a href="/privacy/" lang="en" hreflang="en" aria-current="page">English</a><a href="/tr/privacy/" lang="tr" hreflang="tr">Türkçe</a><a href="/de/privacy/" lang="de" hreflang="de">Deutsch</a><a href="/fr/privacy/" lang="fr" hreflang="fr">Français</a><a href="/es/privacy/" lang="es" hreflang="es">Español</a><a href="/pt/privacy/" lang="pt-BR" hreflang="pt-BR">Português</a><a href="/ja/privacy/" lang="ja" hreflang="ja">日本語</a><a href="/zh/privacy/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a><a href="/vi/privacy/" lang="vi" hreflang="vi">Tiếng Việt</a></div></details>
+      <details class="dl-dd dl-end"><summary class="btn btn-glass btn-sm"><span>Download</span><svg class="dl-chev" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="dl-menu"><a class="dl-opt os" href="https://github.com/FerdiCildiz/pocket-plus/releases/latest/download/PocketPlus.zip"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg><span>macOS</span></a><a class="dl-opt" href="https://apps.microsoft.com/detail/9pf95668ftwf" target="_blank" rel="noopener" data-umami-event="download-windows"><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M0 3.449 9.75 2.1v9.451H0m10.949-9.602L24 0v11.4H10.949M0 12.6h9.75v9.451L0 20.699M10.949 12.6H24V24l-12.9-1.801"/></svg><span>Windows</span></a></div></details>
+      <a class="btn btn-gold btn-sm hide-m" href="/#pricing">Get Pro</a>
+      <button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mmenu"><img class="ic" style="--s:20px" src="/assets/ui/line.3.horizontal.png" alt=""></button>
+    </div>
+  </header>
+  <div class="mmenu" id="mmenu" hidden>
+    <a href="/features/">Features</a><a href="/use-cases/">Use Cases</a><a href="/blog/">Blog</a><a href="/faq/">FAQ</a><a href="/about/">About</a><a href="/#pricing">Pricing</a>
+    <a class="btn btn-gold btn-lg" href="/#pricing">Get Pro Version</a>
+  </div>
+<main class="ft-page ft-purple"><div class="hero-bg" aria-hidden="true"></div><section class="fx fx-post wrap"><article class="post"><p class="meta">Last updated December 31, 2026</p><h1>Privacy</h1><p class="lede"><span translate="no">Pocket+</span> runs on macOS and Windows. You don't need a <span translate="no">Pocket+</span> account to use it. Your video and sound are processed on your computer. We use online services to manage Pro licenses, deliver updates and show offers. The Mac app also sends usage counts. This policy explains what information we collect when you use <span translate="no">Pocket+</span>, visit our website, make a purchase or contact us.</p>
+
+<p><b>Data controller:</b> Ferdi Cildiz, <a href="mailto:pocketplus@affection.studio">pocketplus@affection.studio</a></p>
+
+<h2>What stays on your computer</h2>
+<ul>
+  <li><b>Video and sound.</b> We don't receive your video, sound, photos or recordings through the app.</li>
+  <li><b>Face detection.</b> <span translate="no">Pocket+</span> uses Apple's Vision framework on macOS and Windows FaceDetector on Windows. Both work on your computer to locate faces in the picture for features such as face tracking and auto framing.</li>
+  <li><b>Your Pro license.</b> The app stores your license in your Mac's Keychain or in a file in your local app data folder on Windows. Each activation is tied to the computer where you activate the license. On your Mac, the app uses a value based on the Mac's hardware ID to protect the stored license. We don't receive that value.</li>
+</ul>
+
+<h2>Camera, microphone and Bluetooth permissions</h2>
+<p>On macOS, <span translate="no">Pocket+</span> asks for the following permissions when it needs them.</p>
+<ul>
+  <li><b>Camera and microphone.</b> These let the app show and record your camera's picture and sound.</li>
+  <li><b>Bluetooth.</b> This lets the app read your camera's battery level and check whether it is recording to its memory card.</li>
+</ul>
+
+<h2>License checks</h2>
+<p>On both macOS and Windows, <span translate="no">Pocket+</span> contacts Polar at <code>api.polar.sh</code> when you activate or remove a Pro license. It also checks from time to time that your license is still valid.</p>
+<p>Depending on the request, the app sends your license key, your computer's name and an activation ID. It also sends the app version when you activate a license. Polar's response includes the email address used for the purchase.</p>
+<p>The app normally checks a license from Polar about once a week. The Mac app checks an older Gumroad subscription about once a day.</p>
+<p>We use these checks to manage activations and keep your Pro access up to date. If your subscription ends or your purchase is fully refunded, the app reflects the change at its next license check.</p>
+<p>For older licenses purchased through Gumroad, the Mac app contacts Gumroad at <code>api.gumroad.com</code> to check the license. It sends your license key, and Gumroad's response includes your purchase email, activation count and payment or subscription status.</p>
+<p>The service receiving a request can see your IP address.</p>
+
+<h2>Updates, offers and announcements</h2>
+<ul>
+  <li><b>Mac updates.</b> The Mac app contacts GitHub at <code>api.github.com</code> to check for new releases and download updates. The request includes your <span translate="no">Pocket+</span> version. You can turn off <b>Check automatically</b> in the app's Settings.</li>
+  <li><b>Windows updates.</b> Microsoft handles downloads and updates through the Microsoft Store under its <a href="https://privacy.microsoft.com/en-us/privacystatement">privacy statement</a>.</li>
+  <li><b>Offers.</b> Both versions request <code>offer.json</code> from <code>pocketplus.app</code> to show offers in the app.</li>
+  <li><b>Announcements and campaigns.</b> The Mac app also requests <code>announcements.json</code> and <code>campaign.json</code> from <code>pocketplus.app</code>.</li>
+</ul>
+<p>The services hosting these files can see your IP address when the app requests them.</p>
+
+<h2>Usage counts on macOS</h2>
+<p>We use <a href="https://telemetrydeck.com/">TelemetryDeck</a> to understand which features people use and how long they use <span translate="no">Pocket+</span>. Usage counting is always on in the Mac app.</p>
+<p>The Windows app does not include TelemetryDeck or an equivalent in-app analytics service.</p>
+<p><b>What the Mac app sends to TelemetryDeck</b></p>
+<ul>
+  <li>When you open <span translate="no">Pocket+</span>, the app version and build, your macOS version and whether you use the free version or Pro.</li>
+  <li>When you connect a camera and its model, such as <span translate="no">Pocket 2</span>, 3, 4 or 4P. Other models are reported as “other”. Your camera's custom name is left out.</li>
+  <li>Which features and feature options you use, each counted at most once per session. These include the LUT menu, framing guides, Adjust, saving or applying a scene, auto framing, face tracking, mouse steering and zooming, compact view, the virtual camera, background blur, lens correction and changes to video resolution.</li>
+  <li>When you start a recording and its resolution, or when you take a photo.</li>
+  <li>How long a session lasts, how many different features you use and whether you record anything.</li>
+  <li>Which steps of the feature tour you see, skip or finish.</li>
+  <li>How you open the offer window, which plan you look at and whether you press the checkout button.</li>
+  <li>Usage counters stored on your Mac, including the number of days you have used the app, the number of sessions, the date of your first session and the average session length.</li>
+  <li>Technical details such as your Mac model, processor type, screen size, language, region, time zone and the time of the event.</li>
+</ul>
+<p><b>What these events leave out.</b> They don't include your video, photos, sound, file names, folder paths, license key, email address, name, computer name or anything you type in the app.</p>
+<p><b>How we count repeat visits.</b> The app creates a random value and stores it in your Mac's preferences. It sends a one-way hash of that value with usage events. This lets TelemetryDeck recognize repeat use of the same installation over time. The value is independent of your Apple ID, your Mac's serial number and your license key.</p>
+<p>TelemetryDeck receives the connection when the app sends an event. See <a href="https://telemetrydeck.com/privacy/">TelemetryDeck's privacy policy</a>.</p>
+<p><b>Legal basis and your right to object.</b> We rely on our legitimate interest in understanding how people use <span translate="no">Pocket+</span> and improving the app. Where the law gives you the right to object, you can write to <a href="mailto:pocketplus@affection.studio">pocketplus@affection.studio</a> and explain how this processing affects you. We will review your objection and reply.</p>
+
+<h2>Purchases</h2>
+<p>Polar Software, Inc. is the seller and merchant of record for current <span translate="no">Pocket+</span> Pro purchases. Polar handles checkout, payments, taxes, invoices and refunds under its <a href="https://polar.sh/legal/checkout-buyer-terms">buyer terms</a> and <a href="https://polar.sh/legal/privacy">privacy policy</a>.</p>
+<p>We use purchase and license information to provide Pro access, help with orders and manage subscriptions. This can include your purchase email, order number, plan, license details and payment or refund status.</p>
+<p>We also use order information for sales reports. This can include the order number, purchase date, amount, fees, billing country and refund status.</p>
+<p>Earlier purchases through Gumroad keep the terms that applied when you bought your license. See <a href="https://gumroad.com/privacy">Gumroad's privacy policy</a>.</p>
+<p>For more about licenses and purchases, see our <a href="/terms/">Terms of Service</a> and <a href="/refund-policy/">Refund Policy</a>.</p>
+
+<h2>Support, refunds and withdrawals</h2>
+<p>When you email <a href="mailto:pocketplus@affection.studio">pocketplus@affection.studio</a>, we receive your email address, your message and any information or attachments you choose to send.</p>
+<ul>
+  <li><b>Product support.</b> We use the details you provide to investigate the problem and reply. Your camera model, operating system and <span translate="no">Pocket+</span> version can help.</li>
+  <li><b>Licenses and subscriptions.</b> We use your purchase details to find your order, help with activations or handle a cancellation.</li>
+  <li><b>Refunds.</b> We use your purchase email, plan, order number if available and a description of the issue to review your request.</li>
+  <li><b>Withdrawals.</b> We use your message and purchase details to identify the transaction and handle your request. You don't need to give a reason to exercise a right of withdrawal.</li>
+</ul>
+<p>We may share relevant order and request details with Polar to resolve a purchase, billing or refund issue. Polar processes approved refunds. You can also contact Polar at <a href="mailto:support@polar.sh">support@polar.sh</a>.</p>
+<p>For an earlier Gumroad purchase, use the contact link in your original receipt.</p>
+<p>Please don't send full payment card details or post personal information in a public support thread.</p>
+
+<h2>This website</h2>
+<p>We use GitHub Pages to host <a href="https://pocketplus.app/">pocketplus.app</a>. GitHub receives your IP address and the information your browser sends when it requests a page. We load fonts from Google Fonts, so Google also receives your IP address.</p>
+<p>Some pages show YouTube videos in YouTube's privacy-enhanced mode. The player can load automatically. YouTube then receives your IP address and information about your browser.</p>
+
+<h2>Cookies and your choices</h2>
+<p>We count visits without cookies for everyone. We ask for your consent before loading services that use cookies: Google Analytics, Meta Pixel, TikTok Pixel and Yandex Metrica.</p>
+<ul>
+  <li><b>Accept.</b> This allows all four services.</li>
+  <li><b>Reject.</b> This keeps them off. They also stay off until you make a choice. You can still browse the website, download <span translate="no">Pocket+</span> and make a purchase.</li>
+</ul>
+<p>We save your choice in your browser. To change it or withdraw your consent, open <b>Cookie settings</b> in the footer. When you withdraw consent, the page reloads without these services and we delete the cookies we know they saved on our site. You can remove anything that remains in your browser settings. This does not affect the lawfulness of earlier processing.</p>
+
+<h2>Visit counts without cookies</h2>
+<p>These counts run for every visitor and do not wait for your cookie choice. They don't save anything in your browser.</p>
+<ul>
+  <li><b>Cloudflare Web Analytics and Umami.</b> These help us measure page views, traffic sources and clicks on download and purchase links. They can process information about your browser, device, country and the page you visit. See <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare's privacy policy</a> and <a href="https://umami.is/privacy">Umami's privacy policy</a>.</li>
+  <li><b>Our live visitor counter.</b> It runs on Cloudflare Workers and shows us how many people are on the website now. Each page you open gets a new random ID that is not saved in your browser. While the page is visible, it sends an update about every 20 seconds with that ID, the page path, the website or campaign you came from, whether your window is mobile or desktop size, and the page language. Cloudflare adds your country, based on your IP address. To count each visitor once a day, the counter turns your IP address and browser details into a code, using a random key that changes every day. We don't store your IP address. We delete the resulting codes within two days.</li>
+</ul>
+<p>We rely on our legitimate interest in knowing how many people visit the website and which pages they use. You can turn these counts off in your browser at any time by opening <a href="/?notrack=1">pocketplus.app/?notrack=1</a>. This saves an entry called <code>notrack</code> in your browser. It also keeps the optional services off and clears your earlier consent to them. To turn counting back on, open <a href="/?notrack=0">pocketplus.app/?notrack=0</a>.</p>
+
+<h2>Services that need your consent</h2>
+<ul>
+  <li><b>Google Analytics.</b> We load it through Google Tag Manager to understand how people use the website. It can set cookies and process page views, events, browser and device details, traffic sources and approximate location. Google receives your IP address. See <a href="https://policies.google.com/privacy">Google's privacy policy</a>.</li>
+  <li><b>Meta Pixel and TikTok Pixel.</b> We use them to see which ads lead to visits, downloads and purchases. They can set cookies and send page views, website events, browser and device information, your IP address and approximate location to Meta and TikTok. See <a href="https://www.facebook.com/privacy/policy/">Meta's privacy policy</a> and <a href="https://www.tiktok.com/legal/page/global/privacy-policy/en">TikTok's privacy policy</a>.</li>
+  <li><b>Yandex Metrica.</b> We use its click maps and Webvisor session replay to see how people interact with the website. It can record clicks, mouse movements, scrolling and page views, and process cookies, browser and device details, your IP address and approximate location. See <a href="https://yandex.com/legal/confidential/">Yandex's privacy policy</a>.</li>
+</ul>
+<p>Purchase links include the website or campaign you came from, so we can see which links lead to purchases. We remember it between pages only if you accept cookies.</p>
+
+<h2>Information saved in your browser</h2>
+<p>The website uses cookies, local storage and session storage. You can remove these through your browser settings.</p>
+<p><b>Saved by our site</b></p>
+<ul>
+  <li><code>pp_consent_v2</code> remembers your cookie choice.</li>
+  <li><code>lang</code> remembers the language you picked.</li>
+  <li><code>pp_attr</code> stores your first traffic source, campaign or landing page and the time of your visit. We save it only if you accept cookies and use it in purchase links.</li>
+  <li><code>notrack</code> remembers that you turned visit counts off.</li>
+  <li><code>pp_sub</code>, <code>dl_form_sub</code> and <code>dl_form_skip</code> remember how you responded to the download offer, as explained below.</li>
+</ul>
+<p>Local storage entries can remain in your browser until they are removed or you clear your browser data.</p>
+<p><b>Cookies set by other services, only if you accept</b></p>
+<ul>
+  <li><b>Google Analytics.</b> <code>_ga</code> and <code>_ga_*</code> distinguish visitors and visits. They can last up to 2 years.</li>
+  <li><b>Meta Pixel.</b> <code>_fbp</code> helps measure advertising and lasts about 90 days.</li>
+  <li><b>TikTok Pixel.</b> <code>_ttp</code>, <code>_tt_enable_cookie</code> and <code>ttcsid*</code> help measure advertising and can last about 13 months.</li>
+  <li><b>Yandex Metrica.</b> <code>_ym_uid</code> and <code>_ym_d</code> distinguish visitors and last about 1 year. <code>_ym_isad</code> and <code>mdd</code> last about 1 day. <code>_ym_visorc</code> supports session replay and lasts less than a day.</li>
+</ul>
+<p>Meta, TikTok and Yandex can also use local storage or session storage. Cookie names and lifetimes can change, and some browsers shorten them.</p>
+
+<h2>Download offers and email updates</h2>
+<p>You can download <span translate="no">Pocket+</span> without joining our mailing list.</p>
+<p>The download offer lets you request a personal, single-use code for 10% off <span translate="no">Pocket+</span> Lifetime Pro. To request a code, enter your email address and tick the box that says “I agree to be contacted about promotions and product updates.”</p>
+<p>You can also tell us where you heard about <span translate="no">Pocket+</span>. This is optional.</p>
+<p>We use a Cloudflare Worker to handle signups, <a href="https://www.brevo.com/">Brevo</a> to manage the mailing list and send emails, and Polar to create discount codes.</p>
+<p><b>What we keep in Brevo</b></p>
+<ul>
+  <li>Your email address.</li>
+  <li>The language of the page.</li>
+  <li>Your approximate country, based on your IP address.</li>
+  <li>Your answer about where you heard about <span translate="no">Pocket+</span>, if you provide one, or the source of the offer when it comes from the app.</li>
+  <li>Your discount code, when one is created.</li>
+</ul>
+<p>We check whether your email address already has a discount code. If it does, the form may confirm your request without sending another code. Your email address can be added to the mailing list even if we are unable to create a code.</p>
+<p>We also keep a copy of the signup details in a private Google Sheet, including the signup date, the page path and the discount code when available. We use this record to manage signups and discount offers.</p>
+<p>See <a href="https://www.brevo.com/legal/privacypolicy/">Brevo's privacy policy</a> and <a href="https://policies.google.com/privacy">Google's privacy policy</a>.</p>
+<p>After a successful signup, the site remembers it with a cookie called <code>pp_sub</code>, which lasts for one year, and a local storage entry called <code>dl_form_sub</code>.</p>
+<p>If you skip the offer, the site can save the time under <code>dl_form_skip</code> in local storage to avoid showing the offer again for 30 days.</p>
+<p>You can unsubscribe at any time using the link in a marketing email or by writing to <a href="mailto:pocketplus@affection.studio">pocketplus@affection.studio</a>. You can also ask us to delete your signup information.</p>
+<p>Unsubscribing does not affect your Pro license or subscription.</p>
+<p>The page that shows your discount code runs on Cloudflare Workers. It loads fonts from Google and an animation from jsDelivr, which receive your IP address.</p>
+
+<h2>Reviews</h2>
+<p>If you send us a review through our review form, we receive your name, email address, star rating, review and the date. We store it with Cloudflare and get a notification through Brevo.</p>
+<p>If we approve your review, we may publish your name, rating, review and the date. We don't publish your email address. We use it only to follow up if needed.</p>
+<p>To limit repeated submissions, we keep a shortened hash of your IP address for up to one hour after your last review.</p>
+<p>You can ask us to correct or delete your review at any time by writing to <a href="mailto:pocketplus@affection.studio">pocketplus@affection.studio</a>.</p>
+
+<h2>Why we use personal information</h2>
+<p>The legal basis depends on what we use the information for and which law applies.</p>
+<ul>
+  <li><b>Providing <span translate="no">Pocket+</span> Pro.</b> We use license and purchase details to activate and manage your license, provide paid features and handle subscription requests. We do this to perform our license agreement with you under our <a href="/terms/">Terms of Service</a>. Your purchase contract is with Polar, or with Gumroad for earlier purchases.</li>
+  <li><b>Support, refunds and withdrawals.</b> We use your messages and order details to fulfil our agreement with you and meet our obligations under applicable consumer laws. For general enquiries, we rely on our legitimate interest in answering your questions.</li>
+  <li><b>Legal and financial records.</b> We use transaction information to meet our legal obligations under applicable tax and accounting laws.</li>
+  <li><b>Sales reports.</b> We rely on our legitimate interest in understanding our sales and refunds.</li>
+  <li><b>Reviews.</b> We rely on your consent to store and publish your review, and on our legitimate interest in preventing misuse of the form.</li>
+  <li><b>Promotions and product updates.</b> We rely on your consent to send marketing emails.</li>
+  <li><b>Running the website and delivering app content.</b> We rely on our legitimate interest in operating the website and delivering updates, offers and announcements to the app.</li>
+  <li><b>Mac usage counts.</b> Our legal basis and your right to object are explained under “Usage counts on macOS”.</li>
+  <li><b>Visit counts without cookies.</b> We rely on our legitimate interest in knowing how many people visit the website.</li>
+  <li><b>Google Analytics, advertising and session replay.</b> We rely on your consent for these optional services.</li>
+</ul>
+<p>Where Türkiye's Personal Data Protection Law No. 6698 applies, Article 5 allows us to process personal data with your explicit consent or when certain other conditions are met. These include processing that is directly related to and necessary for entering into or performing a contract with you, processing that is necessary to meet our legal obligations, and processing that is necessary for our legitimate interests, provided it does not harm your fundamental rights and freedoms.</p>
+<p>You don't have to join our mailing list or provide optional information to use the free app. We need your license details to activate Pro. If we can't identify your order, we may need more information to resolve a purchase request.</p>
+
+<h2>Who receives your information</h2>
+<p>We share information with the services described in this policy for the purposes explained above.</p>
+<ul>
+  <li>Polar and, for earlier purchases, Gumroad handle purchases and licenses.</li>
+  <li>GitHub and Cloudflare provide hosting and technical services.</li>
+  <li>Microsoft handles Windows downloads and updates through the Microsoft Store.</li>
+  <li>TelemetryDeck receives usage events from the Mac app.</li>
+  <li>Brevo and Google help us manage email subscriptions and signup records.</li>
+  <li>Google hosts our support mailbox through Google Workspace.</li>
+  <li>Cloudflare and Umami receive visit counts from the website.</li>
+  <li>Cloudflare stores reviews, and Brevo sends us a notification about each new one.</li>
+  <li>YouTube, Google and jsDelivr provide videos, fonts and software that some of our pages load.</li>
+  <li>Google Analytics, Meta, TikTok and Yandex receive information only if you accept cookies.</li>
+</ul>
+<p>Some providers process information on our behalf. Others, including sellers and payment services, also use information for their own purposes under their own privacy policies.</p>
+<p>We don't sell your personal information for money. We may share information when the law requires it.</p>
+
+<h2>How long we keep information</h2>
+<ul>
+  <li><b>Licenses and activations.</b> We keep these records for as long as we provide and manage your license. For a Lifetime license, this means for as long as you can use it. Polar may keep its own records for longer under its privacy policy.</li>
+  <li><b>Purchase and financial records.</b> We keep these for the periods required by applicable tax, accounting and other legal obligations.</li>
+  <li><b>Support, refund and withdrawal emails.</b> We keep these for as long as we need them to handle your request and follow up on it, or for as long as a dispute or a legal obligation requires.</li>
+  <li><b>Mailing list and discount records.</b> We keep your signup details until you unsubscribe or ask us to delete them. We then delete them, including the copy in Google Sheets. We may keep your email address on a suppression list to prevent further marketing emails. A discount code's expiry date is separate from the retention of your signup details.</li>
+  <li><b>Reviews.</b> We keep your review until you ask us to delete it or we no longer need it.</li>
+  <li><b>Mac usage counts.</b> TelemetryDeck stores these events in the EU. We have not set a fixed deletion date for them.</li>
+  <li><b>Website analytics and advertising.</b> Each service keeps this information for the period set in our account with it or in its own policy. Cookie lifetimes are listed under “Information saved in your browser”.</li>
+  <li><b>Live visitor information.</b> The counter removes sessions from its live list after about 60 seconds without an update or after about two hours of activity. It keeps the random IDs and last-seen times separately for hourly and daily counts. The first time the counter runs after midnight in Türkiye, it removes entries from previous days except those from the past hour.</li>
+  <li><b>Hosting and connection records.</b> GitHub logs visitors' IP addresses for security. Cloudflare processes connection details to run our visitor counter and signup form. We don't keep separate logs of these requests.</li>
+</ul>
+<p>Removing <span translate="no">Pocket+</span> from your computer does not automatically delete purchase records or information you have sent to us.</p>
+
+<h2>International transfers</h2>
+<p>We are based in Türkiye. We can access information from Türkiye when we manage purchases and licenses, answer support requests or manage our mailing list. This includes information you send us from other countries.</p>
+<p>The services we use may store or process information outside your country, including in the European Union and the United States. This can include purchase and license details, support emails, mailing list records, website activity and Mac usage events.</p>
+<p>TelemetryDeck stores Mac usage events in the EU. Other providers may process information in more than one country. Their privacy policies, linked above, explain their international processing practices.</p>
+<p>Data protection laws differ between countries. The European Commission has not issued an adequacy decision for Türkiye.</p>
+<p>For information about where your information is processed, the arrangements that apply to a particular transfer or how to obtain a copy of any applicable safeguards, write to <a href="mailto:pocketplus@affection.studio">pocketplus@affection.studio</a>.</p>
+
+<h2>Your privacy rights</h2>
+<p>Depending on the law that applies, you may have the right to do the following.</p>
+<ul>
+  <li>Ask whether we process your personal information and request a copy.</li>
+  <li>Ask where the information came from, why we use it, whether we use it for that purpose and who receives it, including recipients abroad.</li>
+  <li>Ask us to correct inaccurate or incomplete information.</li>
+  <li>Ask us to delete or destroy information when the legal conditions are met.</li>
+  <li>Ask us to restrict how we use your information.</li>
+  <li>Object to certain uses of your information.</li>
+  <li>Receive certain information in a portable format or ask us to transfer it to another provider.</li>
+  <li>Withdraw consent at any time without affecting the lawfulness of earlier processing.</li>
+  <li>Ask us to notify relevant recipients of corrections or deletions.</li>
+  <li>Challenge a decision that adversely affects you and is based solely on automated processing.</li>
+  <li>Seek compensation for damage caused by unlawful processing.</li>
+</ul>
+
+<p><b>Your right to object.</b> Where the GDPR applies, you can object at any time to processing based on our legitimate interests for reasons related to your particular situation. We must stop that processing unless we can demonstrate compelling legitimate grounds that override your interests, rights and freedoms, or need the information for a legal claim.</p>
+<p>You can object to direct marketing at any time without giving a reason. We will stop using your information for that purpose.</p>
+
+<h2>How to make a privacy request</h2>
+<p>Write to <a href="mailto:pocketplus@affection.studio">pocketplus@affection.studio</a>. Tell us what you would like us to do and which information your request concerns.</p>
+<p>We may ask for information to verify your identity or locate the relevant records. Please don't send full payment card details or post your request on GitHub.</p>
+<p>Some records may need to be kept to meet a legal obligation or deal with a legal claim. If we cannot fulfil all or part of your request, we will explain why.</p>
+<p><b>European Economic Area and United Kingdom.</b> Where the EU or UK GDPR applies, we respond without undue delay and normally within one month of receiving your request. If the request is complex or we receive a large number of requests, the law may allow up to two additional months. We will tell you within the first month if we need more time and explain why.</p>
+<p><b>Requests under Turkish Law No. 6698.</b> We respond as soon as possible and within 30 days of receiving your application. Applications are normally free. If handling an application involves an additional cost, a fee may apply under the official tariff.</p>
+<p>For a formal application under Turkish law by email, write in Turkish from an email address you previously gave us and that we have on record. Include the following details.</p>
+<ul>
+  <li>Your full name.</li>
+  <li>Your Turkish identity number if you are a Turkish citizen. Otherwise, include your nationality, passport number and identity number if you have one.</li>
+  <li>Your home or work address for correspondence.</li>
+  <li>Your email address, telephone number and fax number, if available.</li>
+  <li>What you are requesting and any relevant supporting information or documents.</li>
+</ul>
+<p>Other application methods permitted under Turkish law are also available. Written applications must be signed. If you don't have an email address on record with us, contact us for information about how to submit your application.</p>
+<p>You don't need to include an identity number in a general privacy enquiry.</p>
+
+<h2>Complaints</h2>
+<p>You may have the right to complain to a data protection authority.</p>
+<ul>
+  <li><b>European Economic Area.</b> You can contact the authority where you normally live, work or believe an infringement took place.</li>
+  <li><b>United Kingdom.</b> You can contact the <a href="https://ico.org.uk/">Information Commissioner's Office</a>.</li>
+  <li><b>Türkiye.</b> You must first apply to us. If we refuse your request, you find our response insufficient or we don't reply in time, you can complain to the Personal Data Protection Board. The complaint must be made within 30 days of learning of our response and in any event within 60 days of your application to us. See the <a href="https://www.kvkk.gov.tr/">Turkish Personal Data Protection Authority's website</a>.</li>
+</ul>
+<p>For information that Polar, Gumroad or another provider processes for its own purposes, you can also contact that provider directly.</p>
+
+<h2>Changes to this policy</h2>
+<p>We may update this policy when we change the app, the website or the services we use. We will publish the updated policy here and change the date at the top of the page.</p>
+<p>Where the law requires it, we will give you additional notice or ask for your consent before a change takes effect.</p>
+
+<h2>Questions</h2>
+<p>For privacy questions, personal data requests or questions about a purchase, write to <a href="mailto:pocketplus@affection.studio">pocketplus@affection.studio</a>.</p>
+<p>For general product questions, you can also <a href="https://github.com/FerdiCildiz/pocket-plus/issues/new/choose">open an issue on GitHub</a>. GitHub issues are public. Please never include your email address, license key, receipt or other private information.</p>
+</article></section></main>
+<!-- ================= Download CTA ================= -->
+<section class="sec sec-cta" id="download">
+  <div class="cta-card">
+    <div class="cta-copy">
+      <h2>Download <span translate="no">Pocket+</span> Now!</h2>
+      <p>Take full control of your <span translate="no">DJI Osmo Pocket</span> from your Mac or PC. Download for free and start creating in minutes.</p>
+      <div class="cta-btns">
+        <div class="cta-col">
+          <details class="dl-dd"><summary class="btn btn-glass btn-lg"><span>Free Download</span><svg class="dl-chev" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="dl-menu"><a class="dl-opt os" href="https://github.com/FerdiCildiz/pocket-plus/releases/latest/download/PocketPlus.zip"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg><span>macOS</span></a><a class="dl-opt" href="https://apps.microsoft.com/detail/9pf95668ftwf" target="_blank" rel="noopener" data-umami-event="download-windows"><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M0 3.449 9.75 2.1v9.451H0m10.949-9.602L24 0v11.4H10.949M0 12.6h9.75v9.451L0 20.699M10.949 12.6H24V24l-12.9-1.801"/></svg><span>Windows</span></a></div></details>
+          <p class="avail"><span>Available on</span>
+            <a class="os" href="https://github.com/FerdiCildiz/pocket-plus/releases/latest/download/PocketPlus.zip" aria-label="macOS" title="macOS 15 or later, Apple Silicon"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg></a>
+            <a class="os" href="https://apps.microsoft.com/detail/9pf95668ftwf" target="_blank" rel="noopener" data-umami-event="download-windows" aria-label="Windows" title="Microsoft Store"><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M0 3.449 9.75 2.1v9.451H0m10.949-9.602L24 0v11.4H10.949M0 12.6h9.75v9.451L0 20.699M10.949 12.6H24V24l-12.9-1.801"/></svg></a>
+          </p>
+        </div>
+        <div class="cta-col">
+          <a class="btn btn-gold btn-lg" href="/#pricing">Get Pro Version</a>
+          <p class="avail"><span>One license: 1 Mac + 1 Windows PC</span></p>
+        </div>
+      </div>
+      <div class="cta-links">
+        <a href="https://github.com/FerdiCildiz/pocket-plus" target="_blank" rel="noopener">Star on GitHub</a>
+        <a href="https://www.reddit.com/r/PocketPlus/" target="_blank" rel="noopener">Official Subreddit</a>
+      </div>
+    </div>
+    <img class="cta-cam" src="/assets/img/pocket-cta.png" width="253" height="460" alt="">
+    <img class="pl p1" src="/assets/img/plus1.svg" alt=""><img class="pl p2" src="/assets/img/plus2.svg" alt=""><img class="pl p3" src="/assets/img/plus3.svg" alt=""><img class="pl p4" src="/assets/img/plus4.svg" alt=""><img class="pl p5" src="/assets/img/plus5.svg" alt="">
+  </div>
+</section>
+
+<!-- ================= Footer ================= -->
+<footer class="foot">
+  <div class="foot-in">
+    <div class="foot-top">
+      <a class="foot-brand" href="/"><span class="fb-icon"><img src="/assets/logo-icon.svg" width="60" height="60" alt=""></span><span><span translate="no">Pocket+</span></span></a>
+      <nav class="foot-cols" aria-label="Footer">
+        <div class="foot-col"><p class="foot-h"><span translate="no">Pocket+</span></p><a href="/#pricing">Pricing</a><a href="/features/">Features</a><a href="/use-cases/">Use Cases</a><a href="/blog/">Blog</a><a href="/faq/">FAQ</a></div>
+        <div class="foot-col"><p class="foot-h">Links</p><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/refund-policy/">Refund Policy</a></div>
+        <div class="foot-col"><p class="foot-h">Social</p><a class="ig" href="https://instagram.com/pocketplus.app" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#fff" stroke-width="1.5"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".9" fill="#fff" stroke="none"/></svg><span>Instagram</span></a><a class="ig" href="https://youtube.com/@pocketplusapp" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#fff" stroke-width="1.5"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10 9.2v5.6l4.8-2.8z" fill="#fff" stroke="none"/></svg><span>YouTube</span></a><a class="ig" href="https://tiktok.com/@pocketplus.app" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 3.5v10.2a3.7 3.7 0 1 1-3.7-3.7"/><path d="M14.5 3.5c.3 2.4 1.9 4 4.3 4.2"/></svg><span>TikTok</span></a><a class="ig" href="https://www.reddit.com/r/PocketPlus/" target="_blank" rel="noopener" aria-label="Reddit"><svg viewBox="0 0 24 24" width="24" height="24" fill="#fff" aria-hidden="true"><path fill-rule="evenodd" d="M17.01 4.744c.688 0 1.25.561 1.25 1.249a1.25 1.25 0 0 1-2.498.056l-2.597-.547-.8 3.747c1.824.07 3.48.632 4.674 1.488.308-.309.73-.491 1.207-.491.968 0 1.754.786 1.754 1.754 0 .716-.435 1.333-1.01 1.614a3.111 3.111 0 0 1 .042.52c0 2.694-3.13 4.87-7.004 4.87-3.874 0-7.004-2.176-7.004-4.87 0-.183.015-.366.043-.534A1.748 1.748 0 0 1 4.028 12c0-.968.786-1.754 1.754-1.754.463 0 .898.196 1.207.49 1.207-.883 2.878-1.43 4.744-1.487l.885-4.182a.342.342 0 0 1 .14-.197.35.35 0 0 1 .238-.042l2.906.617a1.214 1.214 0 0 1 1.108-.701zM9.25 12C8.561 12 8 12.562 8 13.25c0 .687.561 1.248 1.25 1.248.687 0 1.248-.561 1.248-1.249 0-.688-.561-1.249-1.249-1.249zm5.5 0c-.687 0-1.248.561-1.248 1.25 0 .687.561 1.248 1.249 1.248.688 0 1.249-.561 1.249-1.249 0-.687-.562-1.249-1.25-1.249zm-5.466 3.99a.327.327 0 0 0-.231.094.33.33 0 0 0 0 .463c.842.842 2.484.913 2.961.913.477 0 2.105-.056 2.961-.913a.361.361 0 0 0 .029-.463.33.33 0 0 0-.464 0c-.547.533-1.684.73-2.512.73-.828 0-1.979-.196-2.512-.73a.326.326 0 0 0-.232-.095z"/></svg><span>Reddit</span></a></div>
+        <div class="foot-col"><p class="foot-h">Developer</p><a href="/about/">About</a><a href="https://www.linkedin.com/in/ferdicildiz" target="_blank" rel="noopener">LinkedIn</a></div>
+      </nav>
+    </div>
+    <div class="foot-mid">
+      <details class="lang"><summary aria-label="Language"><span>English</span><img src="/assets/icons/chevron.down.png" alt=""></summary><div class="menu"><a href="/privacy/" lang="en" hreflang="en" aria-current="page">English</a><a href="/tr/privacy/" lang="tr" hreflang="tr">Türkçe</a><a href="/de/privacy/" lang="de" hreflang="de">Deutsch</a><a href="/fr/privacy/" lang="fr" hreflang="fr">Français</a><a href="/es/privacy/" lang="es" hreflang="es">Español</a><a href="/pt/privacy/" lang="pt-BR" hreflang="pt-BR">Português</a><a href="/ja/privacy/" lang="ja" hreflang="ja">日本語</a><a href="/zh/privacy/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a><a href="/vi/privacy/" lang="vi" hreflang="vi">Tiếng Việt</a></div></details>
+    </div>
+    <div class="foot-bot">
+      <div class="foot-copy"><span>Proudly Designed and Developed by <a href="https://www.red-dot.org/project/new-maya-extreme-simplification-of-an-enterprise-field-platform-92899" target="_blank" rel="noopener" style="white-space:nowrap">Red Dot Design Award</a> Winner Ferdi Çıldız ©2026</span><span>Crafted by <a href="https://affection.studio/?utm_source=pocketplus&utm_medium=footerlink" target="_blank" rel="noopener" translate="no">Affection Design Studio</a></span></div>
+    </div>
+  </div>
+</footer>
+
+<script src="/hero.js"></script>
+<script src="/sections.js"></script>
+
+</body>
+</html>
